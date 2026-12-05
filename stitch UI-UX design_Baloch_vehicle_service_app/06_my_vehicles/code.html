@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoCare — My Vehicles</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142B45',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D3E4FF',
+        'on-primary-container': '#031C36',
+        'secondary': '#2878D0',
+        'on-secondary': '#060606',
+        'secondary-container': '#D4E3FF',
+        'on-secondary-container': '#00315F',
+        'accent': '#F39C35',
+        'on-accent': '#142B45',
+        'accent-container': '#FFEEE0',
+        'on-accent-container': '#492900',
+        'success': '#27AE60',
+        'on-success': '#313131',
+        'success-container': '#E3F6EC',
+        'on-success-container': '#0B3D20',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#F5F7FA',
+        'on-background': '#252B35',
+        'surface': '#F5F7FA',
+        'on-surface': '#252B35',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF1F4',
+        'surface-container': '#E6E8EB',
+        'surface-container-high': '#E0E3E6',
+        'on-surface-variant': '#5B5F61',
+        'outline': '#74777E',
+        'outline-variant': '#C4C6CE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="px-page-margin pt-6 pb-4 flex items-center justify-between gap-3">
+      <div>
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">My Vehicles</h1>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">3 vehicles registered</p>
+      </div>
+      <a href="../07-add-vehicle/AddVehicle.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-primary text-on-primary shadow-sm hover:opacity-95 shrink-0 whitespace-nowrap">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Add New Vehicle</span>
+      </a>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-gutter-lg">
+      <div id="vehicles-list" class="flex flex-col gap-gutter-lg">
+        <!-- Vehicle 1 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest rounded-lg overflow-hidden border border-outline-variant/50 shadow-sm flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrChT4DRh4A6mFmgr92UNBFpgIrW9CAOv3tVYpxxcg2A-ov9tWDT8goqyf4jx_H329DU8OlzB9s9mKDilOYhFl9q1EdraKnBkoxxJEIH2pclxH1pm_7yTly8lvnfNliRjhAdee5dVjk6eVAmA9DAu_1ArjzarAXtr-5lnHpopaRVQd6rOb5ZO16nDj_dz7RfbMV3GuO_6EeE1CbH8NYPnxalxd6PZm0vtIwhY_3LoIk6uQMsA63wAA" alt="2022 Toyota Camry SE" class="w-full h-36 object-cover bg-surface-container-low">
+          <div class="p-4 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Daily Sedan</h2>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Toyota Camry SE · 2022</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-DEFAULT bg-surface-container-low font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">ABC-4821</span>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant/40 flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">42,580 km · Petrol</span>
+              <a href="../08-vehicle-details/VehicleDetails.html" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">View Details</a>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Vehicle 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest rounded-lg overflow-hidden border border-outline-variant/50 shadow-sm flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJJrDAM8bFLtZYPufto3GLzqZ6x-F7c_SmuR20Y7njPZpCoP6EFxSagaZpHy70leaXF7arvPUj62iPl6GNtjuflTg8_pRsCygeJmWW8cl0VbA2y8Cr_BiEuvk1_NzA2jEjH3MF1D1LwyzjeWDiNg2wdocVrSkembbTh7chATegkQCIorcXwSOEYxvtFsuPM7IXjJdRkmHsoR5OngDUxvUtUcgRjTfpIy87-QwkJWrPrjywR1o" alt="2020 Honda CR-V EX" class="w-full h-36 object-cover bg-surface-container-low">
+          <div class="p-4 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Family SUV</h2>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Honda CR-V EX · 2020</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-DEFAULT bg-surface-container-low font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">XYZ-9104</span>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant/40 flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">68,210 km · Hybrid</span>
+              <a href="../08-vehicle-details/VehicleDetails.html" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">View Details</a>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Vehicle 3 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest rounded-lg overflow-hidden border border-outline-variant/50 shadow-sm flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbznO4ZjmcrtKbkfAnkvT2Sg0hP_0W8nz_zxMlt08dO5K3Rn5u_XUAaR4aqbUZP6VkN6st4cC18FWohJ_QfsKIAK1p8mylIc18iXBdVSgCkFZ5QMW2DFiZ0JZ2qzxJZ_zCHDv3WuRbnCC3pwjg8p4h8viA-yqKWpu83osemeznM5yW7VrAxkk8g7xoet-5kPCinxmRff2giGack-GBw_dWiZu0ICNfLkYe5zxeDBzJM_rof41cLYI" alt="2023 Yamaha MT-07" class="w-full h-36 object-cover bg-surface-container-low">
+          <div class="p-4 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Weekend Bike</h2>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Yamaha MT-07 · 2023</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-DEFAULT bg-surface-container-low font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">MTO-334</span>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant/40 flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">8,420 km · Petrol</span>
+              <a href="../08-vehicle-details/VehicleDetails.html" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">View Details</a>
+            </footer>
+          </div>
+        </article>
+      </div>
+
+      <!-- Empty State -->
+      <section id="vehicles-empty" class="hidden bg-surface-container-lowest rounded-lg p-8 border border-outline-variant/50 shadow-sm flex-col items-center text-center gap-4">
+        <span class="w-14 h-14 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">no_crash</span>
+        </span>
+        <div class="flex flex-col gap-1">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">No Vehicles Added Yet</h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Add your car or motorcycle to track service reminders and schedule maintenance.</p>
+        </div>
+        <a href="../07-add-vehicle/AddVehicle.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+          <span>Add Your First Vehicle</span>
+        </a>
+      </section>
+
+      <div class="flex justify-center">
+        <button type="button" onclick="toggleEmptyState()" class="px-3 py-1.5 rounded-DEFAULT bg-surface-container-low text-on-surface-variant font-label text-label-sm hover:bg-surface-container" data-design-text-token="label-sm">Toggle Empty State</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Shared 5-Tab Bottom Navigation Bar -->
+  <nav aria-label="Primary Navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-surface-container-lowest border-t border-outline-variant/60">
+    <div class="max-w-md mx-auto grid grid-cols-5 items-center py-2 px-1">
+      <a href="../05-home-dashboard/HomeDashboard.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+        <span class="px-3 py-0.5 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../06-my-vehicles/MyVehicles.html" aria-current="page" class="flex flex-col items-center gap-1 py-1 text-primary">
+        <span class="px-3 py-0.5 rounded-full bg-primary-container/60 flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_car</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">My Vehicles</span>
+      </a>
+      <a href="../11-my-bookings/MyBookings.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+        <span class="px-3 py-0.5 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Bookings</span>
+      </a>
+      <a href="../13-service-history/ServiceHistory.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+        <span class="px-3 py-0.5 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">history</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">History</span>
+      </a>
+      <a href="../15-user-profile/UserProfile.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+        <span class="px-3 py-0.5 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    function toggleEmptyState() {
+      const list = document.getElementById('vehicles-list');
+      const empty = document.getElementById('vehicles-empty');
+      const isHidden = empty.classList.contains('hidden');
+      empty.classList.toggle('hidden', !isHidden);
+      empty.classList.toggle('flex', isHidden);
+      list.classList.toggle('hidden', isHidden);
+    }
+  </script>
+
+
+</body></html>

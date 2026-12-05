@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoCare — User Profile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142B45',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D3E4FF',
+        'on-primary-container': '#031C36',
+        'secondary': '#2878D0',
+        'on-secondary': '#060606',
+        'secondary-container': '#D4E3FF',
+        'on-secondary-container': '#00315F',
+        'accent': '#F39C35',
+        'on-accent': '#142B45',
+        'accent-container': '#FFEEE0',
+        'on-accent-container': '#492900',
+        'success': '#27AE60',
+        'on-success': '#313131',
+        'success-container': '#E3F6EC',
+        'on-success-container': '#0B3D20',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#F5F7FA',
+        'on-background': '#252B35',
+        'surface': '#F5F7FA',
+        'on-surface': '#252B35',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF1F4',
+        'surface-container': '#E6E8EB',
+        'surface-container-high': '#E0E3E6',
+        'on-surface-variant': '#5B5F61',
+        'outline': '#74777E',
+        'outline-variant': '#C4C6CE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="px-page-margin pt-6 pb-4">
+      <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Profile</h1>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-section">
+      <!-- User Info Card -->
+      <section class="bg-surface-container-lowest rounded-lg p-5 border border-outline-variant/50 shadow-sm flex items-center gap-4">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCW5dVTQliR4z1LDwS4NNG76lpp4usSGkNyP6ieTj9ce7Z1qB0DdW2UCm8v8SgUgDNsniWjGcw71NZAd6grB6ow_Frydun440CKIT9Sj0FLl6wjfcydUt8xHokNNjdIFyihfOoaHg2551FyMGgBSuh-EDVrYcoIkDUqjG0IGGZYlEqgByIiFfsH1mGckxyEyUTyromDHr02jcZcXttwIiz8PSetSSmpyy0t-ZDqHUJuN2z7KA" alt="Alex Morgan" class="w-16 h-16 rounded-full object-cover border border-outline-variant/60 shrink-0">
+        <div class="flex-1 min-w-0">
+          <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Alex Morgan</h2>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">alex.morgan@autocare.app</p>
+          <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">+1 (555) 234-8910</p>
+        </div>
+        <button type="button" onclick="alert(&#39;Profile edit modal opened&#39;)" class="px-3 py-1.5 rounded-md bg-surface-container-low text-primary font-label text-label-md hover:bg-surface-container" data-design-text-token="label-md">Edit</button>
+      </section>
+
+      <!-- Account & Vehicle Links -->
+      <section class="bg-surface-container-lowest rounded-lg border border-outline-variant/50 shadow-sm divide-y divide-outline-variant/40">
+        <a href="../06-my-vehicles/MyVehicles.html" class="p-4 flex items-center justify-between gap-3 hover:bg-surface-container-low">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-DEFAULT bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_car</span>
+            </span>
+            <div>
+              <p class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Manage Vehicles</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">3 vehicles registered</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-outline text-title-lg" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="../14-notifications/Notifications.html" class="p-4 flex items-center justify-between gap-3 hover:bg-surface-container-low">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-DEFAULT bg-accent-container text-on-accent-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            </span>
+            <div>
+              <p class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Service Alerts</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">View recent reminders</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-outline text-title-lg" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+      <!-- Notification Settings -->
+      <section class="bg-surface-container-lowest rounded-lg p-4 border border-outline-variant/50 shadow-sm flex flex-col gap-4">
+        <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Notification Settings</h3>
+        <label class="flex items-center justify-between gap-3 cursor-pointer">
+          <div>
+            <p class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Maintenance Reminders</p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Alert 7 days before due date</p>
+          </div>
+          <input type="checkbox" checked class="w-5 h-5 rounded-sm text-primary border-outline-variant focus:ring-secondary">
+        </label>
+        <label class="flex items-center justify-between gap-3 cursor-pointer">
+          <div>
+            <p class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Booking Status Updates</p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Live workshop progress alerts</p>
+          </div>
+          <input type="checkbox" checked class="w-5 h-5 rounded-sm text-primary border-outline-variant focus:ring-secondary">
+        </label>
+      </section>
+
+      <!-- Logout -->
+      <a href="../03-login/Login.html" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-md bg-error-container text-on-error-container hover:opacity-90 transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Logout</span>
+      </a>
+    </main>
+  </div>
+
+  <!-- Shared 5-Tab Bottom Navigation Bar -->
+  <nav aria-label="Primary Navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-surface-container-lowest border-t border-outline-variant/60">
+    <div class="max-w-md mx-auto grid grid-cols-5 items-center py-2 px-1">
+      <a href="../05-home-dashboard/HomeDashboard.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+        <span class="px-3 py-0.5 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../06-my-vehicles/MyVehicles.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+        <span class="px-3 py-0.5 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">directions_car</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">My Vehicles</span>
+      </a>
+      <a href="../11-my-bookings/MyBookings.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+        <span class="px-3 py-0.5 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Bookings</span>
+      </a>
+      <a href="../13-service-history/ServiceHistory.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+        <span class="px-3 py-0.5 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">history</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">History</span>
+      </a>
+      <a href="../15-user-profile/UserProfile.html" aria-current="page" class="flex flex-col items-center gap-1 py-1 text-primary">
+        <span class="px-3 py-0.5 rounded-full bg-primary-container/60 flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </div>
+  </nav>
+
+
+</body></html>

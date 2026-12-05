@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoCare — Onboarding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142B45',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D3E4FF',
+        'on-primary-container': '#031C36',
+        'secondary': '#2878D0',
+        'on-secondary': '#060606',
+        'secondary-container': '#D4E3FF',
+        'on-secondary-container': '#00315F',
+        'accent': '#F39C35',
+        'on-accent': '#142B45',
+        'accent-container': '#FFEEE0',
+        'on-accent-container': '#492900',
+        'success': '#27AE60',
+        'on-success': '#313131',
+        'success-container': '#E3F6EC',
+        'on-success-container': '#0B3D20',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#F5F7FA',
+        'on-background': '#252B35',
+        'surface': '#F5F7FA',
+        'on-surface': '#252B35',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF1F4',
+        'surface-container': '#E6E8EB',
+        'surface-container-high': '#E0E3E6',
+        'on-surface-variant': '#5B5F61',
+        'outline': '#74777E',
+        'outline-variant': '#C4C6CE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[884px] flex flex-col justify-between px-page-margin py-8 max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-DEFAULT bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_car</span>
+        </span>
+        <span class="font-title text-title-md text-primary" data-design-text-token="title-md">AutoCare</span>
+      </div>
+      <a href="../03-login/Login.html" class="px-3 py-1.5 rounded-md text-on-surface-variant hover:text-primary font-label text-label-md" data-design-text-token="label-md">Skip</a>
+    </header>
+
+    <section class="flex-1 flex flex-col justify-center py-6">
+      <div id="slide-0" class="slide flex flex-col items-center text-center gap-6">
+        <div class="w-full rounded-xl overflow-hidden bg-surface-container-lowest border border-outline-variant/50 shadow-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAX0nTnUjljcyeBwxO2IHvCBwA9a7mIuYXia8Zms5y2rBjpvbmyAGFcUBsr9AnKxKMA9ogQ73TcyUBNVLN6DMHGyqNz_lAkUL-r9PA9o5yd7EdnyB1Qsbs8IMnVL0oMwiqlDs03DO1M8TjCWUOTGhngQn-EP1wbsffEw1GRd3lYoXJxCOwrmQWdm-jtyPRMOozyA0xWq5qVRnyKRdHqXdQZbb6dUhlQaOXlP1nEk9g9PD1cLp9V-1FuV3Aa6Q" alt="Manage your vehicles" class="w-full aspect-[4/3] object-cover">
+        </div>
+        <div class="flex flex-col gap-2 px-2">
+          <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Manage Your Vehicles</h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Keep every car and motorcycle organized in one place with mileage, plate numbers, and service dates.</p>
+        </div>
+      </div>
+
+      <div id="slide-1" class="slide hidden flex-col items-center text-center gap-6">
+        <div class="w-full rounded-xl overflow-hidden bg-surface-container-lowest border border-outline-variant/50 shadow-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLi_Kdg492r8kIiL7IY9ok0JM8nQC1oKsZw-EOOKXKlbhELzpCLVJneyduzdCJ7WALZoDk8cFqx2HLirvrit9w_ZYegvFPW19zzh3hciup2pdWDuHfTvwEnDccT2py6n6bdDjH1Jk2CssF5-fLoh7esJ-yWnTCpdDukpcjFdf3CquXNTVB-qt9u1K3UT7Lpdbfz36RsXnGdaxOdbgU4y0ctI2V1_f7GtrhRMRg_Zs6sNZosnZ58WEXZiVJmA" alt="Book maintenance services" class="w-full aspect-[4/3] object-cover">
+        </div>
+        <div class="flex flex-col gap-2 px-2">
+          <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Book Maintenance Services</h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Schedule oil changes, brake checks, and seasonal tune-ups in seconds at your preferred date and time.</p>
+        </div>
+      </div>
+
+      <div id="slide-2" class="slide hidden flex-col items-center text-center gap-6">
+        <div class="w-full rounded-xl overflow-hidden bg-surface-container-lowest border border-outline-variant/50 shadow-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBPjXoU5G-irHLIpHZmHHKIalvUmkil3goosk24V6kZiQtvKs8BUxefMJtxMv5CMHinU5DZML3mS6qeXr3E4VnpLOFc2XbtDsJWkMGeVKibIlDuntgGs-eM3lBq6onJe1V0vT1xSISxpf6V9Ui5IN57b8KVz60rAgLRB253teb2vSIlNDvG_Tr2mb_C0I0_0UdRBzz8YxtOr1ueF8xBT2ZqKXQjPYV6p0gwmu_im9cgcaui3NWHLZ1Ogb50" alt="Track your service history" class="w-full aspect-[4/3] object-cover">
+        </div>
+        <div class="flex flex-col gap-2 px-2">
+          <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Track Your Service History</h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Follow live repair progress step by step and access your complete maintenance records anytime.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="flex flex-col gap-6">
+      <div class="flex items-center justify-center gap-2" role="tablist" aria-label="Onboarding slides">
+        <button type="button" onclick="showSlide(0)" id="dot-0" aria-label="Slide 1" class="h-2 w-6 rounded-full bg-primary transition-colors duration-state-change"></button>
+        <button type="button" onclick="showSlide(1)" id="dot-1" aria-label="Slide 2" class="h-2 w-2 rounded-full bg-outline-variant transition-colors duration-state-change"></button>
+        <button type="button" onclick="showSlide(2)" id="dot-2" aria-label="Slide 3" class="h-2 w-2 rounded-full bg-outline-variant transition-colors duration-state-change"></button>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="next-btn" type="button" onclick="nextSlide()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-md bg-primary text-on-primary shadow-sm hover:opacity-95 active:scale-[0.98] transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Next</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+
+        <a id="start-btn" href="../03-login/Login.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden w-full items-center justify-center gap-2 px-5 py-3.5 rounded-md bg-primary text-on-primary shadow-sm hover:opacity-95 active:scale-[0.98] transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Get Started</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    let current = 0;
+    function showSlide(index) {
+      current = index;
+      document.querySelectorAll('.slide').forEach((el, i) => {
+        el.classList.toggle('hidden', i !== index);
+        el.classList.toggle('flex', i === index);
+      });
+      [0, 1, 2].forEach((i) => {
+        const dot = document.getElementById('dot-' + i);
+        dot.className = i === index
+          ? 'h-2 w-6 rounded-full bg-primary transition-colors duration-state-change'
+          : 'h-2 w-2 rounded-full bg-outline-variant transition-colors duration-state-change';
+      });
+      const nextBtn = document.getElementById('next-btn');
+      const startBtn = document.getElementById('start-btn');
+      if (index === 2) {
+        nextBtn.classList.add('hidden');
+        startBtn.classList.remove('hidden');
+        startBtn.classList.add('inline-flex');
+      } else {
+        nextBtn.classList.remove('hidden');
+        startBtn.classList.add('hidden');
+        startBtn.classList.remove('inline-flex');
+      }
+    }
+    function nextSlide() {
+      if (current < 2) showSlide(current + 1);
+    }
+  </script>
+
+
+</body></html>

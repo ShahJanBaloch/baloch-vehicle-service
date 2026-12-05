@@ -1,0 +1,47 @@
+# Flutter
+.dart_tool/
+.packages
+build/
+*.iml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+lib/src/config/env.dart
+
+# Logs
+*.log
+
+# Coverage
+coverage/
+*.lcov
+
+# Build
+android/app/build/
+ios/build/
+linux/build/
+macos/build/
+web/build/
+windows/build/
+
+# Generated
+*.g.dart
+*.freezed.dart
+*.gr.dart
+
+# Test
+test/*.dart
+
+# Firebase
+google-services.json
+GoogleService-Info.plist
+firebase_options.dart

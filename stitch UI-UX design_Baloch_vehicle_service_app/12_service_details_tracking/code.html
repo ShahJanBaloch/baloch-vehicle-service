@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoCare — Service Details &amp; Tracking</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142B45',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D3E4FF',
+        'on-primary-container': '#031C36',
+        'secondary': '#2878D0',
+        'on-secondary': '#060606',
+        'secondary-container': '#D4E3FF',
+        'on-secondary-container': '#00315F',
+        'accent': '#F39C35',
+        'on-accent': '#142B45',
+        'accent-container': '#FFEEE0',
+        'on-accent-container': '#492900',
+        'success': '#27AE60',
+        'on-success': '#313131',
+        'success-container': '#E3F6EC',
+        'on-success-container': '#0B3D20',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#F5F7FA',
+        'on-background': '#252B35',
+        'surface': '#F5F7FA',
+        'on-surface': '#252B35',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF1F4',
+        'surface-container': '#E6E8EB',
+        'surface-container-high': '#E0E3E6',
+        'on-surface-variant': '#5B5F61',
+        'outline': '#74777E',
+        'outline-variant': '#C4C6CE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="px-page-margin pt-6 pb-4 flex items-center gap-3">
+      <a href="../11-my-bookings/MyBookings.html" aria-label="Back to My Bookings" class="w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant/60 flex items-center justify-center text-on-surface hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <div>
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Service Tracking</h1>
+        <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">REF: AC-2026-8410</p>
+      </div>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-section">
+      <!-- Service Summary Card -->
+      <article class="bg-surface-container-lowest rounded-lg p-4 border border-outline-variant/50 shadow-sm flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Brake Pad &amp; Rotor Check</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">2020 Honda CR-V EX · XYZ-9104</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">In Progress</span>
+        </div>
+        <div class="pt-3 border-t border-outline-variant/40 flex items-center justify-between text-on-surface-variant">
+          <span class="font-body text-body-sm" data-design-text-token="body-sm">Apex Auto Care Center</span>
+          <span class="font-title text-title-sm text-on-surface tabular-nums" data-design-text-token="title-sm">Est. Ready 3:30 PM</span>
+        </div>
+      </article>
+
+      <!-- 5-Step Service Progress Timeline -->
+      <section class="bg-surface-container-lowest rounded-lg p-5 border border-outline-variant/50 shadow-sm flex flex-col gap-4">
+        <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Live Service Progress</h3>
+
+        <ol class="flex flex-col gap-0">
+          <!-- Step 1: Done -->
+          <li class="flex gap-3 pb-5 relative">
+            <div class="flex flex-col items-center">
+              <span class="w-7 h-7 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check</span>
+              </span>
+              <span class="w-0.5 flex-1 bg-success mt-1"></span>
+            </div>
+            <div class="pb-1">
+              <p class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Booking Requested</p>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Dec 01, 2026 · 04:12 PM</p>
+            </div>
+          </li>
+
+          <!-- Step 2: Done -->
+          <li class="flex gap-3 pb-5 relative">
+            <div class="flex flex-col items-center">
+              <span class="w-7 h-7 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check</span>
+              </span>
+              <span class="w-0.5 flex-1 bg-success mt-1"></span>
+            </div>
+            <div class="pb-1">
+              <p class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Booking Confirmed</p>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Dec 01, 2026 · 04:30 PM</p>
+            </div>
+          </li>
+
+          <!-- Step 3: Done -->
+          <li class="flex gap-3 pb-5 relative">
+            <div class="flex flex-col items-center">
+              <span class="w-7 h-7 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check</span>
+              </span>
+              <span class="w-0.5 flex-1 bg-secondary mt-1"></span>
+            </div>
+            <div class="pb-1">
+              <p class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Vehicle Received</p>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Dec 02, 2026 · 09:35 AM</p>
+            </div>
+          </li>
+
+          <!-- Step 4: Active -->
+          <li class="flex gap-3 pb-5 relative">
+            <div class="flex flex-col items-center">
+              <span class="w-7 h-7 rounded-full bg-secondary-container text-on-secondary-container border-2 border-secondary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">build</span>
+              </span>
+              <span class="w-0.5 flex-1 bg-outline-variant mt-1"></span>
+            </div>
+            <div class="pb-1">
+              <p class="font-title text-title-sm text-on-secondary-container" data-design-text-token="title-sm">Service In Progress</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Technician inspecting front &amp; rear brake pads</p>
+            </div>
+          </li>
+
+          <!-- Step 5: Pending -->
+          <li class="flex gap-3">
+            <div class="flex flex-col items-center">
+              <span class="w-7 h-7 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">task_alt</span>
+              </span>
+            </div>
+            <div>
+              <p class="font-title text-title-sm text-on-surface-variant" data-design-text-token="title-sm">Service Completed</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Final inspection &amp; pickup notification</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

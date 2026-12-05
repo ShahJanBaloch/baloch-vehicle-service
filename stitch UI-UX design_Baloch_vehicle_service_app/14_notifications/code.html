@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoCare — Notifications</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142B45',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D3E4FF',
+        'on-primary-container': '#031C36',
+        'secondary': '#2878D0',
+        'on-secondary': '#060606',
+        'secondary-container': '#D4E3FF',
+        'on-secondary-container': '#00315F',
+        'accent': '#F39C35',
+        'on-accent': '#142B45',
+        'accent-container': '#FFEEE0',
+        'on-accent-container': '#492900',
+        'success': '#27AE60',
+        'on-success': '#313131',
+        'success-container': '#E3F6EC',
+        'on-success-container': '#0B3D20',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#F5F7FA',
+        'on-background': '#252B35',
+        'surface': '#F5F7FA',
+        'on-surface': '#252B35',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF1F4',
+        'surface-container': '#E6E8EB',
+        'surface-container-high': '#E0E3E6',
+        'on-surface-variant': '#5B5F61',
+        'outline': '#74777E',
+        'outline-variant': '#C4C6CE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="px-page-margin pt-6 pb-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../05-home-dashboard/HomeDashboard.html" aria-label="Back to Home" class="w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant/60 flex items-center justify-center text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Notifications</h1>
+      </div>
+      <span class="px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">3 New</span>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-gutter-md">
+      <!-- Notification 1: Maintenance Reminder -->
+      <a href="../09-book-service/BookService.html" class="bg-surface-container-lowest rounded-lg p-4 border border-outline-variant/50 shadow-sm flex items-start gap-3 hover:bg-surface-container-low">
+        <span class="w-10 h-10 rounded-full bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications_active</span>
+        </span>
+        <div class="flex-1 flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Upcoming Maintenance Due</h2>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">2h ago</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Your 2022 Toyota Camry is due for an oil change on Dec 14, 2026.</p>
+        </div>
+      </a>
+
+      <!-- Notification 2: Booking Confirmation -->
+      <a href="../11-my-bookings/MyBookings.html" class="bg-surface-container-lowest rounded-lg p-4 border border-outline-variant/50 shadow-sm flex items-start gap-3 hover:bg-surface-container-low">
+        <span class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_available</span>
+        </span>
+        <div class="flex-1 flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Booking Confirmed</h2>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Yesterday</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Appointment AC-2026-8410 for your Honda CR-V has been confirmed for 09:30 AM.</p>
+        </div>
+      </a>
+
+      <!-- Notification 3: Service Completion -->
+      <a href="../13-service-history/ServiceHistory.html" class="bg-surface-container-lowest rounded-lg p-4 border border-outline-variant/50 shadow-sm flex items-start gap-3 hover:bg-surface-container-low">
+        <span class="w-10 h-10 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
+        </span>
+        <div class="flex-1 flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Service Completed</h2>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Sep 12</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Synthetic Oil &amp; Filter Change for Toyota Camry is complete. Receipt saved to History.</p>
+        </div>
+      </a>
+    </main>
+  </div>
+
+
+</body></html>
