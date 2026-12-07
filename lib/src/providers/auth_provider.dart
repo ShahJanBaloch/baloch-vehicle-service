@@ -105,17 +105,37 @@ class AuthNotifier extends StateNotifier<AuthState> {
     bool requireAdmin = false,
   }) async {
     state = const AuthLoading();
+    final authUser = SupabaseConfig.client.auth.currentUser;
+    if (authUser == null || authUser.id != userId) {
+      state = const AuthUnauthenticated();
+      return Result.failure(
+        const AuthException(message: 'Authentication session changed'),
+      );
+    }
+
     var result = await _userRepository.getCurrentUserProfile();
+    if (result.exceptionOrNull?.code == 'PGRST116') {
+      final metadata = authUser.userMetadata ?? const <String, dynamic>{};
+      result = await _userRepository.ensureProfileForSignedInUser(
+        userId: authUser.id,
+        email: authUser.email ?? '',
+        fullName: metadata['full_name']?.toString() ?? '',
+        phone: metadata['phone']?.toString(),
+      );
+    }
+
     return result.when(
       success: (profile) {
-        var authUser = SupabaseConfig.client.auth.currentUser;
-        if (authUser?.id != userId) {
+        final currentAuthUser = SupabaseConfig.client.auth.currentUser;
+        if (currentAuthUser?.id != userId) {
+          state = const AuthUnauthenticated();
           return Result.failure(
             const AuthException(message: 'Authentication session changed'),
           );
         }
-        final isAdmin = authUser?.appMetadata['role'] == 'admin';
+        final isAdmin = currentAuthUser?.appMetadata['role'] == 'admin';
         if (requireAdmin && !isAdmin) {
+          state = const AuthUnauthenticated();
           return Result.failure(
             const AuthException(
               message: 'This account does not have administrator access',
@@ -182,20 +202,6 @@ class AuthNotifier extends StateNotifier<AuthState> {
       if (response.session == null) {
         state = const AuthUnauthenticated();
         return Result.success(user);
-      }
-
-      final ensureProfileResult =
-          await _userRepository.ensureProfileForSignedInUser(
-        userId: authUser.id,
-        email: user.email,
-        fullName: fullName,
-        phone: phone,
-      );
-      final profileError = ensureProfileResult.exceptionOrNull;
-      if (profileError != null) {
-        await SupabaseConfig.client.auth.signOut();
-        state = AuthUnauthenticated(profileError.message);
-        return Result.failure(profileError);
       }
 
       var profileResult = await _loadUserProfile(authUser.id);

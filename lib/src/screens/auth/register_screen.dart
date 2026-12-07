@@ -85,7 +85,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text(
-                'Account created. Check your email to confirm it, then sign in.',
+                'Account created in Supabase Auth. Confirm your email, then '
+                'sign in to finish saving your profile.',
               ),
             ),
           );
