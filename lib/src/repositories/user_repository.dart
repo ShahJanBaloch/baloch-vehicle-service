@@ -54,10 +54,52 @@ class UserRepository extends BaseRepository<User> {
     } on PostgrestException catch (e, stackTrace) {
       AppLogger.apiError('GET_PROFILE', tableName, e, stackTrace: stackTrace);
       return Result.failure(ServerException(
-          message: e.message, statusCode: int.tryParse(e.code ?? '')));
+        message: e.code == 'PGRST116'
+            ? 'Your profile is missing in Supabase. Apply migration '
+                '002_auth_profiles_admin.sql, then sign in again.'
+            : e.message,
+        code: e.code,
+        originalError: e,
+      ));
     } catch (e, stackTrace) {
       AppLogger.apiError('GET_PROFILE', tableName, e, stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
+    }
+  }
+
+  Future<Result<UserProfile>> ensureProfileForSignedInUser({
+    required String userId,
+    required String email,
+    required String fullName,
+    String? phone,
+  }) async {
+    try {
+      final response = await SupabaseConfig.client
+          .from(tableName)
+          .upsert(
+            {
+              'id': userId,
+              'email': email,
+              'full_name': fullName,
+              'phone': phone,
+            },
+            onConflict: 'id',
+          )
+          .select()
+          .single();
+      return Result.success(UserProfile.fromJson(response));
+    } on PostgrestException catch (error, stackTrace) {
+      AppLogger.apiError('ENSURE_PROFILE', tableName, error,
+          stackTrace: stackTrace);
+      return Result.failure(ServerException(
+        message: error.message,
+        code: error.code,
+        originalError: error,
+      ));
+    } catch (error, stackTrace) {
+      AppLogger.apiError('ENSURE_PROFILE', tableName, error,
+          stackTrace: stackTrace);
+      return Result.failure(toAppException(error, stackTrace));
     }
   }
 

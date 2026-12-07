@@ -3,9 +3,14 @@
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class EnvConfig {
-  static String get supabaseUrl => dotenv.env['SUPABASE_URL'] ?? '';
+  static const _definedSupabaseUrl = String.fromEnvironment('SUPABASE_URL');
+  static const _definedSupabasePublishableKey =
+      String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
+
+  static String get supabaseUrl =>
+      _envValue('SUPABASE_URL', _definedSupabaseUrl);
   static String get supabasePublishableKey =>
-      dotenv.env['SUPABASE_PUBLISHABLE_KEY'] ?? '';
+      _envValue('SUPABASE_PUBLISHABLE_KEY', _definedSupabasePublishableKey);
 
   static bool get isSupabaseConfigured =>
       supabaseUrl.isNotEmpty && supabasePublishableKey.isNotEmpty;
@@ -17,4 +22,10 @@ class EnvConfig {
   static const bool enableLogging = true;
   static const bool enableCrashlytics = false;
   static const bool enableAnalytics = false;
+
+  static String _envValue(String key, String definedValue) {
+    final trimmedDefinedValue = definedValue.trim();
+    if (trimmedDefinedValue.isNotEmpty) return trimmedDefinedValue;
+    return dotenv.env[key]?.trim() ?? '';
+  }
 }

@@ -48,7 +48,10 @@ flutter pub get
 
 The local `.env` file contains the Supabase project URL and publishable key.
 It is ignored by Git. Copy `.env.example` to `.env` and set your values if
-you are setting up a different project. Flutter loads `.env` at startup.
+you are setting up a different project. Flutter loads `.env` at startup; build
+time `--dart-define=SUPABASE_URL=...` and
+`--dart-define=SUPABASE_PUBLISHABLE_KEY=...` values are also supported and take
+precedence over `.env`.
 
 The publishable key is included in the client application (including the Web
 build), so database access must be protected by correctly configured Supabase
@@ -61,10 +64,17 @@ It creates profile rows when users register, backfills existing auth users,
 and grants read access to the admin dashboard through a server-controlled role
 claim.
 
+In Supabase **Authentication → Providers → Email**, make sure email sign-ups are
+enabled. If email confirmation is enabled, configure email delivery and run
+`002_auth_profiles_admin.sql`; the database trigger creates the profile before
+the user confirms their email.
+
 ### Admin account
 
 Create a dedicated admin user under **Supabase Dashboard → Authentication →
-Users**. Then assign the role using the SQL Editor, replacing the email:
+Users**, setting its `full_name` and `phone` user metadata so the profile
+trigger can save them. Then assign the role using the SQL Editor, replacing the
+email:
 
 ```sql
 UPDATE auth.users
@@ -76,7 +86,8 @@ WHERE email = 'admin@example.com';
 Sign in at `/admin/login` with that user's Supabase Auth email and password.
 Sign out and sign back in after changing the role so Supabase issues a token
 with the updated admin claim. Do not assign admin access through
-`user_metadata`; users can edit their own user metadata.
+`user_metadata`; users can edit their own user metadata. Passwords are managed
+by Supabase Auth and must never be added to `.env`, `profiles`, or app code.
 
 ```bash
 flutter run -d chrome

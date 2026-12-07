@@ -184,6 +184,20 @@ class AuthNotifier extends StateNotifier<AuthState> {
         return Result.success(user);
       }
 
+      final ensureProfileResult =
+          await _userRepository.ensureProfileForSignedInUser(
+        userId: authUser.id,
+        email: user.email,
+        fullName: fullName,
+        phone: phone,
+      );
+      final profileError = ensureProfileResult.exceptionOrNull;
+      if (profileError != null) {
+        await SupabaseConfig.client.auth.signOut();
+        state = AuthUnauthenticated(profileError.message);
+        return Result.failure(profileError);
+      }
+
       var profileResult = await _loadUserProfile(authUser.id);
       if (profileResult.isFailure) {
         await SupabaseConfig.client.auth.signOut();

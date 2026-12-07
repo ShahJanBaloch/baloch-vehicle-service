@@ -10,7 +10,7 @@ import 'package:baloch_vehicle_service/src/config/theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await dotenv.load(fileName: '.env');   // using flutter_dotenv to load environment variables from .env file
+  await dotenv.load(fileName: '.env', isOptional: true);
 
   if (EnvConfig.isSupabaseConfigured) {
     await SupabaseConfig.initialize();
@@ -43,8 +43,8 @@ class SupabaseConfigurationScreen extends StatelessWidget {
               ),
               SizedBox(height: 8),
               Text(
-                'Start or build the app with SUPABASE_URL and ' //main text
-                'SUPABASE_ANON_KEY supplied as --dart-define values.',
+                'Add SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY to .env, or '
+                'supply them as --dart-define values when building.',
                 textAlign: TextAlign.center,
               ),
             ],
