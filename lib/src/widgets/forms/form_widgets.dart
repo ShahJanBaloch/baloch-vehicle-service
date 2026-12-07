@@ -2,19 +2,14 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'dart:io';
 import 'package:formz/formz.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:baloch_vehicle_service/src/widgets/common/common_widgets.dart';
 import 'package:baloch_vehicle_service/src/constants/app_constants.dart';
-import 'package:baloch_vehicle_service/src/utils/validators.dart';
-import 'package:baloch_vehicle_service/src/utils/extensions.dart';
 import 'package:baloch_vehicle_service/src/utils/date_time_utils.dart';
 
 // Form Field Wrapper
 class FormFieldWrapper extends StatelessWidget {
-
   const FormFieldWrapper({
     super.key,
     required this.child,
@@ -38,7 +33,8 @@ class FormFieldWrapper extends StatelessWidget {
           if (label != null) ...[
             Text(
               label!,
-              style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w500),
+              style: theme.textTheme.labelLarge
+                  ?.copyWith(fontWeight: FontWeight.w500),
             ),
             const SizedBox(height: AppConstants.spacingXS),
           ],
@@ -47,19 +43,18 @@ class FormFieldWrapper extends StatelessWidget {
             const SizedBox(height: AppConstants.spacingXS),
             Text(
               helperText!,
-              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
           ],
         ],
       ),
     );
   }
-
 }
 
 // Dropdown Field
 class CustomDropdown<T> extends StatelessWidget {
-
   const CustomDropdown({
     super.key,
     required this.label,
@@ -97,12 +92,10 @@ class CustomDropdown<T> extends StatelessWidget {
       ),
     );
   }
-
 }
 
 // Date Picker Field
 class DatePickerField extends StatelessWidget {
-
   const DatePickerField({
     super.key,
     required this.label,
@@ -116,7 +109,7 @@ class DatePickerField extends StatelessWidget {
   });
   final String label;
   final DateTime? value;
-  final void Function(DateTime)? onChanged;
+  final void Function(DateTime?)? onChanged;
   final DateTime? firstDate;
   final DateTime? lastDate;
   final String? Function(DateTime?)? validator;
@@ -129,48 +122,55 @@ class DatePickerField extends StatelessWidget {
     return FormFieldWrapper(
       label: label,
       child: InkWell(
-        onTap: enabled && onChanged != null ? () async {
-          var picked = await showDatePicker(
-            context: context,
-            initialDate: value ?? DateTime.now(),
-            firstDate: firstDate ?? DateTime.now(),
-            lastDate: lastDate ?? DateTime.now().add(const Duration(days: 365 * 2)),
-            builder: (context, child) => Theme(
-              data: theme.copyWith(
-                colorScheme: theme.colorScheme.copyWith(
-                  primary: theme.colorScheme.primary,
-                ),
-              ),
-              child: child!,
-            ),
-          );
-          if (picked != null) onChanged!(picked);
-        } : null,
+        onTap: enabled && onChanged != null
+            ? () async {
+                var picked = await showDatePicker(
+                  context: context,
+                  initialDate: value ?? DateTime.now(),
+                  firstDate: firstDate ?? DateTime.now(),
+                  lastDate: lastDate ??
+                      DateTime.now().add(const Duration(days: 365 * 2)),
+                  builder: (context, child) => Theme(
+                    data: theme.copyWith(
+                      colorScheme: theme.colorScheme.copyWith(
+                        primary: theme.colorScheme.primary,
+                      ),
+                    ),
+                    child: child!,
+                  ),
+                );
+                if (picked != null) onChanged!(picked);
+              }
+            : null,
         child: InputDecorator(
           decoration: InputDecoration(
             hintText: 'Select date',
-            prefixIcon: prefixIcon != null ? Icon(prefixIcon) : const Icon(Icons.calendar_today),
-            suffixIcon: value != null ? IconButton(
-              icon: const Icon(Icons.clear),
-              onPressed: enabled ? () => onChanged?.call(null as DateTime) : null,
-            ) : null,
+            prefixIcon: prefixIcon != null
+                ? Icon(prefixIcon)
+                : const Icon(Icons.calendar_today),
+            suffixIcon: value != null
+                ? IconButton(
+                    icon: const Icon(Icons.clear),
+                    onPressed: enabled ? () => onChanged?.call(null) : null,
+                  )
+                : null,
           ),
           child: Text(
             value != null ? DateTimeUtils.formatDate(value!) : '',
             style: theme.textTheme.bodyLarge?.copyWith(
-              color: value != null ? theme.colorScheme.onSurface : theme.colorScheme.onSurfaceVariant,
+              color: value != null
+                  ? theme.colorScheme.onSurface
+                  : theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ),
       ),
     );
   }
-
 }
 
 // Time Picker Field
 class TimePickerField extends StatelessWidget {
-
   const TimePickerField({
     super.key,
     required this.label,
@@ -182,7 +182,7 @@ class TimePickerField extends StatelessWidget {
   });
   final String label;
   final TimeOfDay? value;
-  final void Function(TimeOfDay)? onChanged;
+  final void Function(TimeOfDay?)? onChanged;
   final String? Function(TimeOfDay?)? validator;
   final bool enabled;
   final IconData? prefixIcon;
@@ -193,46 +193,52 @@ class TimePickerField extends StatelessWidget {
     return FormFieldWrapper(
       label: label,
       child: InkWell(
-        onTap: enabled && onChanged != null ? () async {
-          var picked = await showTimePicker(
-            context: context,
-            initialTime: value ?? TimeOfDay.now(),
-            builder: (context, child) => Theme(
-              data: theme.copyWith(
-                colorScheme: theme.colorScheme.copyWith(
-                  primary: theme.colorScheme.primary,
-                ),
-              ),
-              child: child!,
-            ),
-          );
-          if (picked != null) onChanged!(picked);
-        } : null,
+        onTap: enabled && onChanged != null
+            ? () async {
+                var picked = await showTimePicker(
+                  context: context,
+                  initialTime: value ?? TimeOfDay.now(),
+                  builder: (context, child) => Theme(
+                    data: theme.copyWith(
+                      colorScheme: theme.colorScheme.copyWith(
+                        primary: theme.colorScheme.primary,
+                      ),
+                    ),
+                    child: child!,
+                  ),
+                );
+                if (picked != null) onChanged!(picked);
+              }
+            : null,
         child: InputDecorator(
           decoration: InputDecoration(
             hintText: 'Select time',
-            prefixIcon: prefixIcon != null ? Icon(prefixIcon) : const Icon(Icons.access_time),
-            suffixIcon: value != null ? IconButton(
-              icon: const Icon(Icons.clear),
-              onPressed: enabled ? () => onChanged?.call(null as TimeOfDay) : null,
-            ) : null,
+            prefixIcon: prefixIcon != null
+                ? Icon(prefixIcon)
+                : const Icon(Icons.access_time),
+            suffixIcon: value != null
+                ? IconButton(
+                    icon: const Icon(Icons.clear),
+                    onPressed: enabled ? () => onChanged?.call(null) : null,
+                  )
+                : null,
           ),
           child: Text(
             value != null ? value!.format(context) : '',
             style: theme.textTheme.bodyLarge?.copyWith(
-              color: value != null ? theme.colorScheme.onSurface : theme.colorScheme.onSurfaceVariant,
+              color: value != null
+                  ? theme.colorScheme.onSurface
+                  : theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ),
       ),
     );
   }
-
 }
 
 // Multi-select Chip Field
 class MultiSelectChips<T> extends StatelessWidget {
-
   const MultiSelectChips({
     super.key,
     required this.label,
@@ -262,19 +268,23 @@ class MultiSelectChips<T> extends StatelessWidget {
           return FilterChip(
             label: Text(getLabel(item)),
             selected: isSelected,
-            onSelected: enabled ? (selected) {
-              var newList = List<T>.from(selectedItems);
-              if (selected) {
-                newList.add(item);
-              } else {
-                newList.remove(item);
-              }
-              onChanged(newList);
-            } : null,
+            onSelected: enabled
+                ? (selected) {
+                    var newList = List<T>.from(selectedItems);
+                    if (selected) {
+                      newList.add(item);
+                    } else {
+                      newList.remove(item);
+                    }
+                    onChanged(newList);
+                  }
+                : null,
             selectedColor: theme.colorScheme.primaryContainer,
             checkmarkColor: theme.colorScheme.primary,
             labelStyle: TextStyle(
-              color: isSelected ? theme.colorScheme.primary : theme.colorScheme.onSurface,
+              color: isSelected
+                  ? theme.colorScheme.primary
+                  : theme.colorScheme.onSurface,
               fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
             ),
           );
@@ -282,12 +292,10 @@ class MultiSelectChips<T> extends StatelessWidget {
       ),
     );
   }
-
 }
 
 // Image Picker Field
 class ImagePickerField extends StatefulWidget {
-
   const ImagePickerField({
     super.key,
     required this.label,
@@ -306,7 +314,6 @@ class ImagePickerField extends StatefulWidget {
 
   @override
   State<ImagePickerField> createState() => _ImagePickerFieldState();
-
 }
 
 class _ImagePickerFieldState extends State<ImagePickerField> {
@@ -359,7 +366,8 @@ class _ImagePickerFieldState extends State<ImagePickerField> {
   @override
   Widget build(BuildContext context) {
     var theme = Theme.of(context);
-    var displayImage = _pickedFile != null || (widget.imageUrl?.isNotEmpty ?? false);
+    var displayImage =
+        _pickedFile != null || (widget.imageUrl?.isNotEmpty ?? false);
 
     return FormFieldWrapper(
       label: widget.label,
@@ -380,17 +388,20 @@ class _ImagePickerFieldState extends State<ImagePickerField> {
                   fit: StackFit.expand,
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(AppConstants.radiusMD),
+                      borderRadius:
+                          BorderRadius.circular(AppConstants.radiusMD),
                       child: _pickedFile != null
-                          ? Image.file(
-                              File(_pickedFile!.path),
+                          ? Image.network(
+                              _pickedFile!.path,
                               fit: BoxFit.cover,
                             )
                           : CachedNetworkImage(
                               imageUrl: widget.imageUrl!,
                               fit: BoxFit.cover,
-                              placeholder: (context, url) => const Center(child: CircularProgressIndicator()),
-                              errorWidget: (context, url, error) => const Icon(Icons.error),
+                              placeholder: (context, url) => const Center(
+                                  child: CircularProgressIndicator()),
+                              errorWidget: (context, url, error) =>
+                                  const Icon(Icons.error),
                             ),
                     ),
                     Positioned(
@@ -400,7 +411,8 @@ class _ImagePickerFieldState extends State<ImagePickerField> {
                         backgroundColor: theme.colorScheme.error,
                         radius: 16,
                         child: IconButton(
-                          icon: const Icon(Icons.close, size: 16, color: Colors.white),
+                          icon: const Icon(Icons.close,
+                              size: 16, color: Colors.white),
                           onPressed: _removeImage,
                           padding: EdgeInsets.zero,
                         ),
@@ -433,7 +445,6 @@ class _ImagePickerFieldState extends State<ImagePickerField> {
 
 // Formz Input Widget
 class FormzInputWidget<T extends FormzInput> extends StatelessWidget {
-
   const FormzInputWidget({
     super.key,
     required this.input,
@@ -459,11 +470,14 @@ class FormzInputWidget<T extends FormzInput> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var theme = Theme.of(context);
-    var errorText = input.displayError?.name;
+    var error = input.displayError;
+    var errorText = error?.toString().split('.').last;
 
     return FormFieldWrapper(
       label: label,
-      helperText: input.isPure ? hint : (errorText != null ? _getErrorMessage(errorText) : null),
+      helperText: input.isPure
+          ? hint
+          : (errorText != null ? _getErrorMessage(errorText) : null),
       child: TextFormField(
         initialValue: input.value,
         keyboardType: keyboardType,
@@ -523,12 +537,10 @@ class FormzInputWidget<T extends FormzInput> extends StatelessWidget {
         return 'Invalid input';
     }
   }
-
 }
 
 // OTP Input Field
 class OtpInputField extends StatefulWidget {
-
   const OtpInputField({
     super.key,
     this.length = 6,
@@ -543,7 +555,6 @@ class OtpInputField extends StatefulWidget {
 
   @override
   State<OtpInputField> createState() => _OtpInputFieldState();
-
 }
 
 class _OtpInputFieldState extends State<OtpInputField> {
@@ -600,7 +611,8 @@ class _OtpInputFieldState extends State<OtpInputField> {
               FilteringTextInputFormatter.digitsOnly,
               LengthLimitingTextInputFormatter(1),
             ],
-            style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w600),
+            style: theme.textTheme.headlineSmall
+                ?.copyWith(fontWeight: FontWeight.w600),
             decoration: InputDecoration(
               counterText: '',
               border: OutlineInputBorder(
@@ -615,5 +627,3 @@ class _OtpInputFieldState extends State<OtpInputField> {
     );
   }
 }
-
-

@@ -5,8 +5,6 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../constants/app_constants.dart';
 
-import 'package:baloch_vehicle_service/src/constants/app_constants.dart';
-
 class AppTheme {
   // Primary Colors
   static const Color primaryColor = Color(0xFF1B5E20); // Dark Green
@@ -169,7 +167,8 @@ class AppTheme {
           color: textPrimaryColor,
         ),
         iconTheme: const IconThemeData(color: textPrimaryColor, size: 24),
-        actionsIconTheme: const IconThemeData(color: textPrimaryColor, size: 24),
+        actionsIconTheme:
+            const IconThemeData(color: textPrimaryColor, size: 24),
         surfaceTintColor: Colors.transparent,
       ),
 
@@ -378,10 +377,11 @@ class AppTheme {
         labelColor: primaryColor,
         unselectedLabelColor: textTertiaryColor,
         labelStyle: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-        unselectedLabelStyle: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w400),
+        unselectedLabelStyle:
+            textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w400),
         indicator: const UnderlineTabIndicator(
-          borderSide: const BorderSide(color: primaryColor, width: 3),
-          insets: const EdgeInsets.symmetric(horizontal: AppConstants.spacingMD),
+          borderSide: BorderSide(color: primaryColor, width: 3),
+          insets: EdgeInsets.symmetric(horizontal: AppConstants.spacingMD),
         ),
         dividerColor: Colors.transparent,
         overlayColor: WidgetStateProperty.resolveWith<Color?>(
@@ -400,7 +400,8 @@ class AppTheme {
         selectedColor: primaryColor.withValues(alpha: 0.15),
         disabledColor: surfaceVariantColor.withValues(alpha: 0.5),
         labelStyle: textTheme.labelMedium?.copyWith(color: textPrimaryColor),
-        secondaryLabelStyle: textTheme.labelMedium?.copyWith(color: primaryColor),
+        secondaryLabelStyle:
+            textTheme.labelMedium?.copyWith(color: primaryColor),
         padding: const EdgeInsets.symmetric(
           horizontal: AppConstants.spacingMD,
           vertical: AppConstants.spacingXS,
@@ -424,17 +425,18 @@ class AppTheme {
           fontWeight: FontWeight.w600,
           color: textPrimaryColor,
         ),
-        contentTextStyle: textTheme.bodyMedium?.copyWith(color: textSecondaryColor),
+        contentTextStyle:
+            textTheme.bodyMedium?.copyWith(color: textSecondaryColor),
         surfaceTintColor: Colors.transparent,
       ),
 
       // Bottom Sheet Theme
-      bottomSheetTheme: BottomSheetThemeData(
+      bottomSheetTheme: const BottomSheetThemeData(
         backgroundColor: surfaceColor,
         elevation: AppConstants.elevationLG,
-        shape: const RoundedRectangleBorder(
-          borderRadius: const BorderRadius.vertical(
-            top: const Radius.circular(AppConstants.radiusLG),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppConstants.radiusLG),
           ),
         ),
         surfaceTintColor: Colors.transparent,
@@ -445,7 +447,8 @@ class AppTheme {
       // Snack Bar Theme
       snackBarTheme: SnackBarThemeData(
         backgroundColor: textPrimaryColor.withValues(alpha: 0.9),
-        contentTextStyle: textTheme.bodyMedium?.copyWith(color: textOnPrimaryColor),
+        contentTextStyle:
+            textTheme.bodyMedium?.copyWith(color: textOnPrimaryColor),
         actionTextColor: secondaryLightColor,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
@@ -467,9 +470,12 @@ class AppTheme {
           horizontal: AppConstants.spacingMD,
           vertical: AppConstants.spacingXS,
         ),
-        titleTextStyle: textTheme.titleMedium?.copyWith(color: textPrimaryColor),
-        subtitleTextStyle: textTheme.bodyMedium?.copyWith(color: textSecondaryColor),
-        leadingAndTrailingTextStyle: textTheme.bodyMedium?.copyWith(color: textSecondaryColor),
+        titleTextStyle:
+            textTheme.titleMedium?.copyWith(color: textPrimaryColor),
+        subtitleTextStyle:
+            textTheme.bodyMedium?.copyWith(color: textSecondaryColor),
+        leadingAndTrailingTextStyle:
+            textTheme.bodyMedium?.copyWith(color: textSecondaryColor),
         iconColor: textTertiaryColor,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppConstants.radiusMD),
@@ -557,7 +563,8 @@ class AppTheme {
         thumbColor: primaryColor,
         overlayColor: primaryColor.withValues(alpha: 0.1),
         valueIndicatorColor: primaryColor,
-        valueIndicatorTextStyle: textTheme.labelSmall?.copyWith(color: textOnPrimaryColor),
+        valueIndicatorTextStyle:
+            textTheme.labelSmall?.copyWith(color: textOnPrimaryColor),
       ),
 
       // Tooltip Theme
@@ -673,5 +680,3 @@ extension StatusColorExtension on String {
     }
   }
 }
-
-

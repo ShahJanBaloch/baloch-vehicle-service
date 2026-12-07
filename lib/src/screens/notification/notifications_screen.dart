@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import 'package:baloch_vehicle_service/src/widgets/widgets.dart';
-import 'package:baloch_vehicle_service/src/config/theme.dart';
 import 'package:baloch_vehicle_service/src/providers/providers.dart';
 
 class NotificationsScreen extends ConsumerStatefulWidget {
   const NotificationsScreen({super.key});
 
   @override
-  ConsumerState<NotificationsScreen> createState() => _NotificationsScreenState();
+  ConsumerState<NotificationsScreen> createState() =>
+      _NotificationsScreenState();
 }
 
 class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
@@ -19,7 +18,9 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       var user = ref.read(currentUserProvider);
-      if (user != null) ref.read(notificationStateProvider.notifier).loadNotifications(user.id);
+      if (user != null) {
+        ref.read(notificationStateProvider.notifier).loadNotifications(user.id);
+      }
     });
   }
 
@@ -37,7 +38,11 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
             TextButton(
               onPressed: () {
                 var user = ref.read(currentUserProvider);
-                if (user != null) ref.read(notificationStateProvider.notifier).markAllAsRead(user.id);
+                if (user != null) {
+                  ref
+                      .read(notificationStateProvider.notifier)
+                      .markAllAsRead(user.id);
+                }
               },
               child: const Text('Mark all read'),
             ),
@@ -46,7 +51,10 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
       body: isLoading && notifications.isEmpty
           ? const Center(child: AppLoadingIndicator())
           : notifications.isEmpty
-              ? EmptyState(icon: Icons.notifications_none, title: 'No Notifications', message: 'You\'re all caught up!')
+              ? const EmptyState(
+                  icon: Icons.notifications_none,
+                  title: 'No Notifications',
+                  message: 'You\'re all caught up!')
               : ListView.builder(
                   padding: const EdgeInsets.only(top: 8, bottom: 80),
                   itemCount: notifications.length,
@@ -55,7 +63,11 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                     return NotificationCard(
                       notification: n,
                       onTap: () {
-                        if (!n.isRead) ref.read(notificationStateProvider.notifier).markAsRead(n.id);
+                        if (!n.isRead) {
+                          ref
+                              .read(notificationStateProvider.notifier)
+                              .markAsRead(n.id);
+                        }
                       },
                     );
                   },
@@ -63,7 +75,3 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     );
   }
 }
-
-
-
-

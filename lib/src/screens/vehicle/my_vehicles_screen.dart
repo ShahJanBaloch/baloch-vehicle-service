@@ -3,10 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:baloch_vehicle_service/src/widgets/widgets.dart';
-import 'package:baloch_vehicle_service/src/config/theme.dart';
 import 'package:baloch_vehicle_service/src/providers/providers.dart';
 import 'package:baloch_vehicle_service/src/models/vehicle_model.dart';
-import 'package:baloch_vehicle_service/src/utils/validators.dart';
 
 class MyVehiclesScreen extends ConsumerStatefulWidget {
   const MyVehiclesScreen({super.key});
@@ -29,7 +27,6 @@ class _MyVehiclesScreenState extends ConsumerState<MyVehiclesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    var theme = Theme.of(context);
     var vehicles = ref.watch(userVehiclesProvider);
     var isLoading = ref.watch(vehicleLoadingProvider);
 
@@ -41,7 +38,8 @@ class _MyVehiclesScreenState extends ConsumerState<MyVehiclesScreen> {
               ? EmptyState(
                   icon: Icons.directions_car,
                   title: 'No Vehicles Yet',
-                  message: 'Add your first vehicle to get started with service bookings.',
+                  message:
+                      'Add your first vehicle to get started with service bookings.',
                   actionLabel: 'Add Vehicle',
                   actionIcon: Icons.add,
                   onAction: () => context.go('/vehicles/add'),
@@ -71,16 +69,23 @@ class _MyVehiclesScreenState extends ConsumerState<MyVehiclesScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Delete Vehicle'),
-        content: Text('Are you sure you want to delete ${vehicle.displayName}?'),
+        content:
+            Text('Are you sure you want to delete ${vehicle.displayName}?'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
           TextButton(
             onPressed: () async {
               Navigator.pop(ctx);
-              var result = await ref.read(vehicleStateProvider.notifier).deleteVehicle(vehicle.id);
-              if (mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(result.isSuccess ? 'Vehicle deleted' : 'Failed to delete')));
-              }
+              final messenger = ScaffoldMessenger.maybeOf(ctx);
+              var result = await ref
+                  .read(vehicleStateProvider.notifier)
+                  .deleteVehicle(vehicle.id);
+              if (!mounted) return;
+              messenger?.showSnackBar(SnackBar(
+                  content: Text(result.isSuccess
+                      ? 'Vehicle deleted'
+                      : 'Failed to delete')));
             },
             child: const Text('Delete', style: TextStyle(color: Colors.red)),
           ),
@@ -89,7 +94,3 @@ class _MyVehiclesScreenState extends ConsumerState<MyVehiclesScreen> {
     );
   }
 }
-
-
-
-

@@ -21,7 +21,8 @@ class ServiceCategory with _$ServiceCategory {
     bool? isActive,
   }) = _ServiceCategory;
 
-  factory ServiceCategory.fromJson(Map<String, dynamic> json) => _$ServiceCategoryFromJson(json);
+  factory ServiceCategory.fromJson(Map<String, dynamic> json) =>
+      _$ServiceCategoryFromJson(json);
 }
 
 @freezed
@@ -31,7 +32,12 @@ class Booking with _$Booking {
     required String userId,
     required String vehicleId,
     required String serviceCategoryId,
-    required DateTime preferredDate, required String preferredTime, required String status, required String bookingReference, required DateTime createdAt, String? serviceDescription,
+    required DateTime preferredDate,
+    required String preferredTime,
+    required String status,
+    required String bookingReference,
+    required DateTime createdAt,
+    String? serviceDescription,
     DateTime? confirmedDate,
     String? confirmedTime,
     String? mechanicNotes,
@@ -44,7 +50,8 @@ class Booking with _$Booking {
     ServiceRecord? serviceRecord,
   }) = _Booking;
 
-  factory Booking.fromJson(Map<String, dynamic> json) => _$BookingFromJson(json);
+  factory Booking.fromJson(Map<String, dynamic> json) =>
+      _$BookingFromJson(json);
 }
 
 @freezed
@@ -57,7 +64,8 @@ class BookingFormData with _$BookingFormData {
     String? preferredTime,
   }) = _BookingFormData;
 
-  factory BookingFormData.fromJson(Map<String, dynamic> json) => _$BookingFormDataFromJson(json);
+  factory BookingFormData.fromJson(Map<String, dynamic> json) =>
+      _$BookingFormDataFromJson(json);
 }
 
 @freezed
@@ -70,7 +78,8 @@ class ServiceRecord with _$ServiceRecord {
     required String serviceDescription,
     required double serviceCost,
     required int mileageAtService,
-    required DateTime createdAt, String? mechanicNotes,
+    required DateTime createdAt,
+    String? mechanicNotes,
     List<String>? partsReplaced,
     String? nextServiceDue,
     int? nextServiceMileage,
@@ -80,13 +89,15 @@ class ServiceRecord with _$ServiceRecord {
     Booking? booking,
   }) = _ServiceRecord;
 
-  factory ServiceRecord.fromJson(Map<String, dynamic> json) => _$ServiceRecordFromJson(json);
+  factory ServiceRecord.fromJson(Map<String, dynamic> json) =>
+      _$ServiceRecordFromJson(json);
 }
 
 // Extensions
 extension BookingExtension on Booking {
   bool get canCancel {
-    return [AppConstants.statusRequested, AppConstants.statusConfirmed].contains(status);
+    return [AppConstants.statusRequested, AppConstants.statusConfirmed]
+        .contains(status);
   }
 
   bool get isActive {
@@ -136,11 +147,10 @@ extension BookingFormDataExtension on BookingFormData {
 
   String generateBookingReference() {
     var now = DateTime.now();
-    var dateStr = '${now.year}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}';
-    var random = (now.microsecondsSinceEpoch % 10000).toString().padLeft(4, '0');
+    var dateStr =
+        '${now.year}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}';
+    var random =
+        (now.microsecondsSinceEpoch % 10000).toString().padLeft(4, '0');
     return '${AppConstants.bookingReferencePrefix}$dateStr$random';
   }
 }
-
-
-

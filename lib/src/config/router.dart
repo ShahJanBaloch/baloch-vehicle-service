@@ -9,6 +9,8 @@ import 'package:baloch_vehicle_service/src/screens/auth/onboarding_screen.dart';
 import 'package:baloch_vehicle_service/src/screens/auth/login_screen.dart';
 import 'package:baloch_vehicle_service/src/screens/auth/register_screen.dart';
 import 'package:baloch_vehicle_service/src/screens/auth/forgot_password_screen.dart';
+import 'package:baloch_vehicle_service/src/screens/auth/admin_login_screen.dart';
+import 'package:baloch_vehicle_service/src/screens/admin/admin_dashboard_screen.dart';
 import 'package:baloch_vehicle_service/home.dart';
 import 'package:baloch_vehicle_service/src/screens/vehicle/my_vehicles_screen.dart';
 import 'package:baloch_vehicle_service/src/screens/vehicle/add_vehicle_screen.dart';
@@ -32,22 +34,34 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: '/splash',
     debugLogDiagnostics: true,
     redirect: (context, state) {
-      final isLoggedIn = authState is AuthAuthenticated;
-      var isAuthRoute = state.matchedLocation.startsWith('/auth');
-      var isOnboardingRoute = state.matchedLocation == '/onboarding';
-      var isSplashRoute = state.matchedLocation == '/splash';
+      final isAuthenticated = authState is AuthAuthenticated;
+      final isAdmin = authState is AuthAuthenticated && authState.isAdmin;
+      final location = state.matchedLocation;
+      final isAdminRoute = location.startsWith('/admin');
+      final isAdminLogin = location == '/admin/login';
 
-      // Allow splash screen
-      if (isSplashRoute) return null;
-
-      // If not logged in and trying to access protected routes
-      if (!isLoggedIn && !isAuthRoute && !isOnboardingRoute) {
-        return '/auth/login';
+      if (!isAuthenticated) {
+        if (location == '/splash' ||
+            location == '/onboarding' ||
+            location.startsWith('/auth') ||
+            isAdminLogin) {
+          return null;
+        }
+        return isAdminRoute ? '/admin/login' : '/auth/login';
       }
 
-      // If logged in and trying to access auth routes
-      if (isLoggedIn && isAuthRoute) {
-        return '/home';
+      if (isAdminRoute) {
+        if (!isAdmin) {
+          return '/home';
+        }
+        return isAdminLogin ? '/admin/dashboard' : null;
+      }
+
+      if (location == '/splash' ||
+          location == '/onboarding' ||
+          location.startsWith('/auth') ||
+          isAdmin) {
+        return isAdmin ? '/admin/dashboard' : '/home';
       }
 
       return null;
@@ -82,6 +96,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/auth/forgot-password',
         name: 'forgot-password',
         builder: (context, state) => const ForgotPasswordScreen(),
+      ),
+      GoRoute(
+        path: '/admin/login',
+        name: 'admin-login',
+        builder: (context, state) => const AdminLoginScreen(),
+      ),
+      GoRoute(
+        path: '/admin/dashboard',
+        name: 'admin-dashboard',
+        builder: (context, state) => const AdminDashboardScreen(),
       ),
 
       // Main App Routes (require authentication)
@@ -210,5 +234,3 @@ final routerProvider = Provider<GoRouter>((ref) {
     ),
   );
 });
-
-

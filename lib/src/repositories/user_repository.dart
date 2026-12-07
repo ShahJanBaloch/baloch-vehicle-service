@@ -39,7 +39,8 @@ class UserRepository extends BaseRepository<User> {
     try {
       var user = SupabaseConfig.client.auth.currentUser;
       if (user == null) {
-        return Result.failure(AuthException(message: 'User not authenticated'));
+        return Result.failure(
+            const AuthException(message: 'User not authenticated'));
       }
 
       AppLogger.database('GET_PROFILE', tableName, {'user_id': user.id});
@@ -52,7 +53,8 @@ class UserRepository extends BaseRepository<User> {
       return Result.success(UserProfile.fromJson(response));
     } on PostgrestException catch (e, stackTrace) {
       AppLogger.apiError('GET_PROFILE', tableName, e, stackTrace: stackTrace);
-      return Result.failure(ServerException(message: e.message, statusCode: int.tryParse(e.code ?? '')));
+      return Result.failure(ServerException(
+          message: e.message, statusCode: int.tryParse(e.code ?? '')));
     } catch (e, stackTrace) {
       AppLogger.apiError('GET_PROFILE', tableName, e, stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
@@ -64,7 +66,8 @@ class UserRepository extends BaseRepository<User> {
     try {
       var user = SupabaseConfig.client.auth.currentUser;
       if (user == null) {
-        return Result.failure(AuthException(message: 'User not authenticated'));
+        return Result.failure(
+            const AuthException(message: 'User not authenticated'));
       }
 
       AppLogger.database('UPDATE_PROFILE', tableName, {'user_id': user.id});
@@ -77,7 +80,8 @@ class UserRepository extends BaseRepository<User> {
             'address': profile.address,
             'city': profile.city,
             'country': profile.country,
-            'date_of_birth': profile.dateOfBirth?.toIso8601String().split('T').first,
+            'date_of_birth':
+                profile.dateOfBirth?.toIso8601String().split('T').first,
             'updated_at': DateTime.now().toIso8601String(),
           })
           .eq('id', user.id)
@@ -86,10 +90,13 @@ class UserRepository extends BaseRepository<User> {
 
       return Result.success(UserProfile.fromJson(response));
     } on PostgrestException catch (e, stackTrace) {
-      AppLogger.apiError('UPDATE_PROFILE', tableName, e, stackTrace: stackTrace);
-      return Result.failure(ServerException(message: e.message, statusCode: int.tryParse(e.code ?? '')));
+      AppLogger.apiError('UPDATE_PROFILE', tableName, e,
+          stackTrace: stackTrace);
+      return Result.failure(ServerException(
+          message: e.message, statusCode: int.tryParse(e.code ?? '')));
     } catch (e, stackTrace) {
-      AppLogger.apiError('UPDATE_PROFILE', tableName, e, stackTrace: stackTrace);
+      AppLogger.apiError('UPDATE_PROFILE', tableName, e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
@@ -99,15 +106,20 @@ class UserRepository extends BaseRepository<User> {
     try {
       var user = SupabaseConfig.client.auth.currentUser;
       if (user == null) {
-        return Result.failure(AuthException(message: 'User not authenticated'));
+        return Result.failure(
+            const AuthException(message: 'User not authenticated'));
       }
 
-      var fileName = 'avatars/${user.id}/${DateTime.now().millisecondsSinceEpoch}.jpg';
-      
+      var fileName =
+          'avatars/${user.id}/${DateTime.now().millisecondsSinceEpoch}.jpg';
+
       AppLogger.storage('UPLOAD_AVATAR', fileName, bucket: 'avatars');
-      await SupabaseConfig.client.storage.from('avatars').upload(fileName, filePath);
-      
-      var publicUrl = SupabaseConfig.client.storage.from('avatars').getPublicUrl(fileName);
+      await SupabaseConfig.client.storage
+          .from('avatars')
+          .upload(fileName, filePath);
+
+      var publicUrl =
+          SupabaseConfig.client.storage.from('avatars').getPublicUrl(fileName);
       return Result.success(publicUrl);
     } on supa.StorageException catch (e, stackTrace) {
       AppLogger.apiError('UPLOAD_AVATAR', 'avatars', e, stackTrace: stackTrace);
@@ -120,10 +132,5 @@ class UserRepository extends BaseRepository<User> {
 }
 
 // Provider
-final userRepositoryProvider = Provider<UserRepository>((ref) => UserRepository());
-
-
-
-
-
-
+final userRepositoryProvider =
+    Provider<UserRepository>((ref) => UserRepository());

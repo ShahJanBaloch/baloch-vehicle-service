@@ -13,19 +13,22 @@ class Notification with _$Notification {
     required String title,
     required String message,
     required bool isRead,
-    required DateTime createdAt, String? type,
+    required DateTime createdAt,
+    String? type,
     String? referenceId,
     Map<String, dynamic>? metadata,
   }) = _Notification;
 
-  factory Notification.fromJson(Map<String, dynamic> json) => _$NotificationFromJson(json);
+  factory Notification.fromJson(Map<String, dynamic> json) =>
+      _$NotificationFromJson(json);
 }
 
 @freezed
 class NotificationPreferences with _$NotificationPreferences {
   const factory NotificationPreferences({
     required String userId,
-    required DateTime createdAt, @Default(true) bool bookingConfirmations,
+    required DateTime createdAt,
+    @Default(true) bool bookingConfirmations,
     @Default(true) bool serviceUpdates,
     @Default(true) bool serviceCompletion,
     @Default(true) bool maintenanceReminders,
@@ -36,7 +39,8 @@ class NotificationPreferences with _$NotificationPreferences {
     DateTime? updatedAt,
   }) = _NotificationPreferences;
 
-  factory NotificationPreferences.fromJson(Map<String, dynamic> json) => _$NotificationPreferencesFromJson(json);
+  factory NotificationPreferences.fromJson(Map<String, dynamic> json) =>
+      _$NotificationPreferencesFromJson(json);
 }
 
 // Notification Types
@@ -52,5 +56,3 @@ class NotificationType {
   static const String promotional = 'promotional';
   static const String system = 'system';
 }
-
-

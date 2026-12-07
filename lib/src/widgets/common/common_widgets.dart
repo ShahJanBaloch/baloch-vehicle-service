@@ -7,7 +7,6 @@ import 'package:baloch_vehicle_service/src/utils/extensions.dart';
 
 // Primary Button
 class PrimaryButton extends StatelessWidget {
-
   const PrimaryButton({
     super.key,
     required this.label,
@@ -67,12 +66,10 @@ class PrimaryButton extends StatelessWidget {
       ),
     );
   }
-
 }
 
 // Secondary Button
 class SecondaryButton extends StatelessWidget {
-
   const SecondaryButton({
     super.key,
     required this.label,
@@ -101,7 +98,8 @@ class SecondaryButton extends StatelessWidget {
                 height: 20,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  valueColor: AlwaysStoppedAnimation<Color>(theme.colorScheme.primary),
+                  valueColor:
+                      AlwaysStoppedAnimation<Color>(theme.colorScheme.primary),
                 ),
               )
             : icon != null
@@ -111,12 +109,10 @@ class SecondaryButton extends StatelessWidget {
       ),
     );
   }
-
 }
 
 // Text Button
 class TextActionButton extends StatelessWidget {
-
   const TextActionButton({
     super.key,
     required this.label,
@@ -135,12 +131,10 @@ class TextActionButton extends StatelessWidget {
       label: Text(label),
     );
   }
-
 }
 
 // Custom Text Field
 class CustomTextField extends StatelessWidget {
-
   const CustomTextField({
     super.key,
     required this.label,
@@ -204,12 +198,10 @@ class CustomTextField extends StatelessWidget {
       ),
     );
   }
-
 }
 
 // Password Field with visibility toggle
 class PasswordField extends StatefulWidget {
-
   const PasswordField({
     super.key,
     required this.label,
@@ -232,7 +224,6 @@ class PasswordField extends StatefulWidget {
 
   @override
   State<PasswordField> createState() => _PasswordFieldState();
-
 }
 
 class _PasswordFieldState extends State<PasswordField> {
@@ -253,7 +244,9 @@ class _PasswordFieldState extends State<PasswordField> {
         hintText: widget.hint,
         prefixIcon: const Icon(Icons.lock_outline),
         suffixIcon: IconButton(
-          icon: Icon(_obscureText ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+          icon: Icon(_obscureText
+              ? Icons.visibility_outlined
+              : Icons.visibility_off_outlined),
           onPressed: () => setState(() => _obscureText = !_obscureText),
         ),
       ),
@@ -263,7 +256,6 @@ class _PasswordFieldState extends State<PasswordField> {
 
 // Loading Indicator
 class AppLoadingIndicator extends StatelessWidget {
-
   const AppLoadingIndicator({
     super.key,
     this.size = 24,
@@ -286,14 +278,16 @@ class AppLoadingIndicator extends StatelessWidget {
             height: size,
             child: CircularProgressIndicator(
               strokeWidth: 3,
-              valueColor: AlwaysStoppedAnimation<Color>(color ?? theme.colorScheme.primary),
+              valueColor: AlwaysStoppedAnimation<Color>(
+                  color ?? theme.colorScheme.primary),
             ),
           ),
           if (message != null) ...[
             const SizedBox(height: AppConstants.spacingMD),
             Text(
               message!,
-              style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
               textAlign: TextAlign.center,
             ),
           ],
@@ -301,12 +295,10 @@ class AppLoadingIndicator extends StatelessWidget {
       ),
     );
   }
-
 }
 
 // Full Screen Loading
 class FullScreenLoader extends StatelessWidget {
-
   const FullScreenLoader({
     super.key,
     this.message,
@@ -319,18 +311,17 @@ class FullScreenLoader extends StatelessWidget {
   Widget build(BuildContext context) {
     var theme = Theme.of(context);
     return ColoredBox(
-      color: backgroundColor ?? theme.colorScheme.surface.withValues(alpha: 0.9),
+      color:
+          backgroundColor ?? theme.colorScheme.surface.withValues(alpha: 0.9),
       child: Center(
         child: AppLoadingIndicator(message: message),
       ),
     );
   }
-
 }
 
 // Empty State Widget
 class EmptyState extends StatelessWidget {
-
   const EmptyState({
     super.key,
     required this.icon,
@@ -371,13 +362,15 @@ class EmptyState extends StatelessWidget {
             const SizedBox(height: AppConstants.spacingLG),
             Text(
               title,
-              style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w600),
+              style: theme.textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.w600),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: AppConstants.spacingSM),
             Text(
               message,
-              style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
               textAlign: TextAlign.center,
             ),
             if (actionLabel != null && onAction != null) ...[
@@ -394,12 +387,10 @@ class EmptyState extends StatelessWidget {
       ),
     );
   }
-
 }
 
 // Error State Widget
 class ErrorState extends StatelessWidget {
-
   const ErrorState({
     super.key,
     required this.title,
@@ -438,13 +429,15 @@ class ErrorState extends StatelessWidget {
             const SizedBox(height: AppConstants.spacingLG),
             Text(
               title,
-              style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w600),
+              style: theme.textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.w600),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: AppConstants.spacingSM),
             Text(
               message,
-              style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
               textAlign: TextAlign.center,
             ),
             if (actionLabel != null && onAction != null) ...[
@@ -461,12 +454,10 @@ class ErrorState extends StatelessWidget {
       ),
     );
   }
-
 }
 
 // Status Badge
 class StatusBadge extends StatelessWidget {
-
   const StatusBadge({
     super.key,
     required this.status,
@@ -516,12 +507,10 @@ class StatusBadge extends StatelessWidget {
       ),
     );
   }
-
 }
 
 // Divider with text
 class SectionDivider extends StatelessWidget {
-
   const SectionDivider({
     super.key,
     required this.text,
@@ -537,25 +526,27 @@ class SectionDivider extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: AppConstants.spacingSM),
       child: Row(
         children: [
-          Expanded(child: Divider(color: color ?? theme.dividerColor, thickness: 1)),
+          Expanded(
+              child: Divider(color: color ?? theme.dividerColor, thickness: 1)),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppConstants.spacingMD),
+            padding:
+                const EdgeInsets.symmetric(horizontal: AppConstants.spacingMD),
             child: Text(
               text,
-              style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              style: theme.textTheme.labelMedium
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
           ),
-          Expanded(child: Divider(color: color ?? theme.dividerColor, thickness: 1)),
+          Expanded(
+              child: Divider(color: color ?? theme.dividerColor, thickness: 1)),
         ],
       ),
     );
   }
-
 }
 
 // App Bar with back button
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
-
   const CustomAppBar({
     super.key,
     required this.title,
@@ -580,10 +571,13 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       centerTitle: centerTitle,
       backgroundColor: backgroundColor ?? theme.colorScheme.surface,
       elevation: elevation,
-      leading: leading ?? (Navigator.canPop(context) ? IconButton(
-        icon: const Icon(Icons.arrow_back),
-        onPressed: () => Navigator.pop(context),
-      ) : null),
+      leading: leading ??
+          (Navigator.canPop(context)
+              ? IconButton(
+                  icon: const Icon(Icons.arrow_back),
+                  onPressed: () => Navigator.pop(context),
+                )
+              : null),
       actions: actions,
       surfaceTintColor: Colors.transparent,
     );
@@ -591,12 +585,10 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
-
 }
 
 // Responsive Layout
 class ResponsiveLayout extends StatelessWidget {
-
   const ResponsiveLayout({
     super.key,
     required this.mobile,
@@ -610,7 +602,7 @@ class ResponsiveLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var width = MediaQuery.of(context).size.width;
-    
+
     if (width >= 1200 && desktop != null) return desktop!;
     if (width >= 600 && tablet != null) return tablet!;
     return mobile;
@@ -619,7 +611,6 @@ class ResponsiveLayout extends StatelessWidget {
 
 // Safe Area Wrapper
 class SafeAreaWrapper extends StatelessWidget {
-
   const SafeAreaWrapper({
     super.key,
     required this.child,
@@ -644,7 +635,4 @@ class SafeAreaWrapper extends StatelessWidget {
       child: child,
     );
   }
-
 }
-
-

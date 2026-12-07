@@ -23,11 +23,13 @@ class BookingRepository extends BaseRepository<Booking> {
         'vehicle_id': booking.vehicleId,
         'service_category_id': booking.serviceCategoryId,
         'service_description': booking.serviceDescription,
-        'preferred_date': booking.preferredDate.toIso8601String().split('T').first,
+        'preferred_date':
+            booking.preferredDate.toIso8601String().split('T').first,
         'preferred_time': booking.preferredTime,
         'status': booking.status,
         'booking_reference': booking.bookingReference,
-        'confirmed_date': booking.confirmedDate?.toIso8601String().split('T').first,
+        'confirmed_date':
+            booking.confirmedDate?.toIso8601String().split('T').first,
         'confirmed_time': booking.confirmedTime,
         'mechanic_notes': booking.mechanicNotes,
         'cancellation_reason': booking.cancellationReason,
@@ -40,10 +42,12 @@ class BookingRepository extends BaseRepository<Booking> {
         'vehicle_id': booking.vehicleId,
         'service_category_id': booking.serviceCategoryId,
         'service_description': booking.serviceDescription,
-        'preferred_date': booking.preferredDate.toIso8601String().split('T').first,
+        'preferred_date':
+            booking.preferredDate.toIso8601String().split('T').first,
         'preferred_time': booking.preferredTime,
         'status': booking.status,
-        'confirmed_date': booking.confirmedDate?.toIso8601String().split('T').first,
+        'confirmed_date':
+            booking.confirmedDate?.toIso8601String().split('T').first,
         'confirmed_time': booking.confirmedTime,
         'mechanic_notes': booking.mechanicNotes,
         'cancellation_reason': booking.cancellationReason,
@@ -52,18 +56,17 @@ class BookingRepository extends BaseRepository<Booking> {
       };
 
   // Get user's bookings
-  Future<Result<List<Booking>>> getUserBookings(String userId, {String? status}) async {
+  Future<Result<List<Booking>>> getUserBookings(String userId,
+      {String? status}) async {
     try {
-      AppLogger.database('GET_USER_BOOKINGS', tableName, {'user_id': userId, 'status': status});
-      var query = SupabaseConfig.client
-          .from(tableName)
-          .select('''
+      AppLogger.database('GET_USER_BOOKINGS', tableName,
+          {'user_id': userId, 'status': status});
+      var query = SupabaseConfig.client.from(tableName).select('''
             *,
             vehicle:vehicles(*),
             service_category:service_categories(*),
             service_record:service_records(*)
-          ''')
-          .eq('user_id', userId);
+          ''').eq('user_id', userId);
 
       if (status != null) {
         query = query.eq('status', status);
@@ -71,13 +74,18 @@ class BookingRepository extends BaseRepository<Booking> {
 
       var response = await query.order('created_at', ascending: false);
 
-      var bookings = (response as List).map((json) => fromJson(json as Map<String, dynamic>)).toList();
+      var bookings = (response as List)
+          .map((json) => fromJson(json as Map<String, dynamic>))
+          .toList();
       return Result.success(bookings);
     } on PostgrestException catch (e, stackTrace) {
-      AppLogger.apiError('GET_USER_BOOKINGS', tableName, e, stackTrace: stackTrace);
-      return Result.failure(ServerException(message: e.message, statusCode: int.tryParse(e.code ?? '')));
+      AppLogger.apiError('GET_USER_BOOKINGS', tableName, e,
+          stackTrace: stackTrace);
+      return Result.failure(ServerException(
+          message: e.message, statusCode: int.tryParse(e.code ?? '')));
     } catch (e, stackTrace) {
-      AppLogger.apiError('GET_USER_BOOKINGS', tableName, e, stackTrace: stackTrace);
+      AppLogger.apiError('GET_USER_BOOKINGS', tableName, e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
@@ -85,25 +93,25 @@ class BookingRepository extends BaseRepository<Booking> {
   // Get booking by reference
   Future<Result<Booking?>> getByReference(String bookingReference) async {
     try {
-      AppLogger.database('GET_BY_REFERENCE', tableName, {'booking_reference': bookingReference});
-      var response = await SupabaseConfig.client
-          .from(tableName)
-          .select('''
+      AppLogger.database('GET_BY_REFERENCE', tableName,
+          {'booking_reference': bookingReference});
+      var response = await SupabaseConfig.client.from(tableName).select('''
             *,
             vehicle:vehicles(*),
             service_category:service_categories(*),
             service_record:service_records(*)
-          ''')
-          .eq('booking_reference', bookingReference)
-          .maybeSingle();
+          ''').eq('booking_reference', bookingReference).maybeSingle();
 
       if (response == null) return Result.success(null);
       return Result.success(fromJson(response));
     } on PostgrestException catch (e, stackTrace) {
-      AppLogger.apiError('GET_BY_REFERENCE', tableName, e, stackTrace: stackTrace);
-      return Result.failure(ServerException(message: e.message, statusCode: int.tryParse(e.code ?? '')));
+      AppLogger.apiError('GET_BY_REFERENCE', tableName, e,
+          stackTrace: stackTrace);
+      return Result.failure(ServerException(
+          message: e.message, statusCode: int.tryParse(e.code ?? '')));
     } catch (e, stackTrace) {
-      AppLogger.apiError('GET_BY_REFERENCE', tableName, e, stackTrace: stackTrace);
+      AppLogger.apiError('GET_BY_REFERENCE', tableName, e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
@@ -111,25 +119,25 @@ class BookingRepository extends BaseRepository<Booking> {
   // Get booking with relations
   Future<Result<Booking?>> getWithRelations(String bookingId) async {
     try {
-      AppLogger.database('GET_WITH_RELATIONS', tableName, {'booking_id': bookingId});
-      var response = await SupabaseConfig.client
-          .from(tableName)
-          .select('''
+      AppLogger.database(
+          'GET_WITH_RELATIONS', tableName, {'booking_id': bookingId});
+      var response = await SupabaseConfig.client.from(tableName).select('''
             *,
             vehicle:vehicles(*),
             service_category:service_categories(*),
             service_record:service_records(*)
-          ''')
-          .eq('id', bookingId)
-          .maybeSingle();
+          ''').eq('id', bookingId).maybeSingle();
 
       if (response == null) return Result.success(null);
       return Result.success(fromJson(response));
     } on PostgrestException catch (e, stackTrace) {
-      AppLogger.apiError('GET_WITH_RELATIONS', tableName, e, stackTrace: stackTrace);
-      return Result.failure(ServerException(message: e.message, statusCode: int.tryParse(e.code ?? '')));
+      AppLogger.apiError('GET_WITH_RELATIONS', tableName, e,
+          stackTrace: stackTrace);
+      return Result.failure(ServerException(
+          message: e.message, statusCode: int.tryParse(e.code ?? '')));
     } catch (e, stackTrace) {
-      AppLogger.apiError('GET_WITH_RELATIONS', tableName, e, stackTrace: stackTrace);
+      AppLogger.apiError('GET_WITH_RELATIONS', tableName, e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
@@ -150,14 +158,18 @@ class BookingRepository extends BaseRepository<Booking> {
       };
 
       if (mechanicNotes != null) updates['mechanic_notes'] = mechanicNotes;
-      if (confirmedDate != null) updates['confirmed_date'] = confirmedDate.toIso8601String().split('T').first;
+      if (confirmedDate != null) {
+        updates['confirmed_date'] =
+            confirmedDate.toIso8601String().split('T').first;
+      }
       if (confirmedTime != null) updates['confirmed_time'] = confirmedTime;
       if (cancellationReason != null) {
         updates['cancellation_reason'] = cancellationReason;
         updates['cancelled_at'] = DateTime.now().toIso8601String();
       }
 
-      AppLogger.database('UPDATE_STATUS', tableName, {'booking_id': bookingId, ...updates});
+      AppLogger.database(
+          'UPDATE_STATUS', tableName, {'booking_id': bookingId, ...updates});
       var response = await SupabaseConfig.client
           .from(tableName)
           .update(updates)
@@ -167,13 +179,13 @@ class BookingRepository extends BaseRepository<Booking> {
             vehicle:vehicles(*),
             service_category:service_categories(*),
             service_record:service_records(*)
-          ''')
-          .single();
+          ''').single();
 
       return Result.success(fromJson(response));
     } on PostgrestException catch (e, stackTrace) {
       AppLogger.apiError('UPDATE_STATUS', tableName, e, stackTrace: stackTrace);
-      return Result.failure(ServerException(message: e.message, statusCode: int.tryParse(e.code ?? '')));
+      return Result.failure(ServerException(
+          message: e.message, statusCode: int.tryParse(e.code ?? '')));
     } catch (e, stackTrace) {
       AppLogger.apiError('UPDATE_STATUS', tableName, e, stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
@@ -192,20 +204,14 @@ class BookingRepository extends BaseRepository<Booking> {
   // Get upcoming bookings
   Future<Result<List<Booking>>> getUpcomingBookings(String userId) async {
     try {
-      AppLogger.database('GET_UPCOMING_BOOKINGS', tableName, {'user_id': userId});
-      var now = DateTime.now();
-      var today = DateTime(now.year, now.month, now.day);
-
-      final query = SupabaseConfig.client
-          .from(tableName)
-          .select('''
+      AppLogger.database(
+          'GET_UPCOMING_BOOKINGS', tableName, {'user_id': userId});
+      final query = SupabaseConfig.client.from(tableName).select('''
             *,
             vehicle:vehicles(*),
             service_category:service_categories(*),
             service_record:service_records(*)
-          ''')
-          .eq('user_id', userId)
-          .inFilter('status', [
+          ''').eq('user_id', userId).inFilter('status', [
             AppConstants.statusRequested,
             AppConstants.statusConfirmed,
             AppConstants.statusVehicleReceived,
@@ -214,13 +220,18 @@ class BookingRepository extends BaseRepository<Booking> {
 
       var response = await query.order('preferred_date', ascending: true);
 
-      var bookings = (response as List).map((json) => fromJson(json as Map<String, dynamic>)).toList();
+      var bookings = (response as List)
+          .map((json) => fromJson(json as Map<String, dynamic>))
+          .toList();
       return Result.success(bookings);
     } on PostgrestException catch (e, stackTrace) {
-      AppLogger.apiError('GET_UPCOMING_BOOKINGS', tableName, e, stackTrace: stackTrace);
-      return Result.failure(ServerException(message: e.message, statusCode: int.tryParse(e.code ?? '')));
+      AppLogger.apiError('GET_UPCOMING_BOOKINGS', tableName, e,
+          stackTrace: stackTrace);
+      return Result.failure(ServerException(
+          message: e.message, statusCode: int.tryParse(e.code ?? '')));
     } catch (e, stackTrace) {
-      AppLogger.apiError('GET_UPCOMING_BOOKINGS', tableName, e, stackTrace: stackTrace);
+      AppLogger.apiError('GET_UPCOMING_BOOKINGS', tableName, e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
@@ -246,19 +257,18 @@ class BookingRepository extends BaseRepository<Booking> {
 
       return Result.success(stats);
     } on PostgrestException catch (e, stackTrace) {
-      AppLogger.apiError('GET_BOOKING_STATS', tableName, e, stackTrace: stackTrace);
-      return Result.failure(ServerException(message: e.message, statusCode: int.tryParse(e.code ?? '')));
+      AppLogger.apiError('GET_BOOKING_STATS', tableName, e,
+          stackTrace: stackTrace);
+      return Result.failure(ServerException(
+          message: e.message, statusCode: int.tryParse(e.code ?? '')));
     } catch (e, stackTrace) {
-      AppLogger.apiError('GET_BOOKING_STATS', tableName, e, stackTrace: stackTrace);
+      AppLogger.apiError('GET_BOOKING_STATS', tableName, e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
 }
 
 // Provider
-final bookingRepositoryProvider = Provider<BookingRepository>((ref) => BookingRepository());
-
-
-
-
-
+final bookingRepositoryProvider =
+    Provider<BookingRepository>((ref) => BookingRepository());

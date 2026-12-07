@@ -23,27 +23,26 @@ class VehicleLoading extends VehicleState {
 }
 
 class VehicleLoaded extends VehicleState {
-
   const VehicleLoaded(this.vehicles);
   final List<Vehicle> vehicles;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is VehicleLoaded && runtimeType == other.runtimeType && vehicles == other.vehicles;
+      other is VehicleLoaded &&
+          runtimeType == other.runtimeType &&
+          vehicles == other.vehicles;
 
   @override
   int get hashCode => vehicles.hashCode;
 }
 
 class VehicleError extends VehicleState {
-
   const VehicleError(this.message);
   final String message;
 }
 
 class VehicleOperationLoading extends VehicleState {
-
   const VehicleOperationLoading(this.previousState, this.operation);
   final VehicleState previousState;
   final String operation;
@@ -51,7 +50,6 @@ class VehicleOperationLoading extends VehicleState {
 
 // Vehicle Notifier
 class VehicleNotifier extends StateNotifier<VehicleState> {
-
   VehicleNotifier(this._vehicleRepository) : super(const VehicleInitial());
   final VehicleRepository _vehicleRepository;
 
@@ -66,21 +64,23 @@ class VehicleNotifier extends StateNotifier<VehicleState> {
   }
 
   // Add vehicle
-  Future<Result<Vehicle>> addVehicle(VehicleFormData formData, String userId) async {
+  Future<Result<Vehicle>> addVehicle(
+      VehicleFormData formData, String userId) async {
     var previousState = state;
     state = VehicleOperationLoading(previousState, 'add');
 
     try {
       AppLogger.ui('Vehicle', 'Adding new vehicle');
-      
+
       var vehicle = Vehicle(
-        id: Uuid().v4(),
+        id: const Uuid().v4(),
         userId: userId,
         vehicleType: formData.vehicleType!,
         brand: formData.brand!,
         model: formData.model!,
         manufacturingYear: formData.manufacturingYear!,
-        registrationNumber: formData.registrationNumber!.toUpperCase().replaceAll(' ', ''),
+        registrationNumber:
+            formData.registrationNumber!.toUpperCase().replaceAll(' ', ''),
         fuelType: formData.fuelType!,
         currentMileage: formData.currentMileage!,
         imageUrl: formData.imageUrl,
@@ -113,32 +113,35 @@ class VehicleNotifier extends StateNotifier<VehicleState> {
   }
 
   // Update vehicle
-  Future<Result<Vehicle>> updateVehicle(String vehicleId, VehicleFormData formData) async {
+  Future<Result<Vehicle>> updateVehicle(
+      String vehicleId, VehicleFormData formData) async {
     var previousState = state;
     state = VehicleOperationLoading(previousState, 'update');
 
     try {
       AppLogger.ui('Vehicle', 'Updating vehicle $vehicleId');
-      
-      var updateData = formData.toJsonForUpdate();
-      var result = await _vehicleRepository.update(vehicleId, Vehicle(
-        id: vehicleId,
-        userId: '', // Will be ignored in update
-        vehicleType: formData.vehicleType ?? '',
-        brand: formData.brand ?? '',
-        model: formData.model ?? '',
-        manufacturingYear: formData.manufacturingYear ?? 0,
-        registrationNumber: formData.registrationNumber ?? '',
-        fuelType: formData.fuelType ?? '',
-        currentMileage: formData.currentMileage ?? 0,
-        imageUrl: formData.imageUrl,
-        vin: formData.vin,
-        color: formData.color,
-        engineSize: formData.engineSize,
-        transmissionType: formData.transmissionType,
-        notes: formData.notes,
-        createdAt: DateTime.now(),
-      ),);
+
+      var result = await _vehicleRepository.update(
+        vehicleId,
+        Vehicle(
+          id: vehicleId,
+          userId: '', // Will be ignored in update
+          vehicleType: formData.vehicleType ?? '',
+          brand: formData.brand ?? '',
+          model: formData.model ?? '',
+          manufacturingYear: formData.manufacturingYear ?? 0,
+          registrationNumber: formData.registrationNumber ?? '',
+          fuelType: formData.fuelType ?? '',
+          currentMileage: formData.currentMileage ?? 0,
+          imageUrl: formData.imageUrl,
+          vin: formData.vin,
+          color: formData.color,
+          engineSize: formData.engineSize,
+          transmissionType: formData.transmissionType,
+          notes: formData.notes,
+          createdAt: DateTime.now(),
+        ),
+      );
 
       result.when(
         success: (updatedVehicle) {
@@ -153,7 +156,8 @@ class VehicleNotifier extends StateNotifier<VehicleState> {
       );
       return result;
     } catch (e, stackTrace) {
-      AppLogger.apiError('UPDATE_VEHICLE', 'vehicle', e, stackTrace: stackTrace);
+      AppLogger.apiError('UPDATE_VEHICLE', 'vehicle', e,
+          stackTrace: stackTrace);
       var exception = toAppException(e, stackTrace);
       state = VehicleError(exception.message);
       return Result.failure(exception);
@@ -167,12 +171,13 @@ class VehicleNotifier extends StateNotifier<VehicleState> {
 
     try {
       AppLogger.ui('Vehicle', 'Deleting vehicle $vehicleId');
-      
+
       var result = await _vehicleRepository.delete(vehicleId);
       result.when(
         success: (_) {
           if (previousState is VehicleLoaded) {
-            var updatedList = previousState.vehicles.where((v) => v.id != vehicleId).toList();
+            var updatedList =
+                previousState.vehicles.where((v) => v.id != vehicleId).toList();
             state = VehicleLoaded(updatedList);
           }
         },
@@ -180,7 +185,8 @@ class VehicleNotifier extends StateNotifier<VehicleState> {
       );
       return result;
     } catch (e, stackTrace) {
-      AppLogger.apiError('DELETE_VEHICLE', 'vehicle', e, stackTrace: stackTrace);
+      AppLogger.apiError('DELETE_VEHICLE', 'vehicle', e,
+          stackTrace: stackTrace);
       var exception = toAppException(e, stackTrace);
       state = VehicleError(exception.message);
       return Result.failure(exception);
@@ -193,7 +199,8 @@ class VehicleNotifier extends StateNotifier<VehicleState> {
       AppLogger.ui('Vehicle', 'Uploading image for $vehicleId');
       return await _vehicleRepository.uploadVehicleImage(vehicleId, filePath);
     } catch (e, stackTrace) {
-      AppLogger.apiError('UPLOAD_VEHICLE_IMAGE', 'vehicle', e, stackTrace: stackTrace);
+      AppLogger.apiError('UPLOAD_VEHICLE_IMAGE', 'vehicle', e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
@@ -215,7 +222,8 @@ class VehicleNotifier extends StateNotifier<VehicleState> {
 }
 
 // Providers
-final vehicleStateProvider = StateNotifierProvider<VehicleNotifier, VehicleState>((ref) {
+final vehicleStateProvider =
+    StateNotifierProvider<VehicleNotifier, VehicleState>((ref) {
   var vehicleRepository = ref.watch(vehicleRepositoryProvider);
   return VehicleNotifier(vehicleRepository);
 });
@@ -227,9 +235,6 @@ final userVehiclesProvider = Provider<List<Vehicle>>((ref) {
 
 final vehicleLoadingProvider = Provider<bool>((ref) {
   var vehicleState = ref.watch(vehicleStateProvider);
-  return vehicleState is VehicleLoading || vehicleState is VehicleOperationLoading;
+  return vehicleState is VehicleLoading ||
+      vehicleState is VehicleOperationLoading;
 });
-
-
-
-

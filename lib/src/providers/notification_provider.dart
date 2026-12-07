@@ -21,7 +21,6 @@ class NotificationLoading extends NotificationState {
 }
 
 class NotificationsLoaded extends NotificationState {
-
   const NotificationsLoaded(this.notifications, this.unreadCount);
   final List<Notification> notifications;
   final int unreadCount;
@@ -39,26 +38,26 @@ class NotificationsLoaded extends NotificationState {
 }
 
 class NotificationError extends NotificationState {
-
   const NotificationError(this.message);
   final String message;
 }
 
 // Notification Notifier
 class NotificationNotifier extends StateNotifier<NotificationState> {
-
   NotificationNotifier(this._repository) : super(const NotificationInitial());
   final NotificationRepository _repository;
 
-  Future<void> loadNotifications(String userId, {bool unreadOnly = false}) async {
+  Future<void> loadNotifications(String userId,
+      {bool unreadOnly = false}) async {
     state = const NotificationLoading();
-    
-    var notificationsResult = await _repository.getUserNotifications(userId, unreadOnly: unreadOnly);
+
+    var notificationsResult =
+        await _repository.getUserNotifications(userId, unreadOnly: unreadOnly);
     var unreadCountResult = await _repository.getUnreadCount(userId);
-    
+
     var notifications = notificationsResult.dataOrNull ?? [];
     var unreadCount = unreadCountResult.dataOrNull ?? 0;
-    
+
     state = NotificationsLoaded(notifications, unreadCount);
   }
 
@@ -72,7 +71,8 @@ class NotificationNotifier extends StateNotifier<NotificationState> {
             var updatedNotifications = previousState.notifications.map((n) {
               return n.id == notificationId ? n.copyWith(isRead: true) : n;
             }).toList();
-            state = NotificationsLoaded(updatedNotifications, previousState.unreadCount - 1);
+            state = NotificationsLoaded(
+                updatedNotifications, previousState.unreadCount - 1);
           }
         },
         failure: (exception) => state = NotificationError(exception.message),
@@ -89,7 +89,8 @@ class NotificationNotifier extends StateNotifier<NotificationState> {
       result.when(
         success: (_) {
           if (state is NotificationsLoaded) {
-            var updatedNotifications = (state as NotificationsLoaded).notifications
+            var updatedNotifications = (state as NotificationsLoaded)
+                .notifications
                 .map((n) => n.copyWith(isRead: true))
                 .toList();
             state = NotificationsLoaded(updatedNotifications, 0);
@@ -105,7 +106,8 @@ class NotificationNotifier extends StateNotifier<NotificationState> {
 }
 
 // Providers
-final notificationStateProvider = StateNotifierProvider<NotificationNotifier, NotificationState>((ref) {
+final notificationStateProvider =
+    StateNotifierProvider<NotificationNotifier, NotificationState>((ref) {
   var repository = ref.watch(notificationRepositoryProvider);
   return NotificationNotifier(repository);
 });
@@ -124,5 +126,3 @@ final notificationLoadingProvider = Provider<bool>((ref) {
   var state = ref.watch(notificationStateProvider);
   return state is NotificationLoading;
 });
-
-

@@ -14,7 +14,8 @@ class ServiceRecordRepository extends BaseRepository<ServiceRecord> {
   String get tableName => 'service_records';
 
   @override
-  ServiceRecord fromJson(Map<String, dynamic> json) => ServiceRecord.fromJson(json);
+  ServiceRecord fromJson(Map<String, dynamic> json) =>
+      ServiceRecord.fromJson(json);
 
   @override
   Map<String, dynamic> toInsertJson(ServiceRecord record) => {
@@ -46,9 +47,11 @@ class ServiceRecordRepository extends BaseRepository<ServiceRecord> {
       };
 
   // Get service records for a vehicle
-  Future<Result<List<ServiceRecord>>> getVehicleServiceHistory(String vehicleId) async {
+  Future<Result<List<ServiceRecord>>> getVehicleServiceHistory(
+      String vehicleId) async {
     try {
-      AppLogger.database('GET_VEHICLE_HISTORY', tableName, {'vehicle_id': vehicleId});
+      AppLogger.database(
+          'GET_VEHICLE_HISTORY', tableName, {'vehicle_id': vehicleId});
       var response = await SupabaseConfig.client
           .from(tableName)
           .select('''
@@ -62,13 +65,18 @@ class ServiceRecordRepository extends BaseRepository<ServiceRecord> {
           .eq('vehicle_id', vehicleId)
           .order('service_date', ascending: false);
 
-      var records = (response as List).map((json) => fromJson(json as Map<String, dynamic>)).toList();
+      var records = (response as List)
+          .map((json) => fromJson(json as Map<String, dynamic>))
+          .toList();
       return Result.success(records);
     } on PostgrestException catch (e, stackTrace) {
-      AppLogger.apiError('GET_VEHICLE_HISTORY', tableName, e, stackTrace: stackTrace);
-      return Result.failure(ServerException(message: e.message, statusCode: int.tryParse(e.code ?? '')));
+      AppLogger.apiError('GET_VEHICLE_HISTORY', tableName, e,
+          stackTrace: stackTrace);
+      return Result.failure(ServerException(
+          message: e.message, statusCode: int.tryParse(e.code ?? '')));
     } catch (e, stackTrace) {
-      AppLogger.apiError('GET_VEHICLE_HISTORY', tableName, e, stackTrace: stackTrace);
+      AppLogger.apiError('GET_VEHICLE_HISTORY', tableName, e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
@@ -76,57 +84,61 @@ class ServiceRecordRepository extends BaseRepository<ServiceRecord> {
   // Get service records for a booking
   Future<Result<ServiceRecord?>> getByBookingId(String bookingId) async {
     try {
-      AppLogger.database('GET_BY_BOOKING', tableName, {'booking_id': bookingId});
-      var response = await SupabaseConfig.client
-          .from(tableName)
-          .select('''
+      AppLogger.database(
+          'GET_BY_BOOKING', tableName, {'booking_id': bookingId});
+      var response = await SupabaseConfig.client.from(tableName).select('''
             *,
             vehicle:vehicles(*),
             booking:bookings(
               *,
               service_category:service_categories(*)
             )
-          ''')
-          .eq('booking_id', bookingId)
-          .maybeSingle();
+          ''').eq('booking_id', bookingId).maybeSingle();
 
       if (response == null) return Result.success(null);
       return Result.success(fromJson(response));
     } on PostgrestException catch (e, stackTrace) {
-      AppLogger.apiError('GET_BY_BOOKING', tableName, e, stackTrace: stackTrace);
-      return Result.failure(ServerException(message: e.message, statusCode: int.tryParse(e.code ?? '')));
+      AppLogger.apiError('GET_BY_BOOKING', tableName, e,
+          stackTrace: stackTrace);
+      return Result.failure(ServerException(
+          message: e.message, statusCode: int.tryParse(e.code ?? '')));
     } catch (e, stackTrace) {
-      AppLogger.apiError('GET_BY_BOOKING', tableName, e, stackTrace: stackTrace);
+      AppLogger.apiError('GET_BY_BOOKING', tableName, e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
 
   // Get user's service history
-  Future<Result<List<ServiceRecord>>> getUserServiceHistory(String userId) async {
+  Future<Result<List<ServiceRecord>>> getUserServiceHistory(
+      String userId) async {
     try {
       AppLogger.database('GET_USER_HISTORY', tableName, {'user_id': userId});
       var response = await SupabaseConfig.client
           .from(tableName)
           .select('''
             *,
-            vehicle:vehicles(*),
+            vehicle:vehicles!inner(*),
             booking:bookings(
               *,
               service_category:service_categories(*)
             )
           ''')
-          .eq('vehicle_id', userId) // This should be joined via booking -> vehicle -> user
+          .eq('vehicle.user_id', userId)
           .order('service_date', ascending: false);
 
-      // Note: Need to join properly via booking -> vehicle -> user
-      // For now, get all and filter
-      var records = (response as List).map((json) => fromJson(json as Map<String, dynamic>)).toList();
+      var records = (response as List)
+          .map((json) => fromJson(json as Map<String, dynamic>))
+          .toList();
       return Result.success(records);
     } on PostgrestException catch (e, stackTrace) {
-      AppLogger.apiError('GET_USER_HISTORY', tableName, e, stackTrace: stackTrace);
-      return Result.failure(ServerException(message: e.message, statusCode: int.tryParse(e.code ?? '')));
+      AppLogger.apiError('GET_USER_HISTORY', tableName, e,
+          stackTrace: stackTrace);
+      return Result.failure(ServerException(
+          message: e.message, statusCode: int.tryParse(e.code ?? '')));
     } catch (e, stackTrace) {
-      AppLogger.apiError('GET_USER_HISTORY', tableName, e, stackTrace: stackTrace);
+      AppLogger.apiError('GET_USER_HISTORY', tableName, e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
@@ -146,7 +158,7 @@ class ServiceRecordRepository extends BaseRepository<ServiceRecord> {
   }) async {
     try {
       var record = ServiceRecord(
-        id: Uuid().v4(),
+        id: const Uuid().v4(),
         bookingId: bookingId,
         vehicleId: vehicleId,
         serviceDate: serviceDate,
@@ -160,9 +172,10 @@ class ServiceRecordRepository extends BaseRepository<ServiceRecord> {
         createdAt: DateTime.now(),
       );
 
-      return insert(record);
+      return await insert(record);
     } catch (e, stackTrace) {
-      AppLogger.apiError('CREATE_FROM_BOOKING', tableName, e, stackTrace: stackTrace);
+      AppLogger.apiError('CREATE_FROM_BOOKING', tableName, e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
@@ -170,7 +183,8 @@ class ServiceRecordRepository extends BaseRepository<ServiceRecord> {
   // Get total service cost for a vehicle
   Future<Result<double>> getTotalServiceCost(String vehicleId) async {
     try {
-      AppLogger.database('GET_TOTAL_COST', tableName, {'vehicle_id': vehicleId});
+      AppLogger.database(
+          'GET_TOTAL_COST', tableName, {'vehicle_id': vehicleId});
       var response = await SupabaseConfig.client
           .from(tableName)
           .select('service_cost')
@@ -183,10 +197,13 @@ class ServiceRecordRepository extends BaseRepository<ServiceRecord> {
 
       return Result.success(total);
     } on PostgrestException catch (e, stackTrace) {
-      AppLogger.apiError('GET_TOTAL_COST', tableName, e, stackTrace: stackTrace);
-      return Result.failure(ServerException(message: e.message, statusCode: int.tryParse(e.code ?? '')));
+      AppLogger.apiError('GET_TOTAL_COST', tableName, e,
+          stackTrace: stackTrace);
+      return Result.failure(ServerException(
+          message: e.message, statusCode: int.tryParse(e.code ?? '')));
     } catch (e, stackTrace) {
-      AppLogger.apiError('GET_TOTAL_COST', tableName, e, stackTrace: stackTrace);
+      AppLogger.apiError('GET_TOTAL_COST', tableName, e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
@@ -194,23 +211,36 @@ class ServiceRecordRepository extends BaseRepository<ServiceRecord> {
   // Get upcoming service reminders
   Future<Result<List<ServiceRecord>>> getUpcomingServices(String userId) async {
     try {
-      // This requires a complex query joining vehicles -> bookings -> service_records
-      // For now, return empty - can be optimized later with a database function
-      AppLogger.database('GET_UPCOMING_SERVICES', tableName, {'user_id': userId});
-      return Result.success([]);
+      AppLogger.database(
+          'GET_UPCOMING_SERVICES', tableName, {'user_id': userId});
+      var today = DateTime.now().toIso8601String().split('T').first;
+      var response = await SupabaseConfig.client
+          .from(tableName)
+          .select('''
+            *,
+            vehicle:vehicles!inner(*),
+            booking:bookings(
+              *,
+              service_category:service_categories(*)
+            )
+          ''')
+          .eq('vehicle.user_id', userId)
+          .not('next_service_due', 'is', null)
+          .gte('next_service_due', today)
+          .order('next_service_due', ascending: true);
+
+      var records = (response as List)
+          .map((json) => fromJson(json as Map<String, dynamic>))
+          .toList();
+      return Result.success(records);
     } catch (e, stackTrace) {
-      AppLogger.apiError('GET_UPCOMING_SERVICES', tableName, e, stackTrace: stackTrace);
+      AppLogger.apiError('GET_UPCOMING_SERVICES', tableName, e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
 }
 
 // Provider
-final serviceRecordRepositoryProvider = Provider<ServiceRecordRepository>((ref) => ServiceRecordRepository());
-
-
-
-
-
-
-
+final serviceRecordRepositoryProvider =
+    Provider<ServiceRecordRepository>((ref) => ServiceRecordRepository());

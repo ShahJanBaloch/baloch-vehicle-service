@@ -1,6 +1,6 @@
 #!/bin/sh
 # This is a generated file; do not edit or check into version control.
-export "FLUTTER_ROOT=C:\Users\shahj\development\flutter"
+export "FLUTTER_ROOT=S:\flutter"
 export "FLUTTER_APPLICATION_PATH=S:\Baloch Vehicle Service"
 export "FLUTTER_FRAMEWORK_SWIFT_PACKAGE_PATH=S:\Baloch Vehicle Service\ios\Flutter\ephemeral\Packages\.packages\FlutterFramework"
 export "COCOAPODS_PARALLEL_CODE_SIGN=true"

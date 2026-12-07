@@ -7,5 +7,3 @@ export 'booking_repository.dart';
 export 'service_category_repository.dart';
 export 'service_record_repository.dart';
 export 'notification_repository.dart';
-
-

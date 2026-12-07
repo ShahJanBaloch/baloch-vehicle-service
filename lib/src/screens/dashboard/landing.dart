@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:baloch_vehicle_service/src/widgets/widgets.dart';
-import 'package:baloch_vehicle_service/src/config/theme.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -30,8 +28,12 @@ class HomeScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Good morning,', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-                        Text('Alex Morgan', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+                        Text('Good morning,',
+                            style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant)),
+                        Text('Alex Morgan',
+                            style: theme.textTheme.titleLarge
+                                ?.copyWith(fontWeight: FontWeight.w700)),
                       ],
                     ),
                   ),
@@ -74,13 +76,22 @@ class HomeScreen extends ConsumerWidget {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Icon(Icons.directions_car, color: theme.colorScheme.tertiary),
-                              Text('ACTIVE', style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.primaryContainer)),
+                              Icon(Icons.directions_car,
+                                  color: theme.colorScheme.tertiary),
+                              Text('ACTIVE',
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                      color:
+                                          theme.colorScheme.primaryContainer)),
                             ],
                           ),
                           const SizedBox(height: 12),
-                          Text('3', style: theme.textTheme.displaySmall?.copyWith(color: theme.colorScheme.onPrimary, fontWeight: FontWeight.w800)),
-                          Text('Registered Vehicles', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.primaryContainer)),
+                          Text('3',
+                              style: theme.textTheme.displaySmall?.copyWith(
+                                  color: theme.colorScheme.onPrimary,
+                                  fontWeight: FontWeight.w800)),
+                          Text('Registered Vehicles',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                  color: theme.colorScheme.primaryContainer)),
                         ],
                       ),
                     ),
@@ -92,7 +103,9 @@ class HomeScreen extends ConsumerWidget {
                       decoration: BoxDecoration(
                         color: theme.colorScheme.surfaceContainerLowest,
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: theme.colorScheme.outlineVariant.withValues(alpha: 0.5)),
+                        border: Border.all(
+                            color: theme.colorScheme.outlineVariant
+                                .withValues(alpha: 0.5)),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -106,21 +119,32 @@ class HomeScreen extends ConsumerWidget {
                                   color: theme.colorScheme.tertiaryContainer,
                                   borderRadius: BorderRadius.circular(8),
                                 ),
-                                child: Icon(Icons.event, size: 18, color: theme.colorScheme.onTertiaryContainer),
+                                child: Icon(Icons.event,
+                                    size: 18,
+                                    color:
+                                        theme.colorScheme.onTertiaryContainer),
                               ),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 6, vertical: 2),
                                 decoration: BoxDecoration(
                                   color: theme.colorScheme.tertiaryContainer,
                                   borderRadius: BorderRadius.circular(999),
                                 ),
-                                child: Text('Due Soon', style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onTertiaryContainer)),
+                                child: Text('Due Soon',
+                                    style: theme.textTheme.labelSmall?.copyWith(
+                                        color: theme
+                                            .colorScheme.onTertiaryContainer)),
                               ),
                             ],
                           ),
                           const SizedBox(height: 12),
-                          Text('Dec 14, 2026', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-                          Text('Camry Oil Change', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                          Text('Dec 14, 2026',
+                              style: theme.textTheme.titleMedium
+                                  ?.copyWith(fontWeight: FontWeight.w700)),
+                          Text('Camry Oil Change',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant)),
                         ],
                       ),
                     ),
@@ -132,7 +156,9 @@ class HomeScreen extends ConsumerWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Primary Vehicle', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                  Text('Primary Vehicle',
+                      style: theme.textTheme.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.w700)),
                   TextButton(onPressed: () {}, child: const Text('See All')),
                 ],
               ),
@@ -154,12 +180,17 @@ class HomeScreen extends ConsumerWidget {
                           top: 12,
                           right: 12,
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 4),
                             decoration: BoxDecoration(
                               color: Colors.green.shade100,
                               borderRadius: BorderRadius.circular(999),
                             ),
-                            child: Text('Healthy', style: TextStyle(color: Colors.green.shade800, fontSize: 12, fontWeight: FontWeight.w600)),
+                            child: Text('Healthy',
+                                style: TextStyle(
+                                    color: Colors.green.shade800,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600)),
                           ),
                         ),
                       ],
@@ -175,31 +206,52 @@ class HomeScreen extends ConsumerWidget {
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('2022 Toyota Camry SE', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-                                  Text('ABC-4821', style: theme.textTheme.bodySmall?.copyWith(fontFamily: 'monospace', color: theme.colorScheme.onSurfaceVariant)),
+                                  Text('2022 Toyota Camry SE',
+                                      style: theme.textTheme.titleMedium
+                                          ?.copyWith(
+                                              fontWeight: FontWeight.w700)),
+                                  Text('ABC-4821',
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(
+                                              fontFamily: 'monospace',
+                                              color: theme.colorScheme
+                                                  .onSurfaceVariant)),
                                 ],
                               ),
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
-                                  Text('42,580 km', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
-                                  Text('Odometer', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                                  Text('42,580 km',
+                                      style: theme.textTheme.titleSmall
+                                          ?.copyWith(
+                                              fontWeight: FontWeight.w700)),
+                                  Text('Odometer',
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(
+                                              color: theme.colorScheme
+                                                  .onSurfaceVariant)),
                                 ],
                               ),
                             ],
                           ),
                           const SizedBox(height: 12),
-                          Divider(color: theme.colorScheme.outlineVariant.withValues(alpha: 0.4)),
+                          Divider(
+                              color: theme.colorScheme.outlineVariant
+                                  .withValues(alpha: 0.4)),
                           const SizedBox(height: 8),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text('Last service: Sep 12, 2026', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                              Text('Last service: Sep 12, 2026',
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                      color:
+                                          theme.colorScheme.onSurfaceVariant)),
                               FilledButton(
                                 onPressed: () {},
                                 style: FilledButton.styleFrom(
                                   backgroundColor: theme.colorScheme.primary,
-                                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 14, vertical: 8),
                                 ),
                                 child: const Text('View Details'),
                               ),
@@ -213,7 +265,9 @@ class HomeScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 24),
               // Quick actions
-              Text('Quick Actions', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+              Text('Quick Actions',
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w700)),
               const SizedBox(height: 12),
               GridView.count(
                 crossAxisCount: 2,
@@ -223,10 +277,26 @@ class HomeScreen extends ConsumerWidget {
                 crossAxisSpacing: 12,
                 childAspectRatio: 2.6,
                 children: [
-                  _QuickAction(icon: Icons.add_circle, label: 'Add Vehicle', color: theme.colorScheme.primaryContainer, iconColor: theme.colorScheme.onPrimaryContainer),
-                  _QuickAction(icon: Icons.build_circle, label: 'Book Service', color: theme.colorScheme.tertiaryContainer, iconColor: theme.colorScheme.onTertiaryContainer),
-                  _QuickAction(icon: Icons.garage, label: 'My Vehicles', color: theme.colorScheme.secondaryContainer, iconColor: theme.colorScheme.onSecondaryContainer),
-                  _QuickAction(icon: Icons.receipt_long, label: 'Service History', color: Colors.green.shade100, iconColor: Colors.green.shade800),
+                  _QuickAction(
+                      icon: Icons.add_circle,
+                      label: 'Add Vehicle',
+                      color: theme.colorScheme.primaryContainer,
+                      iconColor: theme.colorScheme.onPrimaryContainer),
+                  _QuickAction(
+                      icon: Icons.build_circle,
+                      label: 'Book Service',
+                      color: theme.colorScheme.tertiaryContainer,
+                      iconColor: theme.colorScheme.onTertiaryContainer),
+                  _QuickAction(
+                      icon: Icons.garage,
+                      label: 'My Vehicles',
+                      color: theme.colorScheme.secondaryContainer,
+                      iconColor: theme.colorScheme.onSecondaryContainer),
+                  _QuickAction(
+                      icon: Icons.receipt_long,
+                      label: 'Service History',
+                      color: Colors.green.shade100,
+                      iconColor: Colors.green.shade800),
                 ],
               ),
               const SizedBox(height: 24),
@@ -234,7 +304,9 @@ class HomeScreen extends ConsumerWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Recent Activity', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                  Text('Recent Activity',
+                      style: theme.textTheme.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.w700)),
                   TextButton(onPressed: () {}, child: const Text('Track Live')),
                 ],
               ),
@@ -243,17 +315,23 @@ class HomeScreen extends ConsumerWidget {
                 child: ListTile(
                   leading: CircleAvatar(
                     backgroundColor: theme.colorScheme.secondaryContainer,
-                    child: Icon(Icons.tire_repair, color: theme.colorScheme.onSecondaryContainer),
+                    child: Icon(Icons.tire_repair,
+                        color: theme.colorScheme.onSecondaryContainer),
                   ),
                   title: const Text('Brake Pad & Rotor Check'),
-                  subtitle: const Text('Honda CR-V · In Progress'),
+                  subtitle: const Text('Honda CR-V Â· In Progress'),
                   trailing: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
                       color: theme.colorScheme.secondaryContainer,
                       borderRadius: BorderRadius.circular(999),
                     ),
-                    child: Text('Live', style: TextStyle(color: theme.colorScheme.onSecondaryContainer, fontSize: 12, fontWeight: FontWeight.w600)),
+                    child: Text('Live',
+                        style: TextStyle(
+                            color: theme.colorScheme.onSecondaryContainer,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600)),
                   ),
                   onTap: () {},
                 ),
@@ -266,11 +344,26 @@ class HomeScreen extends ConsumerWidget {
       bottomNavigationBar: NavigationBar(
         onDestinationSelected: (_) {},
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-          NavigationDestination(icon: Icon(Icons.directions_car_outlined), selectedIcon: Icon(Icons.directions_car), label: 'My Vehicles'),
-          NavigationDestination(icon: Icon(Icons.calendar_month_outlined), selectedIcon: Icon(Icons.calendar_month), label: 'Bookings'),
-          NavigationDestination(icon: Icon(Icons.history_outlined), selectedIcon: Icon(Icons.history), label: 'History'),
-          NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Profile'),
+          NavigationDestination(
+              icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home),
+              label: 'Home'),
+          NavigationDestination(
+              icon: Icon(Icons.directions_car_outlined),
+              selectedIcon: Icon(Icons.directions_car),
+              label: 'My Vehicles'),
+          NavigationDestination(
+              icon: Icon(Icons.calendar_month_outlined),
+              selectedIcon: Icon(Icons.calendar_month),
+              label: 'Bookings'),
+          NavigationDestination(
+              icon: Icon(Icons.history_outlined),
+              selectedIcon: Icon(Icons.history),
+              label: 'History'),
+          NavigationDestination(
+              icon: Icon(Icons.person_outline),
+              selectedIcon: Icon(Icons.person),
+              label: 'Profile'),
         ],
       ),
     );
@@ -278,7 +371,11 @@ class HomeScreen extends ConsumerWidget {
 }
 
 class _QuickAction extends StatelessWidget {
-  const _QuickAction({required this.icon, required this.label, required this.color, required this.iconColor});
+  const _QuickAction(
+      {required this.icon,
+      required this.label,
+      required this.color,
+      required this.iconColor});
   final IconData icon;
   final String label;
   final Color color;
@@ -294,28 +391,28 @@ class _QuickAction extends StatelessWidget {
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surfaceContainerLowest,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5)),
+          border: Border.all(
+              color: Theme.of(context)
+                  .colorScheme
+                  .outlineVariant
+                  .withValues(alpha: 0.5)),
         ),
         child: Row(
           children: [
             Container(
               width: 40,
               height: 40,
-              decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(8)),
+              decoration: BoxDecoration(
+                  color: color, borderRadius: BorderRadius.circular(8)),
               child: Icon(icon, color: iconColor),
             ),
             const SizedBox(width: 8),
-            Expanded(child: Text(label, style: Theme.of(context).textTheme.titleSmall)),
+            Expanded(
+                child:
+                    Text(label, style: Theme.of(context).textTheme.titleSmall)),
           ],
         ),
       ),
     );
   }
-
 }
-
-
-
-
-
-

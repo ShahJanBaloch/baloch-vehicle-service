@@ -16,7 +16,6 @@ Thumbs.db
 
 # Environment
 .env
-lib/src/config/env.dart
 
 # Logs
 *.log
@@ -37,9 +36,6 @@ windows/build/
 *.g.dart
 *.freezed.dart
 *.gr.dart
-
-# Test
-test/*.dart
 
 # Firebase
 google-services.json

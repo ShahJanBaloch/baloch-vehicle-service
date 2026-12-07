@@ -24,7 +24,6 @@ class BookingLoading extends BookingState {
 }
 
 class BookingsLoaded extends BookingState {
-
   const BookingsLoaded(this.bookings, this.stats);
   final List<Booking> bookings;
   final Map<String, int> stats;
@@ -42,40 +41,48 @@ class BookingsLoaded extends BookingState {
 }
 
 class BookingError extends BookingState {
-
   const BookingError(this.message);
   final String message;
 }
 
 class BookingOperationLoading extends BookingState {
-
   const BookingOperationLoading(this.previousState, this.operation);
   final BookingState previousState;
   final String operation;
 }
 
 class BookingDetailLoaded extends BookingState {
-
   const BookingDetailLoaded(this.booking);
   final Booking booking;
 }
 
 // Booking Notifier
 class BookingNotifier extends StateNotifier<BookingState> {
-
   BookingNotifier(this._bookingRepository) : super(const BookingInitial());
   final BookingRepository _bookingRepository;
 
   // Load user's bookings
   Future<void> loadBookings(String userId, {String? status}) async {
     state = const BookingLoading();
-    
-    var bookingsResult = await _bookingRepository.getUserBookings(userId, status: status);
+
+    var bookingsResult =
+        await _bookingRepository.getUserBookings(userId, status: status);
+    final bookingsError = bookingsResult.exceptionOrNull;
+    if (bookingsError != null) {
+      state = BookingError(bookingsError.message);
+      return;
+    }
+
     var statsResult = await _bookingRepository.getBookingStats(userId);
-    
-    var bookings = bookingsResult.dataOrNull ?? [];
-    var stats = statsResult.dataOrNull ?? {};
-    
+    final statsError = statsResult.exceptionOrNull;
+    if (statsError != null) {
+      state = BookingError(statsError.message);
+      return;
+    }
+
+    var bookings = bookingsResult.dataOrNull!;
+    var stats = statsResult.dataOrNull!;
+
     state = BookingsLoaded(bookings, stats);
   }
 
@@ -90,15 +97,16 @@ class BookingNotifier extends StateNotifier<BookingState> {
   }
 
   // Create booking
-  Future<Result<Booking>> createBooking(BookingFormData formData, String userId) async {
+  Future<Result<Booking>> createBooking(
+      BookingFormData formData, String userId) async {
     var previousState = state;
     state = BookingOperationLoading(previousState, 'create');
 
     try {
       AppLogger.ui('Booking', 'Creating new booking');
-      
+
       var booking = Booking(
-        id: Uuid().v4(),
+        id: const Uuid().v4(),
         userId: userId,
         vehicleId: formData.vehicleId!,
         serviceCategoryId: formData.serviceCategoryId!,
@@ -114,14 +122,16 @@ class BookingNotifier extends StateNotifier<BookingState> {
       result.when(
         success: (newBooking) {
           if (previousState is BookingsLoaded) {
-            state = BookingsLoaded([newBooking, ...previousState.bookings], previousState.stats);
+            state = BookingsLoaded(
+                [newBooking, ...previousState.bookings], previousState.stats);
           }
         },
         failure: (exception) => state = BookingError(exception.message),
       );
       return result;
     } catch (e, stackTrace) {
-      AppLogger.apiError('CREATE_BOOKING', 'booking', e, stackTrace: stackTrace);
+      AppLogger.apiError('CREATE_BOOKING', 'booking', e,
+          stackTrace: stackTrace);
       var exception = toAppException(e, stackTrace);
       state = BookingError(exception.message);
       return Result.failure(exception);
@@ -143,17 +153,20 @@ class BookingNotifier extends StateNotifier<BookingState> {
       );
       return result;
     } catch (e, stackTrace) {
-      AppLogger.apiError('GET_BOOKING_DETAILS', 'booking', e, stackTrace: stackTrace);
+      AppLogger.apiError('GET_BOOKING_DETAILS', 'booking', e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
 
   // Get booking by reference
-  Future<Result<Booking?>> getBookingByReference(String bookingReference) async {
+  Future<Result<Booking?>> getBookingByReference(
+      String bookingReference) async {
     try {
       return await _bookingRepository.getByReference(bookingReference);
     } catch (e, stackTrace) {
-      AppLogger.apiError('GET_BOOKING_BY_REF', 'booking', e, stackTrace: stackTrace);
+      AppLogger.apiError('GET_BOOKING_BY_REF', 'booking', e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
@@ -165,7 +178,7 @@ class BookingNotifier extends StateNotifier<BookingState> {
 
     try {
       AppLogger.ui('Booking', 'Cancelling booking $bookingId');
-      
+
       var result = await _bookingRepository.cancelBooking(bookingId, reason);
       result.when(
         success: (updatedBooking) {
@@ -174,7 +187,8 @@ class BookingNotifier extends StateNotifier<BookingState> {
               return b.id == bookingId ? updatedBooking : b;
             }).toList();
             state = BookingsLoaded(updatedList, previousState.stats);
-          } else if (previousState is BookingDetailLoaded && previousState.booking.id == bookingId) {
+          } else if (previousState is BookingDetailLoaded &&
+              previousState.booking.id == bookingId) {
             state = BookingDetailLoaded(updatedBooking);
           }
         },
@@ -182,7 +196,8 @@ class BookingNotifier extends StateNotifier<BookingState> {
       );
       return result;
     } catch (e, stackTrace) {
-      AppLogger.apiError('CANCEL_BOOKING', 'booking', e, stackTrace: stackTrace);
+      AppLogger.apiError('CANCEL_BOOKING', 'booking', e,
+          stackTrace: stackTrace);
       var exception = toAppException(e, stackTrace);
       state = BookingError(exception.message);
       return Result.failure(exception);
@@ -208,7 +223,8 @@ class BookingNotifier extends StateNotifier<BookingState> {
         cancellationReason: cancellationReason,
       );
     } catch (e, stackTrace) {
-      AppLogger.apiError('UPDATE_BOOKING_STATUS', 'booking', e, stackTrace: stackTrace);
+      AppLogger.apiError('UPDATE_BOOKING_STATUS', 'booking', e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
@@ -220,7 +236,8 @@ class BookingNotifier extends StateNotifier<BookingState> {
 }
 
 // Providers
-final bookingStateProvider = StateNotifierProvider<BookingNotifier, BookingState>((ref) {
+final bookingStateProvider =
+    StateNotifierProvider<BookingNotifier, BookingState>((ref) {
   var bookingRepository = ref.watch(bookingRepositoryProvider);
   return BookingNotifier(bookingRepository);
 });
@@ -237,15 +254,11 @@ final bookingStatsProvider = Provider<Map<String, int>>((ref) {
 
 final bookingLoadingProvider = Provider<bool>((ref) {
   var bookingState = ref.watch(bookingStateProvider);
-  return bookingState is BookingLoading || bookingState is BookingOperationLoading;
+  return bookingState is BookingLoading ||
+      bookingState is BookingOperationLoading;
 });
 
 final bookingDetailProvider = Provider<Booking?>((ref) {
   var bookingState = ref.watch(bookingStateProvider);
   return bookingState is BookingDetailLoaded ? bookingState.booking : null;
 });
-
-
-
-
-

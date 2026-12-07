@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:baloch_vehicle_service/src/widgets/widgets.dart';
-import 'package:baloch_vehicle_service/src/config/theme.dart';
 import 'package:baloch_vehicle_service/src/providers/providers.dart';
 import 'package:baloch_vehicle_service/src/models/booking_model.dart';
 import 'package:baloch_vehicle_service/src/utils/extensions.dart';
@@ -24,17 +23,21 @@ class _MyBookingsScreenState extends ConsumerState<MyBookingsScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       var user = ref.read(currentUserProvider);
-      if (user != null) ref.read(bookingStateProvider.notifier).loadBookings(user.id);
+      if (user != null) {
+        ref.read(bookingStateProvider.notifier).loadBookings(user.id);
+      }
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    var theme = Theme.of(context);
+    var bookingState = ref.watch(bookingStateProvider);
     var bookings = ref.watch(userBookingsProvider);
     var isLoading = ref.watch(bookingLoadingProvider);
 
-    var filtered = _filterStatus == null ? bookings : bookings.where((b) => b.status == _filterStatus).toList();
+    var filtered = _filterStatus == null
+        ? bookings
+        : bookings.where((b) => b.status == _filterStatus).toList();
 
     return Scaffold(
       appBar: AppBar(title: const Text('My Bookings')),
@@ -45,20 +48,54 @@ class _MyBookingsScreenState extends ConsumerState<MyBookingsScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Row(
               children: [
-                FilterChip(label: const Text('All'), selected: _filterStatus == null, onSelected: (_) => setState(() => _filterStatus = null)),
+                FilterChip(
+                    label: const Text('All'),
+                    selected: _filterStatus == null,
+                    onSelected: (_) => setState(() => _filterStatus = null)),
                 const SizedBox(width: 8),
-                ...AppConstants.bookingStatuses.map((s) => Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: FilterChip(label: Text(s.capitalizeWords), selected: _filterStatus == s, onSelected: (_) => setState(() => _filterStatus = s)),
-                ),),
+                ...AppConstants.bookingStatuses.map(
+                  (s) => Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: FilterChip(
+                        label: Text(s.capitalizeWords),
+                        selected: _filterStatus == s,
+                        onSelected: (_) => setState(() => _filterStatus = s)),
+                  ),
+                ),
               ],
             ),
           ),
           Expanded(
             child: isLoading && filtered.isEmpty
                 ? const Center(child: AppLoadingIndicator())
-                : filtered.isEmpty
-                    ? EmptyState(icon: Icons.calendar_month, title: 'No Bookings', message: 'You have no bookings yet.', actionLabel: 'Book Service', onAction: () => context.go('/book-service'))
+                : bookingState is BookingError
+                    ? Center(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(bookingState.message),
+                            const SizedBox(height: 12),
+                            FilledButton(
+                              onPressed: () {
+                                final user = ref.read(currentUserProvider);
+                                if (user != null) {
+                                  ref
+                                      .read(bookingStateProvider.notifier)
+                                      .loadBookings(user.id);
+                                }
+                              },
+                              child: const Text('Retry'),
+                            ),
+                          ],
+                        ),
+                      )
+                    : filtered.isEmpty
+                    ? EmptyState(
+                        icon: Icons.calendar_month,
+                        title: 'No Bookings',
+                        message: 'You have no bookings yet.',
+                        actionLabel: 'Book Service',
+                        onAction: () => context.go('/book-service'))
                     : ListView.builder(
                         padding: const EdgeInsets.only(bottom: 80),
                         itemCount: filtered.length,
@@ -67,7 +104,9 @@ class _MyBookingsScreenState extends ConsumerState<MyBookingsScreen> {
                           return BookingCard(
                             booking: b,
                             onTap: () => context.go('/bookings/${b.id}'),
-                            onCancel: b.canCancel ? () => _cancelBooking(context, b) : null,
+                            onCancel: b.canCancel
+                                ? () => _cancelBooking(context, b)
+                                : null,
                           );
                         },
                       ),
@@ -87,25 +126,36 @@ class _MyBookingsScreenState extends ConsumerState<MyBookingsScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Cancel Booking'),
-        content: TextField(controller: controller, decoration: const InputDecoration(labelText: 'Reason (optional)')),
+        content: TextField(
+            controller: controller,
+            decoration: const InputDecoration(labelText: 'Reason (optional)')),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('No')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx), child: const Text('No')),
           TextButton(
             onPressed: () async {
               Navigator.pop(ctx);
-              var result = await ref.read(bookingStateProvider.notifier).cancelBooking(booking.id, controller.text.trim().isEmpty ? 'Cancelled by user' : controller.text.trim());
-              if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(result.isSuccess ? 'Booking cancelled' : 'Failed')));
+              final messenger = ScaffoldMessenger.maybeOf(ctx);
+              var result = await ref
+                  .read(bookingStateProvider.notifier)
+                  .cancelBooking(
+                      booking.id,
+                      controller.text.trim().isEmpty
+                          ? 'Cancelled by user'
+                          : controller.text.trim());
+              if (!mounted) return;
+              messenger?.showSnackBar(
+                SnackBar(
+                  content:
+                      Text(result.isSuccess ? 'Booking cancelled' : 'Failed'),
+                ),
+              );
             },
-            child: const Text('Cancel Booking', style: TextStyle(color: Colors.red)),
+            child: const Text('Cancel Booking',
+                style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
     );
   }
 }
-
-
-
-
-
-

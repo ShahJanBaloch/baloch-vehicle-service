@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:baloch_vehicle_service/src/widgets/widgets.dart';
-import 'package:baloch_vehicle_service/src/config/theme.dart';
 
 class UserProfileScreen extends ConsumerWidget {
   const UserProfileScreen({super.key});
@@ -9,24 +8,23 @@ class UserProfileScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'user_profile_screen'),
+      appBar: const CustomAppBar(title: 'user_profile_screen'),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.construction, size: 64, color: Theme.of(context).colorScheme.primary),
+            Icon(Icons.construction,
+                size: 64, color: Theme.of(context).colorScheme.primary),
             const SizedBox(height: 16),
-            Text('user_profile_screen', style: Theme.of(context).textTheme.headlineSmall),
+            Text('user_profile_screen',
+                style: Theme.of(context).textTheme.headlineSmall),
             const SizedBox(height: 8),
-            Text('Screen under construction', style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+            Text('Screen under construction',
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant)),
           ],
         ),
       ),
     );
   }
 }
-
-
-
-
-

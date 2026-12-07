@@ -15,7 +15,8 @@ class NotificationRepository extends BaseRepository<Notification> {
   String get tableName => 'notifications';
 
   @override
-  Notification fromJson(Map<String, dynamic> json) => Notification.fromJson(json);
+  Notification fromJson(Map<String, dynamic> json) =>
+      Notification.fromJson(json);
 
   @override
   Map<String, dynamic> toInsertJson(Notification notification) => {
@@ -36,27 +37,33 @@ class NotificationRepository extends BaseRepository<Notification> {
       };
 
   // Get user's notifications
-  Future<Result<List<Notification>>> getUserNotifications(String userId, {bool unreadOnly = false}) async {
+  Future<Result<List<Notification>>> getUserNotifications(String userId,
+      {bool unreadOnly = false}) async {
     try {
-      AppLogger.database('GET_USER_NOTIFICATIONS', tableName, {'user_id': userId, 'unread_only': unreadOnly});
-      var query = SupabaseConfig.client
-          .from(tableName)
-          .select()
-          .eq('user_id', userId);
+      AppLogger.database('GET_USER_NOTIFICATIONS', tableName,
+          {'user_id': userId, 'unread_only': unreadOnly});
+      var query =
+          SupabaseConfig.client.from(tableName).select().eq('user_id', userId);
 
       if (unreadOnly) {
         query = query.eq('is_read', false);
       }
 
-      var response = await query.order('created_at', ascending: false).limit(50);
+      var response =
+          await query.order('created_at', ascending: false).limit(50);
 
-      var notifications = (response as List).map((json) => fromJson(json as Map<String, dynamic>)).toList();
+      var notifications = (response as List)
+          .map((json) => fromJson(json as Map<String, dynamic>))
+          .toList();
       return Result.success(notifications);
     } on PostgrestException catch (e, stackTrace) {
-      AppLogger.apiError('GET_USER_NOTIFICATIONS', tableName, e, stackTrace: stackTrace);
-      return Result.failure(ServerException(message: e.message, statusCode: int.tryParse(e.code ?? '')));
+      AppLogger.apiError('GET_USER_NOTIFICATIONS', tableName, e,
+          stackTrace: stackTrace);
+      return Result.failure(ServerException(
+          message: e.message, statusCode: int.tryParse(e.code ?? '')));
     } catch (e, stackTrace) {
-      AppLogger.apiError('GET_USER_NOTIFICATIONS', tableName, e, stackTrace: stackTrace);
+      AppLogger.apiError('GET_USER_NOTIFICATIONS', tableName, e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
@@ -72,10 +79,13 @@ class NotificationRepository extends BaseRepository<Notification> {
           .eq('is_read', false);
       return Result.success((response as List).length);
     } on PostgrestException catch (e, stackTrace) {
-      AppLogger.apiError('GET_UNREAD_COUNT', tableName, e, stackTrace: stackTrace);
-      return Result.failure(ServerException(message: e.message, statusCode: int.tryParse(e.code ?? '')));
+      AppLogger.apiError('GET_UNREAD_COUNT', tableName, e,
+          stackTrace: stackTrace);
+      return Result.failure(ServerException(
+          message: e.message, statusCode: int.tryParse(e.code ?? '')));
     } catch (e, stackTrace) {
-      AppLogger.apiError('GET_UNREAD_COUNT', tableName, e, stackTrace: stackTrace);
+      AppLogger.apiError('GET_UNREAD_COUNT', tableName, e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
@@ -83,15 +93,16 @@ class NotificationRepository extends BaseRepository<Notification> {
   // Mark as read
   Future<Result<void>> markAsRead(String notificationId) async {
     try {
-      AppLogger.database('MARK_AS_READ', tableName, {'notification_id': notificationId});
+      AppLogger.database(
+          'MARK_AS_READ', tableName, {'notification_id': notificationId});
       await SupabaseConfig.client
           .from(tableName)
-          .update({'is_read': true})
-          .eq('id', notificationId);
+          .update({'is_read': true}).eq('id', notificationId);
       return Result.success(null);
     } on PostgrestException catch (e, stackTrace) {
       AppLogger.apiError('MARK_AS_READ', tableName, e, stackTrace: stackTrace);
-      return Result.failure(ServerException(message: e.message, statusCode: int.tryParse(e.code ?? '')));
+      return Result.failure(ServerException(
+          message: e.message, statusCode: int.tryParse(e.code ?? '')));
     } catch (e, stackTrace) {
       AppLogger.apiError('MARK_AS_READ', tableName, e, stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
@@ -109,10 +120,13 @@ class NotificationRepository extends BaseRepository<Notification> {
           .eq('is_read', false);
       return Result.success(null);
     } on PostgrestException catch (e, stackTrace) {
-      AppLogger.apiError('MARK_ALL_AS_READ', tableName, e, stackTrace: stackTrace);
-      return Result.failure(ServerException(message: e.message, statusCode: int.tryParse(e.code ?? '')));
+      AppLogger.apiError('MARK_ALL_AS_READ', tableName, e,
+          stackTrace: stackTrace);
+      return Result.failure(ServerException(
+          message: e.message, statusCode: int.tryParse(e.code ?? '')));
     } catch (e, stackTrace) {
-      AppLogger.apiError('MARK_ALL_AS_READ', tableName, e, stackTrace: stackTrace);
+      AppLogger.apiError('MARK_ALL_AS_READ', tableName, e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
@@ -128,7 +142,7 @@ class NotificationRepository extends BaseRepository<Notification> {
   }) async {
     try {
       var notification = Notification(
-        id: Uuid().v4(),
+        id: const Uuid().v4(),
         userId: userId,
         title: title,
         message: message,
@@ -139,15 +153,17 @@ class NotificationRepository extends BaseRepository<Notification> {
         createdAt: DateTime.now(),
       );
 
-      return insert(notification);
+      return await insert(notification);
     } catch (e, stackTrace) {
-      AppLogger.apiError('CREATE_NOTIFICATION', tableName, e, stackTrace: stackTrace);
+      AppLogger.apiError('CREATE_NOTIFICATION', tableName, e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
 
   // Create booking confirmation notification
-  Future<Result<Notification>> createBookingConfirmation(String userId, String bookingReference) async {
+  Future<Result<Notification>> createBookingConfirmation(
+      String userId, String bookingReference) async {
     return createNotification(
       userId: userId,
       title: 'Booking Confirmed',
@@ -169,11 +185,13 @@ class NotificationRepository extends BaseRepository<Notification> {
 
     if (status == AppConstants.statusConfirmed) {
       title = 'Booking Confirmed';
-      message = 'Your service booking ($bookingReference) has been confirmed by the service center.';
+      message =
+          'Your service booking ($bookingReference) has been confirmed by the service center.';
       type = NotificationType.bookingConfirmed;
     } else if (status == AppConstants.statusVehicleReceived) {
       title = 'Vehicle Received';
-      message = 'Your vehicle has been received for service ($bookingReference).';
+      message =
+          'Your vehicle has been received for service ($bookingReference).';
       type = NotificationType.vehicleReceived;
     } else if (status == AppConstants.statusInProgress) {
       title = 'Service In Progress';
@@ -189,7 +207,8 @@ class NotificationRepository extends BaseRepository<Notification> {
       type = NotificationType.bookingCancelled;
     } else {
       title = 'Service Update';
-      message = 'Your booking ($bookingReference) status has been updated to $status.';
+      message =
+          'Your booking ($bookingReference) status has been updated to $status.';
       type = NotificationType.system;
     }
 
@@ -222,13 +241,5 @@ class NotificationRepository extends BaseRepository<Notification> {
 }
 
 // Provider
-final notificationRepositoryProvider = Provider<NotificationRepository>((ref) => NotificationRepository());
-
-
-
-
-
-
-
-
-
+final notificationRepositoryProvider =
+    Provider<NotificationRepository>((ref) => NotificationRepository());

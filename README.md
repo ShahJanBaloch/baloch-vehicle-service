@@ -46,22 +46,46 @@ flutter pub get
 
 ### 3. Configure Supabase
 
-1. Create a new project at [supabase.com](https://supabase.com)
-2. Copy your project URL and anon key
-3. Create `lib/src/config/env.dart` with your credentials:
+The local `.env` file contains the Supabase project URL and publishable key.
+It is ignored by Git. Copy `.env.example` to `.env` and set your values if
+you are setting up a different project. Flutter loads `.env` at startup.
 
-```dart
-class EnvConfig {
-  static const String supabaseUrl = 'YOUR_SUPABASE_URL';
-  static const String supabaseAnonKey = 'YOUR_SUPABASE_ANON_KEY';
-  // ... other config
-}
+The publishable key is included in the client application (including the Web
+build), so database access must be protected by correctly configured Supabase
+Row Level Security policies. Never put a Supabase secret/service-role key in
+this file.
+
+After applying `supabase/migrations/001_initial_schema.sql`, also run
+`supabase/migrations/002_auth_profiles_admin.sql` in the Supabase SQL Editor.
+It creates profile rows when users register, backfills existing auth users,
+and grants read access to the admin dashboard through a server-controlled role
+claim.
+
+### Admin account
+
+Create a dedicated admin user under **Supabase Dashboard → Authentication →
+Users**. Then assign the role using the SQL Editor, replacing the email:
+
+```sql
+UPDATE auth.users
+SET raw_app_meta_data =
+  COALESCE(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
+WHERE email = 'admin@example.com';
 ```
 
-Or set environment variables:
+Sign in at `/admin/login` with that user's Supabase Auth email and password.
+Sign out and sign back in after changing the role so Supabase issues a token
+with the updated admin claim. Do not assign admin access through
+`user_metadata`; users can edit their own user metadata.
+
 ```bash
-export SUPABASE_URL=your_url
-export SUPABASE_ANON_KEY=your_key
+flutter run -d chrome
+```
+
+For a release build:
+
+```bash
+flutter build web --release
 ```
 
 ### 4. Database Setup

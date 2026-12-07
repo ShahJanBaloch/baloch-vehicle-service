@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:meta/meta.dart';
 // Auth Provider - Authentication State Management
 
@@ -24,10 +26,14 @@ class AuthLoading extends AuthState {
 }
 
 class AuthAuthenticated extends AuthState {
-
-  const AuthAuthenticated(this.user, [this.profile]);
+  const AuthAuthenticated(
+    this.user, {
+    this.profile,
+    this.isAdmin = false,
+  });
   final User user;
   final UserProfile? profile;
+  final bool isAdmin;
 
   @override
   bool operator ==(Object other) =>
@@ -35,14 +41,14 @@ class AuthAuthenticated extends AuthState {
       other is AuthAuthenticated &&
           runtimeType == other.runtimeType &&
           user == other.user &&
-          profile == other.profile;
+          profile == other.profile &&
+          isAdmin == other.isAdmin;
 
   @override
-  int get hashCode => user.hashCode ^ profile.hashCode;
+  int get hashCode => Object.hash(user, profile, isAdmin);
 }
 
 class AuthUnauthenticated extends AuthState {
-
   const AuthUnauthenticated([this.errorMessage]);
   final String? errorMessage;
 
@@ -58,45 +64,65 @@ class AuthUnauthenticated extends AuthState {
 }
 
 class AuthError extends AuthState {
-
   const AuthError(this.message);
   final String message;
 }
 
 // Auth Notifier
 class AuthNotifier extends StateNotifier<AuthState> {
-
   AuthNotifier(this._userRepository) : super(const AuthInitial()) {
+    _authSubscription =
+        SupabaseConfig.client.auth.onAuthStateChange.listen(_onAuthStateChange);
     _init();
   }
   final UserRepository _userRepository;
+  late final StreamSubscription<supa.AuthState> _authSubscription;
+  bool _isAuthenticating = false;
 
   Future<void> _init() async {
     var session = SupabaseConfig.client.auth.currentSession;
     if (session != null) {
       await _loadUserProfile(session.user.id);
-    } else {
+    } else if (state is AuthInitial) {
       state = const AuthUnauthenticated();
     }
-
-    // Listen to auth state changes
-    SupabaseConfig.client.auth.onAuthStateChange.listen(_onAuthStateChange);
   }
 
   void _onAuthStateChange(supa.AuthState event) {
     var session = event.session;
     if (session != null) {
-      _loadUserProfile(session.user.id);
+      if (_isAuthenticating) {
+        return;
+      }
+      unawaited(_loadUserProfile(session.user.id));
     } else {
       state = const AuthUnauthenticated();
     }
   }
 
-  Future<void> _loadUserProfile(String userId) async {
+  Future<Result<UserProfile>> _loadUserProfile(
+    String userId, {
+    bool requireAdmin = false,
+  }) async {
     state = const AuthLoading();
     var result = await _userRepository.getCurrentUserProfile();
-    result.when(
+    return result.when(
       success: (profile) {
+        var authUser = SupabaseConfig.client.auth.currentUser;
+        if (authUser?.id != userId) {
+          return Result.failure(
+            const AuthException(message: 'Authentication session changed'),
+          );
+        }
+        final isAdmin = authUser?.appMetadata['role'] == 'admin';
+        if (requireAdmin && !isAdmin) {
+          return Result.failure(
+            const AuthException(
+              message: 'This account does not have administrator access',
+            ),
+          );
+        }
+
         var user = User(
           id: profile.id,
           email: profile.email,
@@ -106,10 +132,16 @@ class AuthNotifier extends StateNotifier<AuthState> {
           createdAt: profile.createdAt,
           updatedAt: profile.updatedAt,
         );
-        state = AuthAuthenticated(user, profile);
+        state = AuthAuthenticated(
+          user,
+          profile: profile,
+          isAdmin: isAdmin,
+        );
+        return Result.success(profile);
       },
       failure: (exception) {
         state = AuthUnauthenticated(exception.message);
+        return Result.failure(exception);
       },
     );
   }
@@ -122,6 +154,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
     String? phone,
   }) async {
     state = const AuthLoading();
+    _isAuthenticating = true;
     try {
       AppLogger.auth('SIGN_UP', email: email);
       var response = await SupabaseConfig.client.auth.signUp(
@@ -130,46 +163,43 @@ class AuthNotifier extends StateNotifier<AuthState> {
         data: {'full_name': fullName, 'phone': phone},
       );
 
-      if (response.user != null) {
-        var user = response.user!;
-        var profile = UserProfile(
-          id: user.id,
-          email: user.email!,
-          fullName: fullName,
-          phone: phone,
-          createdAt: DateTime.now(),
-        );
-        state = AuthAuthenticated(
-          User(
-            id: user.id,
-            email: user.email!,
-            fullName: fullName,
-            phone: phone,
-            createdAt: DateTime.now(),
-          ),
-          profile,
-        );
-        return Result.success(
-          User(
-            id: user.id,
-            email: user.email!,
-            fullName: fullName,
-            phone: phone,
-            createdAt: DateTime.now(),
-          ),
+      var authUser = response.user;
+      if (authUser == null) {
+        state = const AuthUnauthenticated();
+        return Result.failure(
+          const AuthException(message: 'Supabase did not return a user'),
         );
       }
 
-      return Result.failure(AuthException(message: 'Sign up failed'));
-    } on AuthException catch (e, stackTrace) {
+      var user = User(
+        id: authUser.id,
+        email: authUser.email ?? email,
+        fullName: fullName,
+        phone: phone,
+        createdAt: DateTime.parse(authUser.createdAt),
+      );
+
+      if (response.session == null) {
+        state = const AuthUnauthenticated();
+        return Result.success(user);
+      }
+
+      var profileResult = await _loadUserProfile(authUser.id);
+      if (profileResult.isFailure) {
+        await SupabaseConfig.client.auth.signOut();
+      }
+      return profileResult.map((_) => user);
+    } on supa.AuthException catch (e, stackTrace) {
       AppLogger.apiError('SIGN_UP', 'auth', e, stackTrace: stackTrace);
       state = AuthUnauthenticated(e.message);
-      return Result.failure(e);
+      return Result.failure(AuthException(message: e.message));
     } catch (e, stackTrace) {
       AppLogger.apiError('SIGN_UP', 'auth', e, stackTrace: stackTrace);
       var exception = toAppException(e, stackTrace);
       state = AuthUnauthenticated(exception.message);
       return Result.failure(exception);
+    } finally {
+      _isAuthenticating = false;
     }
   }
 
@@ -177,8 +207,10 @@ class AuthNotifier extends StateNotifier<AuthState> {
   Future<Result<User>> signIn({
     required String email,
     required String password,
+    bool requireAdmin = false,
   }) async {
     state = const AuthLoading();
+    _isAuthenticating = true;
     try {
       AppLogger.auth('SIGN_IN', email: email);
       var response = await SupabaseConfig.client.auth.signInWithPassword(
@@ -186,30 +218,52 @@ class AuthNotifier extends StateNotifier<AuthState> {
         password: password,
       );
 
-      if (response.user != null) {
-        var user = response.user!;
-        await _loadUserProfile(user.id);
-        return Result.success(
-          User(
-            id: user.id,
-            email: user.email!,
-            fullName: user.userMetadata?['full_name'],
-            phone: user.userMetadata?['phone'],
-            createdAt: DateTime.parse(user.createdAt),
-          ),
+      var authUser = response.user;
+      if (authUser == null) {
+        state = const AuthUnauthenticated();
+        return Result.failure(
+          const AuthException(message: 'Supabase did not return a user'),
         );
       }
 
-      return Result.failure(AuthException(message: 'Sign in failed'));
-    } on AuthException catch (e, stackTrace) {
+      var profileResult = await _loadUserProfile(
+        authUser.id,
+        requireAdmin: requireAdmin,
+      );
+      var profile = profileResult.dataOrNull;
+      if (profile == null) {
+        if (SupabaseConfig.client.auth.currentSession != null) {
+          await SupabaseConfig.client.auth.signOut();
+        }
+        state = const AuthUnauthenticated();
+        return Result.failure(
+          profileResult.exceptionOrNull ??
+              const UnknownException(message: 'Could not load user profile'),
+        );
+      }
+
+      return Result.success(
+        User(
+          id: profile.id,
+          email: profile.email,
+          fullName: profile.fullName,
+          phone: profile.phone,
+          avatarUrl: profile.avatarUrl,
+          createdAt: profile.createdAt,
+          updatedAt: profile.updatedAt,
+        ),
+      );
+    } on supa.AuthException catch (e, stackTrace) {
       AppLogger.apiError('SIGN_IN', 'auth', e, stackTrace: stackTrace);
       state = AuthUnauthenticated(e.message);
-      return Result.failure(e);
+      return Result.failure(AuthException(message: e.message));
     } catch (e, stackTrace) {
       AppLogger.apiError('SIGN_IN', 'auth', e, stackTrace: stackTrace);
       var exception = toAppException(e, stackTrace);
       state = AuthUnauthenticated(exception.message);
       return Result.failure(exception);
+    } finally {
+      _isAuthenticating = false;
     }
   }
 
@@ -248,7 +302,8 @@ class AuthNotifier extends StateNotifier<AuthState> {
   Future<Result<void>> updatePassword(String newPassword) async {
     try {
       AppLogger.auth('UPDATE_PASSWORD');
-      await SupabaseConfig.client.auth.updateUser(supa.UserAttributes(password: newPassword));
+      await SupabaseConfig.client.auth
+          .updateUser(supa.UserAttributes(password: newPassword));
       return Result.success(null);
     } on AuthException catch (e, stackTrace) {
       AppLogger.apiError('UPDATE_PASSWORD', 'auth', e, stackTrace: stackTrace);
@@ -266,7 +321,11 @@ class AuthNotifier extends StateNotifier<AuthState> {
       return result.map((updatedProfile) {
         if (state is AuthAuthenticated) {
           var currentState = state as AuthAuthenticated;
-          state = AuthAuthenticated(currentState.user, updatedProfile);
+          state = AuthAuthenticated(
+            currentState.user,
+            profile: updatedProfile,
+            isAdmin: currentState.isAdmin,
+          );
         }
         return updatedProfile;
       });
@@ -285,7 +344,11 @@ class AuthNotifier extends StateNotifier<AuthState> {
           var currentState = state as AuthAuthenticated;
           var updatedProfile = currentState.profile?.copyWith(avatarUrl: url);
           if (updatedProfile != null) {
-            state = AuthAuthenticated(currentState.user, updatedProfile);
+            state = AuthAuthenticated(
+              currentState.user,
+              profile: updatedProfile,
+              isAdmin: currentState.isAdmin,
+            );
           }
         }
         return url;
@@ -294,6 +357,12 @@ class AuthNotifier extends StateNotifier<AuthState> {
       AppLogger.apiError('UPLOAD_AVATAR', 'user', e, stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
+  }
+
+  @override
+  void dispose() {
+    unawaited(_authSubscription.cancel());
+    super.dispose();
   }
 }
 
@@ -306,12 +375,12 @@ final authStateProvider = StateNotifierProvider<AuthNotifier, AuthState>((ref) {
 // Convenience providers
 final currentUserProvider = Provider<User?>((ref) {
   final authState = ref.watch(authStateProvider);
-  return authState is AuthAuthenticated ? (authState as AuthAuthenticated).user : null;
+  return authState is AuthAuthenticated ? (authState).user : null;
 });
 
 final currentUserProfileProvider = Provider<UserProfile?>((ref) {
   final authState = ref.watch(authStateProvider);
-  return authState is AuthAuthenticated ? (authState as AuthAuthenticated).profile : null;
+  return authState is AuthAuthenticated ? (authState).profile : null;
 });
 
 final isAuthenticatedProvider = Provider<bool>((ref) {
@@ -319,6 +388,7 @@ final isAuthenticatedProvider = Provider<bool>((ref) {
   return authState is AuthAuthenticated;
 });
 
-
-
-
+final isAdminProvider = Provider<bool>((ref) {
+  final authState = ref.watch(authStateProvider);
+  return authState is AuthAuthenticated && authState.isAdmin;
+});

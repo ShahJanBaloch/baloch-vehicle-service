@@ -17,7 +17,8 @@ class Vehicle with _$Vehicle {
     required String registrationNumber,
     required String fuelType,
     required int currentMileage,
-    required DateTime createdAt, String? imageUrl,
+    required DateTime createdAt,
+    String? imageUrl,
     String? vin,
     String? color,
     String? engineSize,
@@ -26,7 +27,8 @@ class Vehicle with _$Vehicle {
     DateTime? updatedAt,
   }) = _Vehicle;
 
-  factory Vehicle.fromJson(Map<String, dynamic> json) => _$VehicleFromJson(json);
+  factory Vehicle.fromJson(Map<String, dynamic> json) =>
+      _$VehicleFromJson(json);
 }
 
 @freezed
@@ -47,17 +49,21 @@ class VehicleFormData with _$VehicleFormData {
     String? notes,
   }) = _VehicleFormData;
 
-  factory VehicleFormData.fromJson(Map<String, dynamic> json) => _$VehicleFormDataFromJson(json);
+  factory VehicleFormData.fromJson(Map<String, dynamic> json) =>
+      _$VehicleFormDataFromJson(json);
 }
 
 // Extensions
 extension VehicleExtension on Vehicle {
   String get displayName => '$brand $model ($manufacturingYear)';
   String get shortDisplay => '$brand $model';
-  String get registrationDisplay => registrationNumber.toUpperCase().replaceAllMapped(
+  String get registrationDisplay => registrationNumber
+      .toUpperCase()
+      .replaceAllMapped(
         RegExp('.{3}'),
         (match) => '${match[0]} ',
-      ).trim();
+      )
+      .trim();
 
   bool get hasImage => imageUrl != null && imageUrl!.isNotEmpty;
 
@@ -85,7 +91,8 @@ extension VehicleFormDataExtension on VehicleFormData {
       'brand': brand,
       'model': model,
       'manufacturing_year': manufacturingYear,
-      'registration_number': registrationNumber!.toUpperCase().replaceAll(' ', ''),
+      'registration_number':
+          registrationNumber!.toUpperCase().replaceAll(' ', ''),
       'fuel_type': fuelType,
       'current_mileage': currentMileage,
       'image_url': imageUrl,
@@ -104,7 +111,8 @@ extension VehicleFormDataExtension on VehicleFormData {
       if (model != null) 'model': model,
       if (manufacturingYear != null) 'manufacturing_year': manufacturingYear,
       if (registrationNumber != null)
-        'registration_number': registrationNumber!.toUpperCase().replaceAll(' ', ''),
+        'registration_number':
+            registrationNumber!.toUpperCase().replaceAll(' ', ''),
       if (fuelType != null) 'fuel_type': fuelType,
       if (currentMileage != null) 'current_mileage': currentMileage,
       if (imageUrl != null) 'image_url': imageUrl,
@@ -117,5 +125,3 @@ extension VehicleFormDataExtension on VehicleFormData {
     };
   }
 }
-
-

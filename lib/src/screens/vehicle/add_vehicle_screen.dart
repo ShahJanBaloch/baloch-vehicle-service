@@ -4,11 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
 import 'package:baloch_vehicle_service/src/widgets/widgets.dart';
-import 'package:baloch_vehicle_service/src/config/theme.dart';
 import 'package:baloch_vehicle_service/src/providers/providers.dart';
 import 'package:baloch_vehicle_service/src/models/vehicle_model.dart';
 import 'package:baloch_vehicle_service/src/constants/app_constants.dart';
-import 'package:baloch_vehicle_service/src/utils/validators.dart';
 
 class AddVehicleScreen extends ConsumerStatefulWidget {
   const AddVehicleScreen({super.key, this.vehicleId});
@@ -16,7 +14,6 @@ class AddVehicleScreen extends ConsumerStatefulWidget {
 
   @override
   ConsumerState<AddVehicleScreen> createState() => _AddVehicleScreenState();
-
 }
 
 class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
@@ -31,7 +28,6 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
 
   String? _vehicleType;
   String? _fuelType;
-  String? _imageUrl;
   XFile? _pickedImage;
   bool _isLoading = false;
   String? _errorMessage;
@@ -52,7 +48,11 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
 
   Future<void> _pickImage() async {
     var picker = ImagePicker();
-    var picked = await picker.pickImage(source: ImageSource.gallery, maxWidth: 1024, maxHeight: 1024, imageQuality: 80);
+    var picked = await picker.pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 1024,
+        maxHeight: 1024,
+        imageQuality: 80);
     if (picked != null) {
       setState(() => _pickedImage = picked);
     }
@@ -61,15 +61,22 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     if (_vehicleType == null || _fuelType == null) {
-      setState(() => _errorMessage = 'Please select vehicle type and fuel type');
+      setState(
+          () => _errorMessage = 'Please select vehicle type and fuel type');
       return;
     }
 
-    setState(() { _isLoading = true; _errorMessage = null; });
+    setState(() {
+      _isLoading = true;
+      _errorMessage = null;
+    });
 
     var user = ref.read(currentUserProvider);
     if (user == null) {
-      setState(() { _isLoading = false; _errorMessage = 'Not authenticated'; });
+      setState(() {
+        _isLoading = false;
+        _errorMessage = 'Not authenticated';
+      });
       return;
     }
 
@@ -81,8 +88,12 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
       registrationNumber: _regController.text.trim(),
       fuelType: _fuelType,
       currentMileage: int.tryParse(_mileageController.text) ?? 0,
-      color: _colorController.text.trim().isEmpty ? null : _colorController.text.trim(),
-      notes: _notesController.text.trim().isEmpty ? null : _notesController.text.trim(),
+      color: _colorController.text.trim().isEmpty
+          ? null
+          : _colorController.text.trim(),
+      notes: _notesController.text.trim().isEmpty
+          ? null
+          : _notesController.text.trim(),
     );
 
     var notifier = ref.read(vehicleStateProvider.notifier);
@@ -93,10 +104,14 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
     if (!mounted) return;
     result.when(
       success: (_) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_isEditing ? 'Vehicle updated' : 'Vehicle added')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(_isEditing ? 'Vehicle updated' : 'Vehicle added')));
         context.go('/vehicles');
       },
-      failure: (e) => setState(() { _errorMessage = e.message; _isLoading = false; }),
+      failure: (e) => setState(() {
+        _errorMessage = e.message;
+        _isLoading = false;
+      }),
     );
   }
 
@@ -121,16 +136,25 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                     decoration: BoxDecoration(
                       color: theme.colorScheme.surfaceContainerLow,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: theme.colorScheme.outlineVariant),
+                      border:
+                          Border.all(color: theme.colorScheme.outlineVariant),
                     ),
                     child: _pickedImage != null
-                        ? ClipRRect(borderRadius: BorderRadius.circular(12), child: Image.network(_pickedImage!.path, fit: BoxFit.cover))
+                        ? ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: Image.network(_pickedImage!.path,
+                                fit: BoxFit.cover))
                         : Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(Icons.add_photo_alternate_outlined, size: 48, color: theme.colorScheme.onSurfaceVariant),
+                              Icon(Icons.add_photo_alternate_outlined,
+                                  size: 48,
+                                  color: theme.colorScheme.onSurfaceVariant),
                               const SizedBox(height: 8),
-                              Text('Tap to add photo', style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                              Text('Tap to add photo',
+                                  style: theme.textTheme.bodyMedium?.copyWith(
+                                      color:
+                                          theme.colorScheme.onSurfaceVariant)),
                             ],
                           ),
                   ),
@@ -140,46 +164,97 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                 DropdownButtonFormField<String>(
                   initialValue: _vehicleType,
                   decoration: const InputDecoration(labelText: 'Vehicle Type'),
-                  items: AppConstants.vehicleTypes.map((t) => DropdownMenuItem(value: t, child: Text(t))).toList(),
+                  items: AppConstants.vehicleTypes
+                      .map((t) => DropdownMenuItem(value: t, child: Text(t)))
+                      .toList(),
                   onChanged: (v) => setState(() => _vehicleType = v),
                   validator: (v) => v == null ? 'Required' : null,
                 ),
                 const SizedBox(height: 16),
                 // Brand
-                CustomTextField(label: 'Brand', controller: _brandController, validator: (v) => v == null || v.trim().isEmpty ? 'Required' : null),
+                CustomTextField(
+                    label: 'Brand',
+                    controller: _brandController,
+                    validator: (v) =>
+                        v == null || v.trim().isEmpty ? 'Required' : null),
                 const SizedBox(height: 16),
                 // Model
-                CustomTextField(label: 'Model', controller: _modelController, validator: (v) => v == null || v.trim().isEmpty ? 'Required' : null),
+                CustomTextField(
+                    label: 'Model',
+                    controller: _modelController,
+                    validator: (v) =>
+                        v == null || v.trim().isEmpty ? 'Required' : null),
                 const SizedBox(height: 16),
                 // Year
-                CustomTextField(label: 'Manufacturing Year', controller: _yearController, keyboardType: TextInputType.number, validator: (v) { if (v == null || v.trim().isEmpty) return 'Required'; var y = int.tryParse(v); if (y == null) return 'Invalid year'; if (y < 1900 || y > DateTime.now().year + 1) return 'Invalid year'; return null; }),
+                CustomTextField(
+                    label: 'Manufacturing Year',
+                    controller: _yearController,
+                    keyboardType: TextInputType.number,
+                    validator: (v) {
+                      if (v == null || v.trim().isEmpty) return 'Required';
+                      var y = int.tryParse(v);
+                      if (y == null) return 'Invalid year';
+                      if (y < 1900 || y > DateTime.now().year + 1) {
+                        return 'Invalid year';
+                      }
+                      return null;
+                    }),
                 const SizedBox(height: 16),
                 // Registration Number
-                CustomTextField(label: 'Registration Number', controller: _regController, validator: (v) => v == null || v.trim().isEmpty ? 'Required' : null),
+                CustomTextField(
+                    label: 'Registration Number',
+                    controller: _regController,
+                    validator: (v) =>
+                        v == null || v.trim().isEmpty ? 'Required' : null),
                 const SizedBox(height: 16),
                 // Fuel Type
                 DropdownButtonFormField<String>(
                   initialValue: _fuelType,
                   decoration: const InputDecoration(labelText: 'Fuel Type'),
-                  items: AppConstants.fuelTypes.map((t) => DropdownMenuItem(value: t, child: Text(t))).toList(),
+                  items: AppConstants.fuelTypes
+                      .map((t) => DropdownMenuItem(value: t, child: Text(t)))
+                      .toList(),
                   onChanged: (v) => setState(() => _fuelType = v),
                   validator: (v) => v == null ? 'Required' : null,
                 ),
                 const SizedBox(height: 16),
                 // Mileage
-                CustomTextField(label: 'Current Mileage (km)', controller: _mileageController, keyboardType: TextInputType.number, validator: (v) { if (v == null || v.trim().isEmpty) return 'Required'; if (int.tryParse(v) == null) return 'Invalid number'; return null; }),
+                CustomTextField(
+                    label: 'Current Mileage (km)',
+                    controller: _mileageController,
+                    keyboardType: TextInputType.number,
+                    validator: (v) {
+                      if (v == null || v.trim().isEmpty) return 'Required';
+                      if (int.tryParse(v) == null) return 'Invalid number';
+                      return null;
+                    }),
                 const SizedBox(height: 16),
                 // Color
-                CustomTextField(label: 'Color (optional)', controller: _colorController),
+                CustomTextField(
+                    label: 'Color (optional)', controller: _colorController),
                 const SizedBox(height: 16),
                 // Notes
-                CustomTextField(label: 'Notes (optional)', controller: _notesController, maxLines: 3),
+                CustomTextField(
+                    label: 'Notes (optional)',
+                    controller: _notesController,
+                    maxLines: 3),
                 const SizedBox(height: 24),
                 if (_errorMessage != null) ...[
-                  Container(padding: const EdgeInsets.all(12), decoration: BoxDecoration(color: theme.colorScheme.errorContainer.withValues(alpha: 0.3), borderRadius: BorderRadius.circular(8)), child: Text(_errorMessage!, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error))),
+                  Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                          color: theme.colorScheme.errorContainer
+                              .withValues(alpha: 0.3),
+                          borderRadius: BorderRadius.circular(8)),
+                      child: Text(_errorMessage!,
+                          style: theme.textTheme.bodySmall
+                              ?.copyWith(color: theme.colorScheme.error))),
                   const SizedBox(height: 16),
                 ],
-                PrimaryButton(label: _isEditing ? 'Update Vehicle' : 'Add Vehicle', isLoading: _isLoading, onPressed: _isLoading ? null : _submit),
+                PrimaryButton(
+                    label: _isEditing ? 'Update Vehicle' : 'Add Vehicle',
+                    isLoading: _isLoading,
+                    onPressed: _isLoading ? null : _submit),
                 const SizedBox(height: 24),
               ],
             ),
@@ -189,8 +264,3 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
     );
   }
 }
-
-
-
-
-

@@ -58,6 +58,9 @@ dependencies:
   # Logging
   logger: ^2.4.0
 
+  meta: ^1.15.0
+  postgrest: ^2.9.1
+  flutter_dotenv: ^6.0.2
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -73,5 +76,6 @@ flutter:
   uses-material-design: true
 
   assets:
+    - .env
     - assets/images/
     - assets/icons/

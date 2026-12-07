@@ -2,7 +2,6 @@
 
 import 'package:logger/logger.dart';
 import 'package:baloch_vehicle_service/src/config/env.dart';
-import 'package:baloch_vehicle_service/src/constants/app_constants.dart';
 
 class AppLogger {
   static final Logger _logger = Logger(
@@ -30,19 +29,22 @@ class AppLogger {
   }
 
   static void wtf(String message, [Object? error, StackTrace? stackTrace]) {
-    _logger.wtf(message, error: error, stackTrace: stackTrace);
+    _logger.f(message, error: error, stackTrace: stackTrace);
   }
 
   // Convenience methods for common scenarios
-  static void apiRequest(String method, String endpoint, {Map<String, dynamic>? params}) {
+  static void apiRequest(String method, String endpoint,
+      {Map<String, dynamic>? params}) {
     d('🌐 API Request: $method $endpoint', params);
   }
 
-  static void apiResponse(String method, String endpoint, {dynamic data, int? statusCode}) {
+  static void apiResponse(String method, String endpoint,
+      {dynamic data, int? statusCode}) {
     d('✅ API Response: $method $endpoint (${statusCode ?? 'N/A'})', data);
   }
 
-  static void apiError(String method, String endpoint, Object error, {StackTrace? stackTrace}) {
+  static void apiError(String method, String endpoint, Object error,
+      {StackTrace? stackTrace}) {
     e('❌ API Error: $method $endpoint', error, stackTrace);
   }
 
@@ -68,14 +70,14 @@ class AppLogger {
 
   static void performance(String operation, Duration duration) {
     var ms = duration.inMilliseconds;
-    var level = ms > 1000 ? Level.warning : (ms > 500 ? Level.info : Level.debug);
+    var level =
+        ms > 1000 ? Level.warning : (ms > 500 ? Level.info : Level.debug);
     _logger.log(level, '⚡ Performance: $operation took ${ms}ms');
   }
 }
 
 // Performance timer mixin
 class PerformanceTimer {
-
   PerformanceTimer(this._operation) {
     _stopwatch.start();
   }
@@ -89,6 +91,3 @@ class PerformanceTimer {
 
   Duration get elapsed => _stopwatch.elapsed;
 }
-
-
-

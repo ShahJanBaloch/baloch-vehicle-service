@@ -64,58 +64,79 @@ class VehicleRepository extends BaseRepository<Vehicle> {
           .eq('user_id', userId)
           .order('created_at', ascending: false);
 
-      var vehicles = (response as List).map((json) => fromJson(json as Map<String, dynamic>)).toList();
+      var vehicles = (response as List)
+          .map((json) => fromJson(json as Map<String, dynamic>))
+          .toList();
       return Result.success(vehicles);
     } on PostgrestException catch (e, stackTrace) {
-      AppLogger.apiError('GET_USER_VEHICLES', tableName, e, stackTrace: stackTrace);
-      return Result.failure(ServerException(message: e.message, statusCode: int.tryParse(e.code ?? '')));
+      AppLogger.apiError('GET_USER_VEHICLES', tableName, e,
+          stackTrace: stackTrace);
+      return Result.failure(ServerException(
+          message: e.message, statusCode: int.tryParse(e.code ?? '')));
     } catch (e, stackTrace) {
-      AppLogger.apiError('GET_USER_VEHICLES', tableName, e, stackTrace: stackTrace);
+      AppLogger.apiError('GET_USER_VEHICLES', tableName, e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
 
   // Get vehicle by registration number
-  Future<Result<Vehicle?>> getByRegistrationNumber(String registrationNumber) async {
+  Future<Result<Vehicle?>> getByRegistrationNumber(
+      String registrationNumber) async {
     try {
-      AppLogger.database('GET_BY_REGISTRATION', tableName, {'registration_number': registrationNumber});
+      AppLogger.database('GET_BY_REGISTRATION', tableName,
+          {'registration_number': registrationNumber});
       var response = await SupabaseConfig.client
           .from(tableName)
           .select()
-          .eq('registration_number', registrationNumber.toUpperCase().replaceAll(' ', ''))
+          .eq('registration_number',
+              registrationNumber.toUpperCase().replaceAll(' ', ''))
           .maybeSingle();
 
       if (response == null) return Result.success(null);
       return Result.success(fromJson(response));
     } on PostgrestException catch (e, stackTrace) {
-      AppLogger.apiError('GET_BY_REGISTRATION', tableName, e, stackTrace: stackTrace);
-      return Result.failure(ServerException(message: e.message, statusCode: int.tryParse(e.code ?? '')));
+      AppLogger.apiError('GET_BY_REGISTRATION', tableName, e,
+          stackTrace: stackTrace);
+      return Result.failure(ServerException(
+          message: e.message, statusCode: int.tryParse(e.code ?? '')));
     } catch (e, stackTrace) {
-      AppLogger.apiError('GET_BY_REGISTRATION', tableName, e, stackTrace: stackTrace);
+      AppLogger.apiError('GET_BY_REGISTRATION', tableName, e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
 
   // Upload vehicle image
-  Future<Result<String>> uploadVehicleImage(String vehicleId, String filePath) async {
+  Future<Result<String>> uploadVehicleImage(
+      String vehicleId, String filePath) async {
     try {
       var user = SupabaseConfig.client.auth.currentUser;
       if (user == null) {
-        return Result.failure(AuthException(message: 'User not authenticated'));
+        return Result.failure(
+            const AuthException(message: 'User not authenticated'));
       }
 
-      var fileName = 'vehicles/${user.id}/$vehicleId/${DateTime.now().millisecondsSinceEpoch}.jpg';
-      
-      AppLogger.storage('UPLOAD_VEHICLE_IMAGE', fileName, bucket: 'vehicle-images');
-      await SupabaseConfig.client.storage.from('vehicle-images').upload(fileName, filePath);
-      
-      var publicUrl = SupabaseConfig.client.storage.from('vehicle-images').getPublicUrl(fileName);
+      var fileName =
+          'vehicles/${user.id}/$vehicleId/${DateTime.now().millisecondsSinceEpoch}.jpg';
+
+      AppLogger.storage('UPLOAD_VEHICLE_IMAGE', fileName,
+          bucket: 'vehicle-images');
+      await SupabaseConfig.client.storage
+          .from('vehicle-images')
+          .upload(fileName, filePath);
+
+      var publicUrl = SupabaseConfig.client.storage
+          .from('vehicle-images')
+          .getPublicUrl(fileName);
       return Result.success(publicUrl);
     } on supa.StorageException catch (e, stackTrace) {
-      AppLogger.apiError('UPLOAD_VEHICLE_IMAGE', 'vehicle-images', e, stackTrace: stackTrace);
+      AppLogger.apiError('UPLOAD_VEHICLE_IMAGE', 'vehicle-images', e,
+          stackTrace: stackTrace);
       return Result.failure(ServerException(message: e.message));
     } catch (e, stackTrace) {
-      AppLogger.apiError('UPLOAD_VEHICLE_IMAGE', 'vehicle-images', e, stackTrace: stackTrace);
+      AppLogger.apiError('UPLOAD_VEHICLE_IMAGE', 'vehicle-images', e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
@@ -128,28 +149,27 @@ class VehicleRepository extends BaseRepository<Vehicle> {
       var pathSegments = uri.pathSegments;
       var bucketIndex = pathSegments.indexOf('vehicle-images');
       if (bucketIndex == -1) return Result.success(null);
-      
+
       var filePath = pathSegments.sublist(bucketIndex + 1).join('/');
-      
-      AppLogger.storage('DELETE_VEHICLE_IMAGE', filePath, bucket: 'vehicle-images');
-      await SupabaseConfig.client.storage.from('vehicle-images').remove([filePath]);
+
+      AppLogger.storage('DELETE_VEHICLE_IMAGE', filePath,
+          bucket: 'vehicle-images');
+      await SupabaseConfig.client.storage
+          .from('vehicle-images')
+          .remove([filePath]);
       return Result.success(null);
     } on supa.StorageException catch (e, stackTrace) {
-      AppLogger.apiError('DELETE_VEHICLE_IMAGE', 'vehicle-images', e, stackTrace: stackTrace);
+      AppLogger.apiError('DELETE_VEHICLE_IMAGE', 'vehicle-images', e,
+          stackTrace: stackTrace);
       return Result.failure(ServerException(message: e.message));
     } catch (e, stackTrace) {
-      AppLogger.apiError('DELETE_VEHICLE_IMAGE', 'vehicle-images', e, stackTrace: stackTrace);
+      AppLogger.apiError('DELETE_VEHICLE_IMAGE', 'vehicle-images', e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
 }
 
 // Provider
-final vehicleRepositoryProvider = Provider<VehicleRepository>((ref) => VehicleRepository());
-
-
-
-
-
-
-
+final vehicleRepositoryProvider =
+    Provider<VehicleRepository>((ref) => VehicleRepository());

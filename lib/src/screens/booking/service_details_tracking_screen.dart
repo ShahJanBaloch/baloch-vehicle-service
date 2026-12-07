@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:baloch_vehicle_service/src/widgets/widgets.dart';
-import 'package:baloch_vehicle_service/src/config/theme.dart';
 import 'package:baloch_vehicle_service/src/providers/providers.dart';
 import 'package:baloch_vehicle_service/src/utils/extensions.dart';
 import 'package:baloch_vehicle_service/src/models/booking_model.dart';
@@ -14,16 +13,19 @@ class ServiceDetailsTrackingScreen extends ConsumerStatefulWidget {
   final String bookingId;
 
   @override
-  ConsumerState<ServiceDetailsTrackingScreen> createState() => _ServiceDetailsTrackingScreenState();
-
+  ConsumerState<ServiceDetailsTrackingScreen> createState() =>
+      _ServiceDetailsTrackingScreenState();
 }
 
-class _ServiceDetailsTrackingScreenState extends ConsumerState<ServiceDetailsTrackingScreen> {
+class _ServiceDetailsTrackingScreenState
+    extends ConsumerState<ServiceDetailsTrackingScreen> {
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref.read(bookingStateProvider.notifier).getBookingDetails(widget.bookingId);
+      ref
+          .read(bookingStateProvider.notifier)
+          .getBookingDetails(widget.bookingId);
     });
   }
 
@@ -31,7 +33,9 @@ class _ServiceDetailsTrackingScreenState extends ConsumerState<ServiceDetailsTra
   Widget build(BuildContext context) {
     var theme = Theme.of(context);
     var booking = ref.watch(bookingDetailProvider);
-    if (booking == null) return const Scaffold(body: Center(child: AppLoadingIndicator()));
+    if (booking == null) {
+      return const Scaffold(body: Center(child: AppLoadingIndicator()));
+    }
 
     return Scaffold(
       appBar: AppBar(title: Text(booking.bookingReference)),
@@ -41,7 +45,9 @@ class _ServiceDetailsTrackingScreenState extends ConsumerState<ServiceDetailsTra
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Status timeline
-            Text('Service Status', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+            Text('Service Status',
+                style: theme.textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w700)),
             const SizedBox(height: 16),
             ..._buildTimeline(booking.status),
             const SizedBox(height: 24),
@@ -52,19 +58,38 @@ class _ServiceDetailsTrackingScreenState extends ConsumerState<ServiceDetailsTra
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Booking Details', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
+                    Text('Booking Details',
+                        style: theme.textTheme.titleSmall
+                            ?.copyWith(fontWeight: FontWeight.w600)),
                     const SizedBox(height: 12),
-                    _Row(label: 'Vehicle', value: (booking.vehicle != null ? '${booking.vehicle!.brand} ${booking.vehicle!.model}' : '-')),
-                    _Row(label: 'Service', value: booking.serviceCategory?.displayName ?? '-'),
-                    _Row(label: 'Preferred Date', value: '${booking.preferredDate.day}/${booking.preferredDate.month}/${booking.preferredDate.year}'),
+                    _Row(
+                        label: 'Vehicle',
+                        value: (booking.vehicle != null
+                            ? '${booking.vehicle!.brand} ${booking.vehicle!.model}'
+                            : '-')),
+                    _Row(
+                        label: 'Service',
+                        value: booking.serviceCategory?.displayName ?? '-'),
+                    _Row(
+                        label: 'Preferred Date',
+                        value:
+                            '${booking.preferredDate.day}/${booking.preferredDate.month}/${booking.preferredDate.year}'),
                     _Row(label: 'Preferred Time', value: booking.preferredTime),
-                    if (booking.confirmedDate != null) _Row(label: 'Confirmed Date', value: '${booking.confirmedDate!.day}/${booking.confirmedDate!.month}/${booking.confirmedDate!.year}'),
-                    if (booking.mechanicNotes != null) _Row(label: 'Mechanic Notes', value: booking.mechanicNotes!),
+                    if (booking.confirmedDate != null)
+                      _Row(
+                          label: 'Confirmed Date',
+                          value:
+                              '${booking.confirmedDate!.day}/${booking.confirmedDate!.month}/${booking.confirmedDate!.year}'),
+                    if (booking.mechanicNotes != null)
+                      _Row(
+                          label: 'Mechanic Notes',
+                          value: booking.mechanicNotes!),
                   ],
                 ),
               ),
             ),
-            if (booking.serviceDescription != null && booking.serviceDescription!.isNotEmpty) ...[
+            if (booking.serviceDescription != null &&
+                booking.serviceDescription!.isNotEmpty) ...[
               const SizedBox(height: 16),
               Card(
                 child: Padding(
@@ -72,9 +97,12 @@ class _ServiceDetailsTrackingScreenState extends ConsumerState<ServiceDetailsTra
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Description', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
+                      Text('Description',
+                          style: theme.textTheme.titleSmall
+                              ?.copyWith(fontWeight: FontWeight.w600)),
                       const SizedBox(height: 8),
-                      Text(booking.serviceDescription!, style: theme.textTheme.bodyMedium),
+                      Text(booking.serviceDescription!,
+                          style: theme.textTheme.bodyMedium),
                     ],
                   ),
                 ),
@@ -82,11 +110,23 @@ class _ServiceDetailsTrackingScreenState extends ConsumerState<ServiceDetailsTra
             ],
             if (booking.canCancel) ...[
               const SizedBox(height: 24),
-              SecondaryButton(label: 'Cancel Booking', onPressed: () async {
-                var result = await ref.read(bookingStateProvider.notifier).cancelBooking(booking.id, 'Cancelled by user');
-                if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(result.isSuccess ? 'Cancelled' : 'Failed')));
-                if (result.isSuccess) context.go('/bookings');
-              },),
+              SecondaryButton(
+                label: 'Cancel Booking',
+                onPressed: () async {
+                  final messenger = ScaffoldMessenger.maybeOf(context);
+                  final router = GoRouter.of(context);
+                  var result = await ref
+                      .read(bookingStateProvider.notifier)
+                      .cancelBooking(booking.id, 'Cancelled by user');
+                  if (!mounted) return;
+                  messenger?.showSnackBar(
+                    SnackBar(
+                        content:
+                            Text(result.isSuccess ? 'Cancelled' : 'Failed')),
+                  );
+                  if (result.isSuccess) router.go('/bookings');
+                },
+              ),
             ],
           ],
         ),
@@ -107,7 +147,8 @@ class _ServiceDetailsTrackingScreenState extends ConsumerState<ServiceDetailsTra
     return statuses.asMap().entries.map((e) {
       var i = e.key;
       var s = e.value;
-      var isCompleted = i <= currentIndex && currentStatus != AppConstants.statusCancelled;
+      var isCompleted =
+          i <= currentIndex && currentStatus != AppConstants.statusCancelled;
       var isCurrent = i == currentIndex;
       return Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -118,19 +159,38 @@ class _ServiceDetailsTrackingScreenState extends ConsumerState<ServiceDetailsTra
                 width: 24,
                 height: 24,
                 decoration: BoxDecoration(
-                  color: isCompleted ? theme.colorScheme.primary : theme.colorScheme.surfaceContainerLow,
+                  color: isCompleted
+                      ? theme.colorScheme.primary
+                      : theme.colorScheme.surfaceContainerLow,
                   shape: BoxShape.circle,
-                  border: Border.all(color: isCompleted ? theme.colorScheme.primary : theme.colorScheme.outlineVariant),
+                  border: Border.all(
+                      color: isCompleted
+                          ? theme.colorScheme.primary
+                          : theme.colorScheme.outlineVariant),
                 ),
-                child: isCompleted ? Icon(Icons.check, size: 14, color: theme.colorScheme.onPrimary) : null,
+                child: isCompleted
+                    ? Icon(Icons.check,
+                        size: 14, color: theme.colorScheme.onPrimary)
+                    : null,
               ),
-              if (i < statuses.length - 1) Container(width: 2, height: 32, color: isCompleted ? theme.colorScheme.primary : theme.colorScheme.outlineVariant),
+              if (i < statuses.length - 1)
+                Container(
+                    width: 2,
+                    height: 32,
+                    color: isCompleted
+                        ? theme.colorScheme.primary
+                        : theme.colorScheme.outlineVariant),
             ],
           ),
           const SizedBox(width: 12),
           Padding(
             padding: const EdgeInsets.only(top: 2),
-            child: Text(s.capitalizeWords, style: theme.textTheme.bodyMedium?.copyWith(fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w400, color: isCompleted ? theme.colorScheme.primary : theme.colorScheme.onSurfaceVariant)),
+            child: Text(s.capitalizeWords,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w400,
+                    color: isCompleted
+                        ? theme.colorScheme.primary
+                        : theme.colorScheme.onSurfaceVariant)),
           ),
         ],
       );
@@ -151,19 +211,16 @@ class _Row extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-          Flexible(child: Text(value, style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600), textAlign: TextAlign.right)),
+          Text(label,
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          Flexible(
+              child: Text(value,
+                  style: theme.textTheme.bodyMedium
+                      ?.copyWith(fontWeight: FontWeight.w600),
+                  textAlign: TextAlign.right)),
         ],
       ),
     );
   }
-
 }
-
-
-
-
-
-
-
-

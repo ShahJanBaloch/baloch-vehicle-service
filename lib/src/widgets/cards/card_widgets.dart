@@ -4,16 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:baloch_vehicle_service/src/models/vehicle_model.dart';
 import 'package:baloch_vehicle_service/src/models/booking_model.dart';
-import 'package:baloch_vehicle_service/src/models/notification_model.dart' as nm;
+import 'package:baloch_vehicle_service/src/models/notification_model.dart'
+    as nm;
 import 'package:baloch_vehicle_service/src/utils/date_time_utils.dart';
 import 'package:baloch_vehicle_service/src/utils/extensions.dart';
 import 'package:baloch_vehicle_service/src/constants/app_constants.dart';
-import 'package:baloch_vehicle_service/src/widgets/common/common_widgets.dart';
-import 'package:baloch_vehicle_service/src/config/theme.dart';
 
 // Vehicle Card
 class VehicleCard extends StatelessWidget {
-
   const VehicleCard({
     super.key,
     required this.vehicle,
@@ -31,7 +29,7 @@ class VehicleCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var theme = Theme.of(context);
-    
+
     return Card(
       margin: const EdgeInsets.symmetric(
         horizontal: AppConstants.spacingMD,
@@ -56,15 +54,17 @@ class VehicleCard extends StatelessWidget {
                           fit: BoxFit.cover,
                           placeholder: (context, url) => ColoredBox(
                             color: theme.colorScheme.surfaceContainerHighest,
-                            child: const Center(child: CircularProgressIndicator()),
+                            child: const Center(
+                                child: CircularProgressIndicator()),
                           ),
-                          errorWidget: (context, url, error) => _buildPlaceholder(theme),
+                          errorWidget: (context, url, error) =>
+                              _buildPlaceholder(theme),
                         )
                       : _buildPlaceholder(theme),
                 ),
               ),
               const SizedBox(width: AppConstants.spacingMD),
-              
+
               // Vehicle Info
               Expanded(
                 child: Column(
@@ -72,7 +72,8 @@ class VehicleCard extends StatelessWidget {
                   children: [
                     Text(
                       vehicle.displayName,
-                      style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                      style: theme.textTheme.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.w600),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -87,15 +88,19 @@ class VehicleCard extends StatelessWidget {
                     const SizedBox(height: AppConstants.spacingXS),
                     Row(
                       children: [
-                        _buildInfoChip(theme, vehicle.fuelType, Icons.local_gas_station),
+                        _buildInfoChip(
+                            theme, vehicle.fuelType, Icons.local_gas_station),
                         const SizedBox(width: AppConstants.spacingSM),
-                        _buildInfoChip(theme, '${vehicle.currentMileage.withCommas} km', Icons.speed),
+                        _buildInfoChip(
+                            theme,
+                            '${vehicle.currentMileage.withCommas} km',
+                            Icons.speed),
                       ],
                     ),
                   ],
                 ),
               ),
-              
+
               // Actions
               if (showActions) ...[
                 PopupMenuButton<String>(
@@ -120,12 +125,14 @@ class VehicleCard extends StatelessWidget {
                       value: 'delete',
                       child: ListTile(
                         leading: Icon(Icons.delete_outline, color: Colors.red),
-                        title: Text('Delete', style: TextStyle(color: Colors.red)),
+                        title:
+                            Text('Delete', style: TextStyle(color: Colors.red)),
                         contentPadding: EdgeInsets.zero,
                       ),
                     ),
                   ],
-                  icon: Icon(Icons.more_vert, color: theme.colorScheme.onSurfaceVariant),
+                  icon: Icon(Icons.more_vert,
+                      color: theme.colorScheme.onSurfaceVariant),
                 ),
               ],
             ],
@@ -171,12 +178,10 @@ class VehicleCard extends StatelessWidget {
       ),
     );
   }
-
 }
 
 // Compact Vehicle Card (for lists)
 class CompactVehicleCard extends StatelessWidget {
-
   const CompactVehicleCard({
     super.key,
     required this.vehicle,
@@ -190,9 +195,11 @@ class CompactVehicleCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var theme = Theme.of(context);
-    
+
     return Card(
-      color: isSelected ? theme.colorScheme.primaryContainer : theme.colorScheme.surface,
+      color: isSelected
+          ? theme.colorScheme.primaryContainer
+          : theme.colorScheme.surface,
       margin: const EdgeInsets.symmetric(
         horizontal: AppConstants.spacingMD,
         vertical: AppConstants.spacingXS,
@@ -213,7 +220,8 @@ class CompactVehicleCard extends StatelessWidget {
                       ? CachedNetworkImage(
                           imageUrl: vehicle.imageUrl!,
                           fit: BoxFit.cover,
-                          errorWidget: (context, url, error) => _buildPlaceholder(theme),
+                          errorWidget: (context, url, error) =>
+                              _buildPlaceholder(theme),
                         )
                       : _buildPlaceholder(theme),
                 ),
@@ -227,14 +235,18 @@ class CompactVehicleCard extends StatelessWidget {
                       vehicle.displayName,
                       style: theme.textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w600,
-                        color: isSelected ? theme.colorScheme.onPrimaryContainer : theme.colorScheme.onSurface,
+                        color: isSelected
+                            ? theme.colorScheme.onPrimaryContainer
+                            : theme.colorScheme.onSurface,
                       ),
                     ),
                     Text(
                       vehicle.registrationDisplay,
                       style: theme.textTheme.bodySmall?.copyWith(
                         fontFamily: 'monospace',
-                        color: isSelected ? theme.colorScheme.onPrimaryContainer : theme.colorScheme.onSurfaceVariant,
+                        color: isSelected
+                            ? theme.colorScheme.onPrimaryContainer
+                            : theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -263,12 +275,10 @@ class CompactVehicleCard extends StatelessWidget {
       ),
     );
   }
-
 }
 
 // Booking Card
 class BookingCard extends StatelessWidget {
-
   const BookingCard({
     super.key,
     required this.booking,
@@ -317,7 +327,8 @@ class BookingCard extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: statusBgColor,
-                      borderRadius: BorderRadius.circular(AppConstants.radiusFull),
+                      borderRadius:
+                          BorderRadius.circular(AppConstants.radiusFull),
                     ),
                     child: Text(
                       booking.statusDisplay,
@@ -330,13 +341,14 @@ class BookingCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: AppConstants.spacingSM),
-              
+
               // Vehicle and Service Info
               Row(
                 children: [
                   if (booking.vehicle != null) ...[
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(AppConstants.radiusSM),
+                      borderRadius:
+                          BorderRadius.circular(AppConstants.radiusSM),
                       child: SizedBox(
                         width: 40,
                         height: 30,
@@ -346,8 +358,11 @@ class BookingCard extends StatelessWidget {
                                 fit: BoxFit.cover,
                               )
                             : ColoredBox(
-                                color: theme.colorScheme.surfaceContainerHighest,
-                                child: Icon(Icons.directions_car, size: 16, color: theme.colorScheme.onSurfaceVariant),
+                                color:
+                                    theme.colorScheme.surfaceContainerHighest,
+                                child: Icon(Icons.directions_car,
+                                    size: 16,
+                                    color: theme.colorScheme.onSurfaceVariant),
                               ),
                       ),
                     ),
@@ -358,7 +373,8 @@ class BookingCard extends StatelessWidget {
                         children: [
                           Text(
                             booking.vehicle?.displayName ?? 'Vehicle',
-                            style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
+                            style: theme.textTheme.bodyMedium
+                                ?.copyWith(fontWeight: FontWeight.w500),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -376,7 +392,7 @@ class BookingCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: AppConstants.spacingSM),
-              
+
               // Date and Time
               Row(
                 children: [
@@ -414,7 +430,8 @@ class BookingCard extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: theme.colorScheme.primaryContainer,
-                        borderRadius: BorderRadius.circular(AppConstants.radiusSM),
+                        borderRadius:
+                            BorderRadius.circular(AppConstants.radiusSM),
                       ),
                       child: Text(
                         'Confirmed',
@@ -427,7 +444,7 @@ class BookingCard extends StatelessWidget {
                   ],
                 ],
               ),
-              
+
               // Cancel button for eligible bookings
               if (booking.canCancel) ...[
                 const SizedBox(height: AppConstants.spacingSM),
@@ -451,12 +468,10 @@ class BookingCard extends StatelessWidget {
       ),
     );
   }
-
 }
 
 // Service History Card
 class ServiceHistoryCard extends StatelessWidget {
-
   const ServiceHistoryCard({
     super.key,
     required this.record,
@@ -468,7 +483,7 @@ class ServiceHistoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var theme = Theme.of(context);
-    
+
     return Card(
       margin: const EdgeInsets.symmetric(
         horizontal: AppConstants.spacingMD,
@@ -489,12 +504,15 @@ class ServiceHistoryCard extends StatelessWidget {
                     padding: const EdgeInsets.all(AppConstants.spacingSM),
                     decoration: BoxDecoration(
                       color: theme.colorScheme.primaryContainer,
-                      borderRadius: BorderRadius.circular(AppConstants.radiusMD),
+                      borderRadius:
+                          BorderRadius.circular(AppConstants.radiusMD),
                     ),
                     child: Column(
                       children: [
                         Text(
-                          DateTimeUtils.formatDate(record.serviceDate).split('/').first,
+                          DateTimeUtils.formatDate(record.serviceDate)
+                              .split('/')
+                              .first,
                           style: theme.textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w700,
                             color: theme.colorScheme.primary,
@@ -510,7 +528,7 @@ class ServiceHistoryCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: AppConstants.spacingMD),
-                  
+
                   // Service Info
                   Expanded(
                     child: Column(
@@ -519,7 +537,8 @@ class ServiceHistoryCard extends StatelessWidget {
                         if (record.booking?.serviceCategory != null)
                           Text(
                             record.booking!.serviceCategory!.displayName,
-                            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                            style: theme.textTheme.titleMedium
+                                ?.copyWith(fontWeight: FontWeight.w600),
                           ),
                         if (record.vehicle != null)
                           Text(
@@ -531,7 +550,7 @@ class ServiceHistoryCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  
+
                   // Cost
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
@@ -553,7 +572,6 @@ class ServiceHistoryCard extends StatelessWidget {
                   ),
                 ],
               ),
-              
               if (record.serviceDescription.isNotEmpty) ...[
                 const SizedBox(height: AppConstants.spacingSM),
                 Text(
@@ -563,17 +581,23 @@ class ServiceHistoryCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
               ],
-              
-              if (record.partsReplaced != null && record.partsReplaced!.isNotEmpty) ...[
+              if (record.partsReplaced != null &&
+                  record.partsReplaced!.isNotEmpty) ...[
                 const SizedBox(height: AppConstants.spacingSM),
                 Wrap(
                   spacing: AppConstants.spacingXS,
                   runSpacing: AppConstants.spacingXS,
-                  children: record.partsReplaced!.map((part) => Chip(
-                    label: Text(part, style: theme.textTheme.labelSmall),
-                    backgroundColor: theme.colorScheme.surfaceContainerHighest,
-                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),).toList(),
+                  children: record.partsReplaced!
+                      .map(
+                        (part) => Chip(
+                          label: Text(part, style: theme.textTheme.labelSmall),
+                          backgroundColor:
+                              theme.colorScheme.surfaceContainerHighest,
+                          materialTapTargetSize:
+                              MaterialTapTargetSize.shrinkWrap,
+                        ),
+                      )
+                      .toList(),
                 ),
               ],
             ],
@@ -582,12 +606,10 @@ class ServiceHistoryCard extends StatelessWidget {
       ),
     );
   }
-
 }
 
 // nm.Notification Card
 class NotificationCard extends StatelessWidget {
-
   const NotificationCard({
     super.key,
     required this.notification,
@@ -601,14 +623,14 @@ class NotificationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var theme = Theme.of(context);
-    
+
     return Card(
       margin: const EdgeInsets.symmetric(
         horizontal: AppConstants.spacingMD,
         vertical: AppConstants.spacingXS,
       ),
-      color: notification.isRead 
-          ? theme.colorScheme.surface 
+      color: notification.isRead
+          ? theme.colorScheme.surface
           : theme.colorScheme.primaryContainer.withValues(alpha: 0.3),
       child: InkWell(
         onTap: onTap,
@@ -621,7 +643,8 @@ class NotificationCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(AppConstants.spacingSM),
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.primaryContainer.withValues(alpha: 0.15),
+                  color: theme.colorScheme.primaryContainer
+                      .withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(AppConstants.radiusMD),
                 ),
                 child: Icon(
@@ -641,7 +664,9 @@ class NotificationCard extends StatelessWidget {
                           child: Text(
                             notification.title,
                             style: theme.textTheme.titleSmall?.copyWith(
-                              fontWeight: notification.isRead ? FontWeight.w500 : FontWeight.w600,
+                              fontWeight: notification.isRead
+                                  ? FontWeight.w500
+                                  : FontWeight.w600,
                             ),
                           ),
                         ),
@@ -677,7 +702,8 @@ class NotificationCard extends StatelessWidget {
                 ),
               if (onDismiss != null)
                 IconButton(
-                  icon: Icon(Icons.close, color: theme.colorScheme.onSurfaceVariant, size: 20),
+                  icon: Icon(Icons.close,
+                      color: theme.colorScheme.onSurfaceVariant, size: 20),
                   onPressed: onDismiss,
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints(),
@@ -688,12 +714,10 @@ class NotificationCard extends StatelessWidget {
       ),
     );
   }
-
 }
 
 // Service Category Card
 class ServiceCategoryCard extends StatelessWidget {
-
   const ServiceCategoryCard({
     super.key,
     required this.category,
@@ -707,9 +731,11 @@ class ServiceCategoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var theme = Theme.of(context);
-    
+
     return Card(
-      color: isSelected ? theme.colorScheme.primaryContainer : theme.colorScheme.surface,
+      color: isSelected
+          ? theme.colorScheme.primaryContainer
+          : theme.colorScheme.surface,
       margin: const EdgeInsets.symmetric(
         horizontal: AppConstants.spacingSM,
         vertical: AppConstants.spacingXS,
@@ -725,16 +751,16 @@ class ServiceCategoryCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(AppConstants.spacingMD),
                 decoration: BoxDecoration(
-                  color: isSelected 
-                      ? theme.colorScheme.primary 
+                  color: isSelected
+                      ? theme.colorScheme.primary
                       : theme.colorScheme.surfaceContainerHighest,
                   borderRadius: BorderRadius.circular(AppConstants.radiusMD),
                 ),
                 child: Icon(
                   _getIcon(category.iconName),
                   size: 32,
-                  color: isSelected 
-                      ? theme.colorScheme.onPrimary 
+                  color: isSelected
+                      ? theme.colorScheme.onPrimary
                       : theme.colorScheme.onSurfaceVariant,
                 ),
               ),
@@ -743,8 +769,8 @@ class ServiceCategoryCard extends StatelessWidget {
                 category.displayName,
                 style: theme.textTheme.labelLarge?.copyWith(
                   fontWeight: FontWeight.w600,
-                  color: isSelected 
-                      ? theme.colorScheme.onPrimaryContainer 
+                  color: isSelected
+                      ? theme.colorScheme.onPrimaryContainer
                       : theme.colorScheme.onSurface,
                 ),
                 textAlign: TextAlign.center,
@@ -768,23 +794,28 @@ class ServiceCategoryCard extends StatelessWidget {
 
   IconData _getIcon(String? iconName) {
     switch (iconName) {
-      case 'build': return Icons.build;
-      case 'oil': return Icons.local_gas_station;
-      case 'brake': return Icons.directions_car;
-      case 'tire': return Icons.tire_repair;
-      case 'battery': return Icons.battery_charging_full;
-      case 'ac': return Icons.ac_unit;
-      case 'engine': return Icons.engineering;
-      case 'transmission': return Icons.settings;
-      case 'suspension': return Icons.terrain;
-      case 'electrical': return Icons.electrical_services;
-      default: return Icons.build;
+      case 'build':
+        return Icons.build;
+      case 'oil':
+        return Icons.local_gas_station;
+      case 'brake':
+        return Icons.directions_car;
+      case 'tire':
+        return Icons.tire_repair;
+      case 'battery':
+        return Icons.battery_charging_full;
+      case 'ac':
+        return Icons.ac_unit;
+      case 'engine':
+        return Icons.engineering;
+      case 'transmission':
+        return Icons.settings;
+      case 'suspension':
+        return Icons.terrain;
+      case 'electrical':
+        return Icons.electrical_services;
+      default:
+        return Icons.build;
     }
   }
-
 }
-
-
-
-
-

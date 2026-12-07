@@ -14,7 +14,8 @@ class ServiceCategoryRepository extends BaseRepository<ServiceCategory> {
   String get tableName => 'service_categories';
 
   @override
-  ServiceCategory fromJson(Map<String, dynamic> json) => ServiceCategory.fromJson(json);
+  ServiceCategory fromJson(Map<String, dynamic> json) =>
+      ServiceCategory.fromJson(json);
 
   @override
   Map<String, dynamic> toInsertJson(ServiceCategory category) => {
@@ -45,13 +46,18 @@ class ServiceCategoryRepository extends BaseRepository<ServiceCategory> {
           .eq('is_active', true)
           .order('display_order', ascending: true);
 
-      var categories = (response as List).map((json) => fromJson(json as Map<String, dynamic>)).toList();
+      var categories = (response as List)
+          .map((json) => fromJson(json as Map<String, dynamic>))
+          .toList();
       return Result.success(categories);
     } on PostgrestException catch (e, stackTrace) {
-      AppLogger.apiError('GET_ACTIVE_CATEGORIES', tableName, e, stackTrace: stackTrace);
-      return Result.failure(ServerException(message: e.message, statusCode: int.tryParse(e.code ?? '')));
+      AppLogger.apiError('GET_ACTIVE_CATEGORIES', tableName, e,
+          stackTrace: stackTrace);
+      return Result.failure(ServerException(
+          message: e.message, statusCode: int.tryParse(e.code ?? '')));
     } catch (e, stackTrace) {
-      AppLogger.apiError('GET_ACTIVE_CATEGORIES', tableName, e, stackTrace: stackTrace);
+      AppLogger.apiError('GET_ACTIVE_CATEGORIES', tableName, e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
@@ -60,19 +66,18 @@ class ServiceCategoryRepository extends BaseRepository<ServiceCategory> {
   Future<Result<void>> initializeDefaultCategories() async {
     try {
       AppLogger.database('INIT_DEFAULT_CATEGORIES', tableName);
-      
+
       // Check if categories already exist
-      var existing = await SupabaseConfig.client
-          .from(tableName)
-          .select('id')
-          .limit(1);
-      
+      var existing =
+          await SupabaseConfig.client.from(tableName).select('id').limit(1);
+
       if ((existing as List).isNotEmpty) {
         return Result.success(null);
       }
 
       // Insert default categories
-      var categories = AppConstants.defaultServiceCategories.asMap().entries.map((entry) {
+      var categories =
+          AppConstants.defaultServiceCategories.asMap().entries.map((entry) {
         var index = entry.key;
         var cat = entry.value;
         return {
@@ -86,20 +91,18 @@ class ServiceCategoryRepository extends BaseRepository<ServiceCategory> {
       await SupabaseConfig.client.from(tableName).insert(categories);
       return Result.success(null);
     } on PostgrestException catch (e, stackTrace) {
-      AppLogger.apiError('INIT_DEFAULT_CATEGORIES', tableName, e, stackTrace: stackTrace);
-      return Result.failure(ServerException(message: e.message, statusCode: int.tryParse(e.code ?? '')));
+      AppLogger.apiError('INIT_DEFAULT_CATEGORIES', tableName, e,
+          stackTrace: stackTrace);
+      return Result.failure(ServerException(
+          message: e.message, statusCode: int.tryParse(e.code ?? '')));
     } catch (e, stackTrace) {
-      AppLogger.apiError('INIT_DEFAULT_CATEGORIES', tableName, e, stackTrace: stackTrace);
+      AppLogger.apiError('INIT_DEFAULT_CATEGORIES', tableName, e,
+          stackTrace: stackTrace);
       return Result.failure(toAppException(e, stackTrace));
     }
   }
 }
 
 // Provider
-final serviceCategoryRepositoryProvider = Provider<ServiceCategoryRepository>((ref) => ServiceCategoryRepository());
-
-
-
-
-
-
+final serviceCategoryRepositoryProvider =
+    Provider<ServiceCategoryRepository>((ref) => ServiceCategoryRepository());

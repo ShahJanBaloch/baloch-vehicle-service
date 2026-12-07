@@ -78,7 +78,6 @@ class Failure<T> extends Result<T> {
 
 // Base Exception Class
 abstract class AppException implements Exception {
-
   const AppException({
     required this.message,
     this.code,
@@ -114,7 +113,6 @@ class AuthException extends AppException {
 }
 
 class ValidationException extends AppException {
-
   const ValidationException({
     required super.message,
     this.fieldErrors,
@@ -144,7 +142,6 @@ class PermissionException extends AppException {
 }
 
 class ServerException extends AppException {
-
   const ServerException({
     required super.message,
     this.statusCode,
@@ -254,5 +251,3 @@ AppException toAppException(Object error, StackTrace? stackTrace) {
     stackTrace: stackTrace,
   );
 }
-
-

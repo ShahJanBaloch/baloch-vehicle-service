@@ -4,7 +4,6 @@ import 'package:meta/meta.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:baloch_vehicle_service/src/models/booking_model.dart';
 import 'package:baloch_vehicle_service/src/repositories/service_category_repository.dart';
-import 'package:baloch_vehicle_service/src/utils/result.dart';
 
 // Service Category State
 @immutable
@@ -21,7 +20,6 @@ class ServiceCategoryLoading extends ServiceCategoryState {
 }
 
 class ServiceCategoriesLoaded extends ServiceCategoryState {
-
   const ServiceCategoriesLoaded(this.categories);
   final List<ServiceCategory> categories;
 
@@ -37,15 +35,14 @@ class ServiceCategoriesLoaded extends ServiceCategoryState {
 }
 
 class ServiceCategoryError extends ServiceCategoryState {
-
   const ServiceCategoryError(this.message);
   final String message;
 }
 
 // Service Category Notifier
 class ServiceCategoryNotifier extends StateNotifier<ServiceCategoryState> {
-
-  ServiceCategoryNotifier(this._repository) : super(const ServiceCategoryInitial());
+  ServiceCategoryNotifier(this._repository)
+      : super(const ServiceCategoryInitial());
   final ServiceCategoryRepository _repository;
 
   Future<void> loadCategories() async {
@@ -67,7 +64,8 @@ class ServiceCategoryNotifier extends StateNotifier<ServiceCategoryState> {
 }
 
 // Providers
-final serviceCategoryStateProvider = StateNotifierProvider<ServiceCategoryNotifier, ServiceCategoryState>((ref) {
+final serviceCategoryStateProvider =
+    StateNotifierProvider<ServiceCategoryNotifier, ServiceCategoryState>((ref) {
   var repository = ref.watch(serviceCategoryRepositoryProvider);
   return ServiceCategoryNotifier(repository);
 });
@@ -81,5 +79,3 @@ final serviceCategoryLoadingProvider = Provider<bool>((ref) {
   var state = ref.watch(serviceCategoryStateProvider);
   return state is ServiceCategoryLoading;
 });
-
-

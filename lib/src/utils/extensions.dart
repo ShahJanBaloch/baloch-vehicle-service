@@ -57,7 +57,8 @@ extension StringExtensions on String {
   }
 
   // Mask sensitive data (e.g., phone, email)
-  String mask({int visibleStart = 2, int visibleEnd = 2, String maskChar = '*'}) {
+  String mask(
+      {int visibleStart = 2, int visibleEnd = 2, String maskChar = '*'}) {
     if (length <= visibleStart + visibleEnd) return this;
     var start = substring(0, visibleStart);
     var end = substring(length - visibleEnd);
@@ -70,7 +71,8 @@ extension StringExtensions on String {
     var words = trim().split(RegExp(r'\s+'));
     if (words.isEmpty) return '';
     if (words.length == 1) return words[0].substring(0, 1).toUpperCase();
-    return '${words[0].substring(0, 1)}${words.last.substring(0, 1)}'.toUpperCase();
+    return '${words[0].substring(0, 1)}${words.last.substring(0, 1)}'
+        .toUpperCase();
   }
 
   // Convert to slug
@@ -118,7 +120,8 @@ extension NumberExtensions on num {
   }
 
   // Clamp between min and max
-  num clampNum(num min, num max) => this < min ? min : (this > max ? max : this);
+  num clampNum(num min, num max) =>
+      this < min ? min : (this > max ? max : this);
 }
 
 // DateTime Extensions
@@ -139,12 +142,11 @@ extension DateTimeExtensions on DateTime {
     var added = 0;
     while (added < days) {
       date = date.add(const Duration(days: 1));
-      if (date.weekday != DateTime.saturday && date.weekday != DateTime.sunday) {
+      if (date.weekday != DateTime.saturday &&
+          date.weekday != DateTime.sunday) {
         added++;
       }
     }
     return date;
   }
 }
-
-

@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:baloch_vehicle_service/src/widgets/widgets.dart';
-import 'package:baloch_vehicle_service/src/config/theme.dart';
 import 'package:baloch_vehicle_service/src/providers/providers.dart';
 import 'package:baloch_vehicle_service/src/utils/validators.dart';
 
@@ -48,7 +47,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Future<void> _signIn() async {
     if (!_isValid) return;
-    setState(() { _isLoading = true; _errorMessage = null; });
+    setState(() {
+      _isLoading = true;
+      _errorMessage = null;
+    });
 
     var authNotifier = ref.read(authStateProvider.notifier);
     var result = await authNotifier.signIn(
@@ -59,7 +61,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     if (!mounted) return;
     result.when(
       success: (_) => context.go('/home'),
-      failure: (e) => setState(() { _errorMessage = e.message; _isLoading = false; }),
+      failure: (e) => setState(() {
+        _errorMessage = e.message;
+        _isLoading = false;
+      }),
     );
   }
 
@@ -85,16 +90,21 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       color: theme.colorScheme.primaryContainer,
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: Icon(Icons.directions_car, size: 40, color: theme.colorScheme.primary),
+                    child: Icon(Icons.directions_car,
+                        size: 40, color: theme.colorScheme.primary),
                   ),
                 ),
                 const SizedBox(height: 24),
                 Center(
-                  child: Text('Welcome Back', style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700)),
+                  child: Text('Welcome Back',
+                      style: theme.textTheme.headlineMedium
+                          ?.copyWith(fontWeight: FontWeight.w700)),
                 ),
                 const SizedBox(height: 8),
                 Center(
-                  child: Text('Sign in to your account', style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                  child: Text('Sign in to your account',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant)),
                 ),
                 const SizedBox(height: 40),
                 // Email
@@ -121,14 +131,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: theme.colorScheme.errorContainer.withValues(alpha: 0.3),
+                      color: theme.colorScheme.errorContainer
+                          .withValues(alpha: 0.3),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Row(
                       children: [
-                        Icon(Icons.error_outline, color: theme.colorScheme.error, size: 20),
+                        Icon(Icons.error_outline,
+                            color: theme.colorScheme.error, size: 20),
                         const SizedBox(width: 8),
-                        Expanded(child: Text(_errorMessage!, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error))),
+                        Expanded(
+                            child: Text(_errorMessage!,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                    color: theme.colorScheme.error))),
                       ],
                     ),
                   ),
@@ -151,18 +166,23 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ),
                 const SizedBox(height: 24),
                 // Divider
-                SectionDivider(text: 'or'),
+                const SectionDivider(text: 'or'),
                 const SizedBox(height: 16),
                 // Register link
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text("Don't have an account? ", style: theme.textTheme.bodyMedium),
+                    Text("Don't have an account? ",
+                        style: theme.textTheme.bodyMedium),
                     TextButton(
                       onPressed: () => context.go('/auth/register'),
                       child: const Text('Sign Up'),
                     ),
                   ],
+                ),
+                TextButton(
+                  onPressed: () => context.go('/admin/login'),
+                  child: const Text('Administrator sign in'),
                 ),
               ],
             ),
@@ -172,7 +192,3 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     );
   }
 }
-
-
-
-

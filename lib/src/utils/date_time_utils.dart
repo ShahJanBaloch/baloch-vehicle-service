@@ -7,10 +7,14 @@ class DateTimeUtils {
   // Formatters
   static final DateFormat _dateFormat = DateFormat(AppConstants.dateFormat);
   static final DateFormat _timeFormat = DateFormat(AppConstants.timeFormat);
-  static final DateFormat _dateTimeFormat = DateFormat(AppConstants.dateTimeFormat);
-  static final DateFormat _serverDateFormat = DateFormat(AppConstants.serverDateFormat);
-  static final DateFormat _serverTimeFormat = DateFormat(AppConstants.serverTimeFormat);
-  static final DateFormat _serverDateTimeFormat = DateFormat(AppConstants.serverDateTimeFormat);
+  static final DateFormat _dateTimeFormat =
+      DateFormat(AppConstants.dateTimeFormat);
+  static final DateFormat _serverDateFormat =
+      DateFormat(AppConstants.serverDateFormat);
+  static final DateFormat _serverTimeFormat =
+      DateFormat(AppConstants.serverTimeFormat);
+  static final DateFormat _serverDateTimeFormat =
+      DateFormat(AppConstants.serverDateTimeFormat);
   static final DateFormat _monthYearFormat = DateFormat('MMMM yyyy');
   static final DateFormat _dayMonthFormat = DateFormat('dd MMM');
   static final DateFormat _fullDateFormat = DateFormat('EEEE, dd MMMM yyyy');
@@ -175,8 +179,12 @@ class DateTimeUtils {
     if (difference.inDays > 0) {
       if (difference.inDays == 1) return 'Yesterday';
       if (difference.inDays < 7) return '${difference.inDays} days ago';
-      if (difference.inDays < 30) return '${(difference.inDays / 7).floor()} weeks ago';
-      if (difference.inDays < 365) return '${(difference.inDays / 30).floor()} months ago';
+      if (difference.inDays < 30) {
+        return '${(difference.inDays / 7).floor()} weeks ago';
+      }
+      if (difference.inDays < 365) {
+        return '${(difference.inDays / 30).floor()} months ago';
+      }
       return '${(difference.inDays / 365).floor()} years ago';
     } else if (difference.inHours > 0) {
       return '${difference.inHours}h ago';
@@ -206,5 +214,3 @@ class DateTimeUtils {
     return slots;
   }
 }
-
-

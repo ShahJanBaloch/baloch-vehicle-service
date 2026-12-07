@@ -55,14 +55,32 @@ class AppConstants {
 
   // Service Categories (Default)
   static const List<Map<String, String>> defaultServiceCategories = [
-    {'name': 'General Maintenance', 'description': 'Routine maintenance services'},
+    {
+      'name': 'General Maintenance',
+      'description': 'Routine maintenance services'
+    },
     {'name': 'Oil Change', 'description': 'Engine oil and filter replacement'},
     {'name': 'Brake Service', 'description': 'Brake inspection and repair'},
-    {'name': 'Tire Service', 'description': 'Tire rotation, balancing, replacement'},
-    {'name': 'Battery Service', 'description': 'Battery testing and replacement'},
-    {'name': 'AC Service', 'description': 'Air conditioning repair and recharge'},
-    {'name': 'Engine Diagnostics', 'description': 'Computer diagnostics and repair'},
-    {'name': 'Transmission Service', 'description': 'Transmission fluid and repair'},
+    {
+      'name': 'Tire Service',
+      'description': 'Tire rotation, balancing, replacement'
+    },
+    {
+      'name': 'Battery Service',
+      'description': 'Battery testing and replacement'
+    },
+    {
+      'name': 'AC Service',
+      'description': 'Air conditioning repair and recharge'
+    },
+    {
+      'name': 'Engine Diagnostics',
+      'description': 'Computer diagnostics and repair'
+    },
+    {
+      'name': 'Transmission Service',
+      'description': 'Transmission fluid and repair'
+    },
     {'name': 'Suspension Service', 'description': 'Shocks, struts, alignment'},
     {'name': 'Electrical Service', 'description': 'Electrical system repair'},
   ];
@@ -77,7 +95,12 @@ class AppConstants {
 
   // Image
   static const int maxImageSizeBytes = 5 * 1024 * 1024; // 5MB
-  static const List<String> allowedImageExtensions = ['jpg', 'jpeg', 'png', 'webp'];
+  static const List<String> allowedImageExtensions = [
+    'jpg',
+    'jpeg',
+    'png',
+    'webp'
+  ];
 
   // Date/Time
   static const String dateFormat = 'dd/MM/yyyy';
@@ -115,5 +138,3 @@ class AppConstants {
   // Booking Reference Prefix
   static const String bookingReferencePrefix = 'BVS';
 }
-
-

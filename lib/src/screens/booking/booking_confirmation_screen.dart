@@ -4,9 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:baloch_vehicle_service/src/widgets/widgets.dart';
 import 'package:baloch_vehicle_service/src/utils/extensions.dart';
-import 'package:baloch_vehicle_service/src/config/theme.dart';
 import 'package:baloch_vehicle_service/src/providers/providers.dart';
-import 'package:baloch_vehicle_service/src/models/vehicle_model.dart';
 
 class BookingConfirmationScreen extends ConsumerWidget {
   const BookingConfirmationScreen({super.key, required this.bookingId});
@@ -27,13 +25,20 @@ class BookingConfirmationScreen extends ConsumerWidget {
               Container(
                 width: 100,
                 height: 100,
-                decoration: BoxDecoration(color: Colors.green.shade100, shape: BoxShape.circle),
-                child: Icon(Icons.check_circle, size: 60, color: Colors.green.shade700),
+                decoration: BoxDecoration(
+                    color: Colors.green.shade100, shape: BoxShape.circle),
+                child: Icon(Icons.check_circle,
+                    size: 60, color: Colors.green.shade700),
               ),
               const SizedBox(height: 24),
-              Text('Booking Confirmed!', style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700)),
+              Text('Booking Confirmed!',
+                  style: theme.textTheme.headlineMedium
+                      ?.copyWith(fontWeight: FontWeight.w700)),
               const SizedBox(height: 8),
-              Text('Your service booking has been submitted successfully.', style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant), textAlign: TextAlign.center),
+              Text('Your service booking has been submitted successfully.',
+                  style: theme.textTheme.bodyMedium
+                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                  textAlign: TextAlign.center),
               const SizedBox(height: 32),
               if (booking != null) ...[
                 Card(
@@ -41,28 +46,44 @@ class BookingConfirmationScreen extends ConsumerWidget {
                     padding: const EdgeInsets.all(16),
                     child: Column(
                       children: [
-                        _Row(label: 'Booking Ref', value: booking.bookingReference),
-                        _Row(label: 'Vehicle', value: (booking.vehicle != null ? '${booking.vehicle!.brand} ${booking.vehicle!.model}' : '-')),
-                        _Row(label: 'Service', value: booking.serviceCategory?.categoryName ?? '-'),
-                        _Row(label: 'Date', value: '${booking.preferredDate.day}/${booking.preferredDate.month}/${booking.preferredDate.year}'),
+                        _Row(
+                            label: 'Booking Ref',
+                            value: booking.bookingReference),
+                        _Row(
+                            label: 'Vehicle',
+                            value: (booking.vehicle != null
+                                ? '${booking.vehicle!.brand} ${booking.vehicle!.model}'
+                                : '-')),
+                        _Row(
+                            label: 'Service',
+                            value:
+                                booking.serviceCategory?.categoryName ?? '-'),
+                        _Row(
+                            label: 'Date',
+                            value:
+                                '${booking.preferredDate.day}/${booking.preferredDate.month}/${booking.preferredDate.year}'),
                         _Row(label: 'Time', value: booking.preferredTime),
-                        _Row(label: 'Status', value: booking.status.capitalizeWords),
+                        _Row(
+                            label: 'Status',
+                            value: booking.status.capitalizeWords),
                       ],
                     ),
                   ),
                 ),
               ],
               const SizedBox(height: 32),
-              PrimaryButton(label: 'View My Bookings', onPressed: () => context.go('/bookings')),
+              PrimaryButton(
+                  label: 'View My Bookings',
+                  onPressed: () => context.go('/bookings')),
               const SizedBox(height: 12),
-              SecondaryButton(label: 'Back to Home', onPressed: () => context.go('/home')),
+              SecondaryButton(
+                  label: 'Back to Home', onPressed: () => context.go('/home')),
             ],
           ),
         ),
       ),
     );
   }
-
 }
 
 class _Row extends StatelessWidget {
@@ -78,19 +99,14 @@ class _Row extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-          Text(value, style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+          Text(label,
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          Text(value,
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(fontWeight: FontWeight.w600)),
         ],
       ),
     );
   }
-
 }
-
-
-
-
-
-
-
-

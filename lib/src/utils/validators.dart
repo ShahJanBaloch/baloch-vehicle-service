@@ -27,9 +27,15 @@ class Password extends FormzInput<String, PasswordValidationError> {
   @override
   PasswordValidationError? validator(String value) {
     if (value.length < 8) return PasswordValidationError.tooShort;
-    if (!value.contains(RegExp('[A-Z]'))) return PasswordValidationError.noUppercase;
-    if (!value.contains(RegExp('[a-z]'))) return PasswordValidationError.noLowercase;
-    if (!value.contains(RegExp('[0-9]'))) return PasswordValidationError.noDigit;
+    if (!value.contains(RegExp('[A-Z]'))) {
+      return PasswordValidationError.noUppercase;
+    }
+    if (!value.contains(RegExp('[a-z]'))) {
+      return PasswordValidationError.noLowercase;
+    }
+    if (!value.contains(RegExp('[0-9]'))) {
+      return PasswordValidationError.noDigit;
+    }
     if (!value.contains(RegExp(r'[!@#$%^&*(),.?":{}|<>]'))) {
       return PasswordValidationError.noSpecialChar;
     }
@@ -46,9 +52,11 @@ enum PasswordValidationError {
 }
 
 /// Confirm Password validation
-class ConfirmPassword extends FormzInput<String, ConfirmPasswordValidationError> {
+class ConfirmPassword
+    extends FormzInput<String, ConfirmPasswordValidationError> {
   const ConfirmPassword.pure({this.password = ''}) : super.pure('');
-  const ConfirmPassword.dirty({required this.password, String value = ''}) : super.dirty(value);
+  const ConfirmPassword.dirty({required this.password, String value = ''})
+      : super.dirty(value);
 
   final String password;
 
@@ -71,7 +79,9 @@ class Name extends FormzInput<String, NameValidationError> {
   NameValidationError? validator(String value) {
     if (value.trim().isEmpty) return NameValidationError.empty;
     if (value.trim().length < 2) return NameValidationError.tooShort;
-    if (!_nameRegExp.hasMatch(value.trim())) return NameValidationError.invalidCharacters;
+    if (!_nameRegExp.hasMatch(value.trim())) {
+      return NameValidationError.invalidCharacters;
+    }
     return null;
   }
 }
@@ -90,7 +100,9 @@ class PhoneNumber extends FormzInput<String, PhoneValidationError> {
     var digitsOnly = value.replaceAll(RegExp(r'[^\d]'), '');
     if (digitsOnly.length < 10) return PhoneValidationError.tooShort;
     if (digitsOnly.length > 15) return PhoneValidationError.tooLong;
-    if (!_phoneRegExp.hasMatch(value)) return PhoneValidationError.invalidFormat;
+    if (!_phoneRegExp.hasMatch(value)) {
+      return PhoneValidationError.invalidFormat;
+    }
     return null;
   }
 }
@@ -98,7 +110,8 @@ class PhoneNumber extends FormzInput<String, PhoneValidationError> {
 enum PhoneValidationError { tooShort, tooLong, invalidFormat }
 
 /// Vehicle registration number validation
-class RegistrationNumber extends FormzInput<String, RegistrationValidationError> {
+class RegistrationNumber
+    extends FormzInput<String, RegistrationValidationError> {
   const RegistrationNumber.pure() : super.pure('');
   const RegistrationNumber.dirty([super.value = '']) : super.dirty();
 
@@ -168,9 +181,9 @@ enum RequiredFieldValidationError { empty }
 
 /// Generic string length validation
 class StringLength extends FormzInput<String, StringLengthValidationError> {
-  const StringLength.pure({this.min = 0, this.max = 1000})
-      : super.pure('');
-  const StringLength.dirty({required this.min, required this.max, String value = ''})
+  const StringLength.pure({this.min = 0, this.max = 1000}) : super.pure('');
+  const StringLength.dirty(
+      {required this.min, required this.max, String value = ''})
       : super.dirty(value);
 
   final int min;
@@ -185,5 +198,3 @@ class StringLength extends FormzInput<String, StringLengthValidationError> {
 }
 
 enum StringLengthValidationError { tooShort, tooLong }
-
-
