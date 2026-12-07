@@ -64,12 +64,13 @@ abstract class BaseRepository<T> {
 
   Future<Result<int>> getCount({Map<String, dynamic>? filters}) async {
     try {
-      var query = SupabaseConfig.client.from(tableName).select('id');
+      var query =
+          SupabaseConfig.client.from(tableName).count(CountOption.exact);
       for (final filter in filters?.entries ?? <MapEntry<String, dynamic>>[]) {
         query = query.eq(filter.key, filter.value);
       }
       final response = await query;
-      return Result.success(response.length);
+      return Result.success(response);
     } on PostgrestException catch (error, stackTrace) {
       AppLogger.apiError('GET_COUNT', tableName, error, stackTrace: stackTrace);
       return Result.failure(_serverException(error));
@@ -165,7 +166,6 @@ abstract class BaseRepository<T> {
 
   ServerException _serverException(PostgrestException error) => ServerException(
         message: error.message,
-        statusCode: int.tryParse(error.code ?? ''),
         code: error.code,
         originalError: error,
       );

@@ -17,6 +17,7 @@ class ServiceHistoryScreen extends ConsumerStatefulWidget {
 class _ServiceHistoryScreenState extends ConsumerState<ServiceHistoryScreen> {
   List<ServiceRecord> _records = [];
   bool _isLoading = true;
+  String? _errorMessage;
 
   @override
   void initState() {
@@ -36,11 +37,28 @@ class _ServiceHistoryScreenState extends ConsumerState<ServiceHistoryScreen> {
           user.id,
           status: 'completed',
         );
+    final bookingState = ref.read(bookingStateProvider);
+    if (bookingState is BookingError) {
+      if (mounted) {
+        setState(() {
+          _errorMessage = bookingState.message;
+          _isLoading = false;
+        });
+      }
+      return;
+    }
+
     var bookings = ref.read(userBookingsProvider);
     var records = <ServiceRecord>[];
     for (var b in bookings) {
-      var r = await repo.getByBookingId(b.id);
-      if (r.dataOrNull != null) records.add(r.dataOrNull!);
+      final result = await repo.getByBookingId(b.id);
+      final error = result.exceptionOrNull;
+      if (error != null) {
+        _errorMessage = error.message;
+        break;
+      }
+      final record = result.dataOrNull;
+      if (record != null) records.add(record);
     }
     if (mounted) {
       setState(() {
@@ -57,7 +75,27 @@ class _ServiceHistoryScreenState extends ConsumerState<ServiceHistoryScreen> {
     }
     return Scaffold(
       appBar: AppBar(title: const Text('Service History')),
-      body: _records.isEmpty
+      body: _errorMessage != null
+          ? Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(_errorMessage!),
+                  const SizedBox(height: 12),
+                  FilledButton(
+                    onPressed: () {
+                      setState(() {
+                        _isLoading = true;
+                        _errorMessage = null;
+                      });
+                      _load();
+                    },
+                    child: const Text('Retry'),
+                  ),
+                ],
+              ),
+            )
+          : _records.isEmpty
           ? const EmptyState(
               icon: Icons.history,
               title: 'No Service History',
