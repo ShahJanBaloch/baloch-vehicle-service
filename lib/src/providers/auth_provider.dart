@@ -275,8 +275,15 @@ class AuthNotifier extends StateNotifier<AuthState> {
       );
     } on supa.AuthException catch (e, stackTrace) {
       AppLogger.apiError('SIGN_IN', 'auth', e, stackTrace: stackTrace);
-      state = AuthUnauthenticated(e.message);
-      return Result.failure(AuthException(message: e.message));
+      final message = e.code == 'email_provider_disabled'
+          ? 'Email/password sign-in is disabled for this Supabase project. '
+              'Enable the Email provider in Supabase Authentication settings '
+              'and try again.'
+          : e.message;
+      state = AuthUnauthenticated(message);
+      return Result.failure(
+        AuthException(message: message, code: e.code, originalError: e),
+      );
     } catch (e, stackTrace) {
       AppLogger.apiError('SIGN_IN', 'auth', e, stackTrace: stackTrace);
       var exception = toAppException(e, stackTrace);

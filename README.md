@@ -64,8 +64,9 @@ It creates profile rows when users register, backfills existing auth users,
 and grants read access to the admin dashboard through a server-controlled role
 claim.
 
-In Supabase **Authentication → Providers → Email**, make sure email sign-ups are
-enabled. If email confirmation is enabled, configure email delivery and run
+In Supabase **Authentication → Sign In / Providers → Email**, enable the Email
+provider for email/password sign-in. This is separate from allowing new
+sign-ups. If email confirmation is enabled, configure email delivery and run
 `002_auth_profiles_admin.sql`; the database trigger creates the profile before
 the user confirms their email.
 
