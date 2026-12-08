@@ -62,7 +62,11 @@ After applying `supabase/migrations/001_initial_schema.sql`, also run
 `supabase/migrations/002_auth_profiles_admin.sql` in the Supabase SQL Editor.
 It creates profile rows when users register, backfills existing auth users,
 and grants read access to the admin dashboard through a server-controlled role
-claim.
+claim. Run `supabase/migrations/003_admin_booking_management.sql` as well to
+enable the role-checked admin booking status workflow. Admins can view customer
+and vehicle records, review bookings, approve requests, and progress or cancel
+active services. Completing a booking creates its service record and sends the
+existing status notification.
 
 In Supabase **Authentication → Sign In / Providers → Email**, enable the Email
 provider for email/password sign-in. This is separate from allowing new
@@ -81,7 +85,7 @@ email:
 UPDATE auth.users
 SET raw_app_meta_data =
   COALESCE(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
-WHERE lower(email) = lower('admin@example.com')
+WHERE lower(email) = lower('admin@gmail.com')
 RETURNING id, email, raw_app_meta_data ->> 'role' AS role;
 ```
 

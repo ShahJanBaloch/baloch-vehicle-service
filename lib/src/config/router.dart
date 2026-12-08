@@ -11,6 +11,7 @@ import 'package:baloch_vehicle_service/src/screens/auth/register_screen.dart';
 import 'package:baloch_vehicle_service/src/screens/auth/forgot_password_screen.dart';
 import 'package:baloch_vehicle_service/src/screens/auth/admin_login_screen.dart';
 import 'package:baloch_vehicle_service/src/screens/admin/admin_dashboard_screen.dart';
+import 'package:baloch_vehicle_service/src/screens/admin/admin_management_screen.dart';
 import 'package:baloch_vehicle_service/src/screens/dashboard/home_screen.dart';
 import 'package:baloch_vehicle_service/src/screens/vehicle/my_vehicles_screen.dart';
 import 'package:baloch_vehicle_service/src/screens/vehicle/add_vehicle_screen.dart';
@@ -112,6 +113,28 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/admin/dashboard',
         name: 'admin-dashboard',
         builder: (context, state) => const AdminDashboardScreen(),
+      ),
+      GoRoute(
+        path: '/admin/users',
+        name: 'admin-users',
+        builder: (context, state) => const AdminManagementScreen(
+          section: AdminManagementSection.users,
+        ),
+      ),
+      GoRoute(
+        path: '/admin/vehicles',
+        name: 'admin-vehicles',
+        builder: (context, state) => const AdminManagementScreen(
+          section: AdminManagementSection.vehicles,
+        ),
+      ),
+      GoRoute(
+        path: '/admin/bookings',
+        name: 'admin-bookings',
+        builder: (context, state) => AdminManagementScreen(
+          section: AdminManagementSection.bookings,
+          initialStatus: state.uri.queryParameters['status'],
+        ),
       ),
 
       // Main App Routes (require authentication)

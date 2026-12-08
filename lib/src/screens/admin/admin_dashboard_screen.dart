@@ -7,6 +7,7 @@ import 'package:baloch_vehicle_service/src/config/supabase.dart';
 import 'package:baloch_vehicle_service/src/constants/app_constants.dart';
 import 'package:baloch_vehicle_service/src/models/user_model.dart';
 import 'package:baloch_vehicle_service/src/providers/auth_provider.dart';
+import 'package:baloch_vehicle_service/src/screens/admin/admin_navigation.dart';
 import 'package:baloch_vehicle_service/src/widgets/dashboard/dashboard_layout.dart';
 import 'package:baloch_vehicle_service/src/widgets/widgets.dart';
 
@@ -19,14 +20,6 @@ class AdminDashboardScreen extends ConsumerStatefulWidget {
 }
 
 class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
-  static const _navItems = [
-    DashboardNavItem(
-      label: 'Dashboard overview',
-      path: '/admin/dashboard',
-      icon: Icons.grid_view_rounded,
-    ),
-  ];
-
   late Future<_AdminOverview> _overview;
 
   @override
@@ -94,7 +87,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
       title: 'Operations',
       userName: adminName,
       currentPath: '/admin/dashboard',
-      items: _navItems,
+      items: adminNavigationItems,
       onSignOut: _signOut,
       admin: true,
       child: FutureBuilder<_AdminOverview>(
@@ -191,6 +184,7 @@ class _AdminOverviewContent extends StatelessWidget {
                   icon: Icons.people_outline_rounded,
                   color: const Color(0xFFE7EEF5),
                   iconColor: const Color(0xFF294968),
+                  onTap: () => context.go('/admin/users'),
                 ),
                 _AdminMetric(
                   width: cardWidth,
@@ -199,6 +193,7 @@ class _AdminOverviewContent extends StatelessWidget {
                   icon: Icons.directions_car_outlined,
                   color: const Color(0xFFDDF4F1),
                   iconColor: const Color(0xFF0B7D75),
+                  onTap: () => context.go('/admin/vehicles'),
                 ),
                 _AdminMetric(
                   width: cardWidth,
@@ -207,6 +202,7 @@ class _AdminOverviewContent extends StatelessWidget {
                   icon: Icons.receipt_long_outlined,
                   color: const Color(0xFFF0EBFF),
                   iconColor: const Color(0xFF6D5BD0),
+                  onTap: () => context.go('/admin/bookings'),
                 ),
                 _AdminMetric(
                   width: cardWidth,
@@ -215,6 +211,7 @@ class _AdminOverviewContent extends StatelessWidget {
                   icon: Icons.hourglass_top_rounded,
                   color: const Color(0xFFFFF1D9),
                   iconColor: const Color(0xFF9A6415),
+                  onTap: () => context.go('/admin/bookings?status=requested'),
                 ),
                 _AdminMetric(
                   width: cardWidth,
@@ -223,6 +220,7 @@ class _AdminOverviewContent extends StatelessWidget {
                   icon: Icons.task_alt_rounded,
                   color: const Color(0xFFE1F4E9),
                   iconColor: const Color(0xFF168653),
+                  onTap: () => context.go('/admin/bookings?status=completed'),
                 ),
               ],
             ),
@@ -283,7 +281,21 @@ class _AdminOverviewContent extends StatelessWidget {
                     )
                   else
                     for (final booking in overview.bookings)
-                      _AdminBookingRow(booking: booking),
+                      _AdminBookingRow(
+                        booking: booking,
+                        onTap: () => context.go('/admin/bookings'),
+                      ),
+                  if (overview.bookings.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton.icon(
+                        onPressed: () => context.go('/admin/bookings'),
+                        icon: const Icon(Icons.arrow_forward_rounded),
+                        label: const Text('Manage all bookings'),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -302,6 +314,7 @@ class _AdminMetric extends StatelessWidget {
     required this.icon,
     required this.color,
     required this.iconColor,
+    this.onTap,
   });
 
   final double width;
@@ -310,10 +323,14 @@ class _AdminMetric extends StatelessWidget {
   final IconData icon;
   final Color color;
   final Color iconColor;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
       width: width,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
@@ -351,14 +368,16 @@ class _AdminMetric extends StatelessWidget {
           ),
         ],
       ),
+      ),
     );
   }
 }
 
 class _AdminBookingRow extends StatelessWidget {
-  const _AdminBookingRow({required this.booking});
+  const _AdminBookingRow({required this.booking, required this.onTap});
 
   final Map<String, dynamic> booking;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -367,7 +386,9 @@ class _AdminBookingRow extends StatelessWidget {
     final dateText = booking['preferred_date'] as String?;
     final date = dateText == null ? null : DateTime.tryParse(dateText);
 
-    return Container(
+    return InkWell(
+      onTap: onTap,
+      child: Container(
       padding: const EdgeInsets.symmetric(vertical: 14),
       decoration: const BoxDecoration(
         border: Border(top: BorderSide(color: Color(0xFFEAF0F5))),
@@ -414,6 +435,7 @@ class _AdminBookingRow extends StatelessWidget {
           const SizedBox(width: 8),
           StatusBadge(status: status),
         ],
+      ),
       ),
     );
   }
