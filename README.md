@@ -1,29 +1,29 @@
-# Baloch Vehicle Service - Flutter Mobile Application
+# Baloch Vehicle Service
 
-A comprehensive vehicle service management application built with Flutter and Supabase.
+A vehicle service management application built with Flutter and Supabase for customers and administrators.
 
 ## Features
 
-- **Authentication**: User registration, login, logout, password recovery
+- **Authentication**: Customer registration, login, logout, password recovery, and a role-protected admin portal
 - **Vehicle Management**: Add, edit, delete vehicles with image upload
 - **Service Booking**: Book services with vehicle selection, category, date/time
-- **Booking Tracking**: Real-time status updates (Requested → Confirmed → Vehicle Received → In Progress → Completed)
+- **Booking Tracking**: View booking progress (Requested → Confirmed → Vehicle Received → In Progress → Completed)
 - **Service History**: Complete maintenance records with costs and details
-- **Notifications**: Booking confirmations, status updates, maintenance reminders
+- **Notifications**: Booking confirmations and status-change alerts with per-user preferences
 - **Profile Management**: User profile, preferences, notification settings
+- **Admin Operations**: Review customer and vehicle records, filter bookings, approve requests, progress services, and cancel bookings
 
 ## Tech Stack
 
 - **Frontend**: Flutter 3.x, Dart 3.x, Material Design 3
 - **State Management**: Riverpod
 - **Routing**: GoRouter
-- **Backend**: Supabase (PostgreSQL, Auth, Storage, Realtime)
-- **Architecture**: Clean Architecture with Repository Pattern
+- **Backend**: Supabase (PostgreSQL, Auth, and Storage)
+- **Architecture**: Layered Flutter app with Riverpod providers and repositories
 
 ## Prerequisites
 
-- Flutter SDK 3.16+
-- Dart SDK 3.2+
+- Flutter SDK 3.27+ (Dart 3.6+)
 - Android Studio / VS Code
 - Supabase account
 
@@ -46,33 +46,36 @@ flutter pub get
 
 ### 3. Configure Supabase
 
-The local `.env` file contains the Supabase project URL and publishable key.
-It is ignored by Git. Copy `.env.example` to `.env` and set your values if
-you are setting up a different project. Flutter loads `.env` at startup; build
-time `--dart-define=SUPABASE_URL=...` and
-`--dart-define=SUPABASE_PUBLISHABLE_KEY=...` values are also supported and take
-precedence over `.env`.
+Copy `.env.example` to `.env` and set your Supabase project URL and publishable
+key. For PowerShell, run `Copy-Item .env.example .env`. The `.env` file is
+ignored by Git. Flutter loads it at startup; build-time
+`--dart-define=SUPABASE_URL=...` and
+`--dart-define=SUPABASE_PUBLISHABLE_KEY=...` values are also supported and
+take precedence over `.env`.
 
 The publishable key is included in the client application (including the Web
 build), so database access must be protected by correctly configured Supabase
 Row Level Security policies. Never put a Supabase secret/service-role key in
 this file.
 
-After applying `supabase/migrations/001_initial_schema.sql`, also run
-`supabase/migrations/002_auth_profiles_admin.sql` in the Supabase SQL Editor.
-It creates profile rows when users register, backfills existing auth users,
-and grants read access to the admin dashboard through a server-controlled role
-claim. Run `supabase/migrations/003_admin_booking_management.sql` as well to
-enable the role-checked admin booking status workflow. Admins can view customer
-and vehicle records, review bookings, approve requests, and progress or cancel
-active services. Completing a booking creates its service record and sends the
+In the Supabase SQL Editor, run these migrations in order:
+
+1. `supabase/migrations/001_initial_schema.sql` creates the tables, customer
+   RLS policies, and default service categories.
+2. `supabase/migrations/002_auth_profiles_admin.sql` creates and backfills
+   profiles and adds admin read access based on a server-controlled role claim.
+3. `supabase/migrations/003_admin_booking_management.sql` enables the
+   role-checked admin booking status workflow.
+
+The admin portal can view customer and vehicle records and manage booking
+statuses. Completing a booking creates its service record and sends the
 existing status notification.
 
 In Supabase **Authentication → Sign In / Providers → Email**, enable the Email
 provider for email/password sign-in. This is separate from allowing new
-sign-ups. If email confirmation is enabled, configure email delivery and run
-`002_auth_profiles_admin.sql`; the database trigger creates the profile before
-the user confirms their email.
+sign-ups. If email confirmation is enabled, configure email delivery. The
+profile trigger from migration 002 creates a profile before the user confirms
+their email.
 
 ### Admin account
 
@@ -100,36 +103,33 @@ Supabase project configured by the app and set or reset its password in
 **Authentication → Users**. The admin role only matters after Supabase accepts
 the email and password.
 
-```bash
-flutter run -d chrome
-```
-
-For a release build:
-
-```bash
-flutter build web --release
-```
-
-### 4. Database Setup
-
-Run the SQL migrations in your Supabase SQL editor (see `supabase/migrations/`).
-
 ### 5. Storage Buckets
 
 Create these buckets in Supabase Storage:
 - `avatars` (for profile pictures)
 - `vehicle-images` (for vehicle photos)
 
-Set appropriate RLS policies for each bucket.
+After creating the buckets, apply the storage RLS policy examples commented
+out at the bottom of `supabase/migrations/001_initial_schema.sql`.
 
 ### 6. Run the App
 
 ```bash
-# Debug mode
+# Web
+flutter run -d chrome
+
+# Default connected device
 flutter run
 
-# Release mode
-flutter run --release
+# Tests and static analysis
+flutter test
+flutter analyze
+```
+
+For release builds:
+
+```bash
+flutter build web --release
 
 # Build APK
 flutter build apk --release
@@ -144,50 +144,27 @@ flutter build appbundle --release
 lib/
 ├── main.dart                 # App entry point
 ├── src/
-│   ├── config/               # App configuration
-│   │   ├── env.dart          # Environment variables
-│   │   ├── router.dart       # GoRouter configuration
-│   │   ├── supabase.dart     # Supabase client
-│   │   └── theme.dart        # Material 3 theme
-│   ├── constants/            # App constants
-│   │   └── app_constants.dart
-│   ├── models/               # Data models (Freezed)
-│   │   ├── user_model.dart
-│   │   ├── vehicle_model.dart
-│   │   ├── booking_model.dart
-│   │   └── notification_model.dart
-│   ├── repositories/         # Data access layer
-│   │   ├── base_repository.dart
-│   │   ├── user_repository.dart
-│   │   ├── vehicle_repository.dart
-│   │   ├── booking_repository.dart
-│   │   ├── service_category_repository.dart
-│   │   ├── service_record_repository.dart
-│   │   └── notification_repository.dart
+│   ├── config/               # Environment, Supabase, routing, and theme
+│   ├── constants/
+│   ├── models/
 │   ├── providers/            # Riverpod state management
-│   │   ├── auth_provider.dart
-│   │   ├── vehicle_provider.dart
-│   │   ├── booking_provider.dart
-│   │   ├── service_category_provider.dart
-│   │   └── notification_provider.dart
-│   ├── screens/              # UI screens
+│   ├── repositories/         # Supabase data access
+│   ├── screens/
+│   │   ├── admin/
 │   │   ├── auth/
-│   │   ├── home/
-│   │   ├── vehicle/
 │   │   ├── booking/
+│   │   ├── dashboard/
 │   │   ├── history/
 │   │   ├── notification/
-│   │   └── profile/
-│   ├── utils/                # Utilities
-│   │   ├── date_time_utils.dart
-│   │   ├── validators.dart
-│   │   ├── extensions.dart
-│   │   ├── logger.dart
-│   │   └── result.dart
-│   └── widgets/              # Reusable widgets
-│       ├── common/
-│       ├── forms/
-│       └── cards/
+│   │   ├── profile/
+│   │   └── vehicle/
+│   ├── utils/
+│   └── widgets/
+├── assets/
+│   ├── icons/
+│   └── images/
+├── supabase/migrations/
+└── test/
 ```
 
 ## Database Schema
@@ -200,10 +177,15 @@ lib/
 - **bookings**: Service bookings
 - **service_records**: Completed service history
 - **notifications**: User notifications
+- **notification_preferences**: Per-user notification settings
 
 ### Row Level Security (RLS)
 
-All tables have RLS policies ensuring users only access their own data.
+RLS is enabled on the database tables. Customer policies restrict access to
+owned records, while active service categories are publicly readable.
+Migration 002 grants admins read access to profiles, vehicles, and bookings
+using the JWT `app_metadata.role` claim. Migration 003 permits booking status
+changes only through a role-checked RPC and an allowed status workflow.
 
 ## Development
 
@@ -211,10 +193,10 @@ All tables have RLS policies ensuring users only access their own data.
 
 ```bash
 # Generate Freezed models, Riverpod providers, JSON serialization
-flutter pub run build_runner build --delete-conflicting-outputs
+dart run build_runner build --delete-conflicting-outputs
 
 # Watch mode
-flutter pub run build_runner watch --delete-conflicting-outputs
+dart run build_runner watch --delete-conflicting-outputs
 ```
 
 ### Linting
@@ -250,8 +232,9 @@ flutter build web --release
 | Variable | Description | Required |
 |----------|-------------|----------|
 | `SUPABASE_URL` | Supabase project URL | Yes |
-| `SUPABASE_ANON_KEY` | Supabase anon key | Yes |
+| `SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key used by the client | Yes |
 
 ## License
 
-MIT License - see LICENSE file for details.
+No license file is currently included. Add an appropriate `LICENSE` file before
+redistributing the project.
