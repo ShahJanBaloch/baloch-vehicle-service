@@ -3,10 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:baloch_vehicle_service/src/providers/auth_provider.dart';
+import 'package:baloch_vehicle_service/src/widgets/auth/auth_page_layout.dart';
+import 'package:baloch_vehicle_service/src/widgets/widgets.dart';
 
 class AdminLoginScreen extends ConsumerStatefulWidget {
   const AdminLoginScreen({super.key});
-  
+
   @override
   ConsumerState<AdminLoginScreen> createState() => _AdminLoginScreenState();
 }
@@ -58,92 +60,118 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Administrator Sign In'),
-        leading: IconButton(
-          onPressed: () => context.go('/auth/login'),
-          icon: const Icon(Icons.arrow_back),
-          tooltip: 'Customer sign in',
-        ),
-      ),
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 440),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+    return AuthPageLayout(
+      eyebrow: 'Restricted access',
+      heading: 'Administrator portal',
+      subtitle: 'Secure access to Baloch Vehicle management and operations.',
+      child: Form(
+        key: _formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(13),
+              decoration: BoxDecoration(
+                color: const Color(0xFFE7EEF5),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
                 children: [
-                  Icon(
-                    Icons.admin_panel_settings_outlined,
-                    size: 64,
-                    color: theme.colorScheme.primary,
+                  const Icon(
+                    Icons.shield_outlined,
+                    color: Color(0xFF294968),
+                    size: 20,
                   ),
-                  const SizedBox(height: 16),
-                  Text(
-                    'Admin dashboard',
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.headlineSmall,
-                  ),
-                  const SizedBox(height: 24),
-                  TextFormField(
-                    controller: _emailController,
-                    keyboardType: TextInputType.emailAddress,
-                    autofillHints: const [AutofillHints.username],
-                    decoration: const InputDecoration(
-                      labelText: 'Admin email',
-                      prefixIcon: Icon(Icons.email_outlined),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      'Administrator access is verified securely by your account role.',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: const Color(0xFF294968),
+                        height: 1.4,
+                      ),
                     ),
-                    validator: (value) {
-                      if (value == null || value.trim().isEmpty) {
-                        return 'Enter your admin email';
-                      }
-                      if (!value.contains('@')) {
-                        return 'Enter a valid email address';
-                      }
-                      return null;
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    controller: _passwordController,
-                    obscureText: true,
-                    autofillHints: const [AutofillHints.password],
-                    decoration: const InputDecoration(
-                      labelText: 'Password',
-                      prefixIcon: Icon(Icons.lock_outline),
-                    ),
-                    validator: (value) => value == null || value.isEmpty
-                        ? 'Enter your password'
-                        : null,
-                    onFieldSubmitted: (_) => _signIn(),
-                  ),
-                  if (_errorMessage != null) ...[
-                    const SizedBox(height: 16),
-                    Text(
-                      _errorMessage!,
-                      style: TextStyle(color: theme.colorScheme.error),
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
-                  const SizedBox(height: 24),
-                  FilledButton(
-                    onPressed: _isLoading ? null : _signIn,
-                    child: _isLoading
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Text('Sign In as Admin'),
                   ),
                 ],
               ),
             ),
-          ),
+            const SizedBox(height: 24),
+            CustomTextField(
+              controller: _emailController,
+              label: 'Administrator email',
+              hint: 'name@company.com',
+              keyboardType: TextInputType.emailAddress,
+              autofocus: false,
+              textCapitalization: TextCapitalization.none,
+              prefixIcon: Icons.mail_outline_rounded,
+              validator: (value) {
+                if (value == null || value.trim().isEmpty) {
+                  return 'Enter your administrator email';
+                }
+                if (!value.contains('@')) return 'Enter a valid email address';
+                return null;
+              },
+            ),
+            const SizedBox(height: 16),
+            PasswordField(
+              controller: _passwordController,
+              label: 'Password',
+              hint: 'Enter your password',
+              onFieldSubmitted: (_) => _signIn(),
+              validator: (value) =>
+                  value == null || value.isEmpty ? 'Enter your password' : null,
+            ),
+            if (_errorMessage != null) ...[
+              const SizedBox(height: 16),
+              Container(
+                padding: const EdgeInsets.all(13),
+                decoration: BoxDecoration(
+                  color:
+                      theme.colorScheme.errorContainer.withValues(alpha: .36),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: theme.colorScheme.error.withValues(alpha: .18),
+                  ),
+                ),
+                child: Text(
+                  _errorMessage!,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.error,
+                    height: 1.45,
+                  ),
+                  textAlign: TextAlign.left,
+                ),
+              ),
+            ],
+            const SizedBox(height: 24),
+            FilledButton.icon(
+              onPressed: _isLoading ? null : _signIn,
+              icon: _isLoading
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    )
+                  : const Icon(Icons.lock_open_rounded, size: 19),
+              label: Text(
+                _isLoading ? 'Verifying access...' : 'Sign in securely',
+              ),
+            ),
+            const SizedBox(height: 18),
+            TextButton(
+              onPressed: () => context.go('/auth/forgot-password'),
+              child: const Text('Forgot password?'),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: () => context.go('/auth/login'),
+              icon: const Icon(Icons.arrow_back_rounded, size: 18),
+              label: const Text('Customer sign in'),
+            ),
+          ],
         ),
       ),
     );

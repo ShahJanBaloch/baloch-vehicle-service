@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:baloch_vehicle_service/src/widgets/widgets.dart';
+import 'package:baloch_vehicle_service/src/widgets/auth/auth_page_layout.dart';
 import 'package:baloch_vehicle_service/src/providers/providers.dart';
 import 'package:baloch_vehicle_service/src/utils/validators.dart';
 
@@ -14,26 +15,12 @@ class LoginScreen extends ConsumerStatefulWidget {
 }
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
-  final _formKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController();
-  final _passwordController = TextEditingController();
-  final _emailFocus = FocusNode();
-  final _passwordFocus = FocusNode();
-
   Email _email = const Email.pure();
   Password _password = const Password.pure();
 
   bool _isLoading = false;
+  bool _obscurePassword = true;
   String? _errorMessage;
-
-  @override
-  void dispose() {
-    _emailController.dispose();
-    _passwordController.dispose();
-    _emailFocus.dispose();
-    _passwordFocus.dispose();
-    super.dispose();
-  }
 
   void _onEmailChanged(String value) {
     setState(() => _email = Email.dirty(value));
@@ -71,123 +58,113 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     var theme = Theme.of(context);
-    return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const SizedBox(height: 40),
-                // Logo
-                Center(
-                  child: Container(
-                    width: 80,
-                    height: 80,
-                    decoration: BoxDecoration(
-                      color: theme.colorScheme.primaryContainer,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Icon(Icons.directions_car,
-                        size: 40, color: theme.colorScheme.primary),
-                  ),
-                ),
-                const SizedBox(height: 24),
-                Center(
-                  child: Text('Welcome Back',
-                      style: theme.textTheme.headlineMedium
-                          ?.copyWith(fontWeight: FontWeight.w700)),
-                ),
-                const SizedBox(height: 8),
-                Center(
-                  child: Text('Sign in to your account',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant)),
-                ),
-                const SizedBox(height: 40),
-                // Email
-                FormzInputWidget<Email>(
-                  input: _email,
-                  label: 'Email',
-                  hint: 'Enter your email',
-                  onChanged: _onEmailChanged,
-                  keyboardType: TextInputType.emailAddress,
-                  prefixIcon: Icons.email_outlined,
-                ),
-                // Password
-                FormzInputWidget<Password>(
-                  input: _password,
-                  label: 'Password',
-                  hint: 'Enter your password',
-                  onChanged: _onPasswordChanged,
-                  obscureText: true,
-                  prefixIcon: Icons.lock_outlined,
-                ),
-                // Error message
-                if (_errorMessage != null) ...[
-                  const SizedBox(height: 8),
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: theme.colorScheme.errorContainer
-                          .withValues(alpha: 0.3),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(Icons.error_outline,
-                            color: theme.colorScheme.error, size: 20),
-                        const SizedBox(width: 8),
-                        Expanded(
-                            child: Text(_errorMessage!,
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                    color: theme.colorScheme.error))),
-                      ],
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 16),
-                // Forgot password
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: TextButton(
-                    onPressed: () => context.go('/auth/forgot-password'),
-                    child: const Text('Forgot Password?'),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                // Sign in button
-                PrimaryButton(
-                  label: 'Sign In',
-                  isLoading: _isLoading,
-                  onPressed: _isValid && !_isLoading ? _signIn : null,
-                ),
-                const SizedBox(height: 24),
-                // Divider
-                const SectionDivider(text: 'or'),
-                const SizedBox(height: 16),
-                // Register link
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text("Don't have an account? ",
-                        style: theme.textTheme.bodyMedium),
-                    TextButton(
-                      onPressed: () => context.go('/auth/register'),
-                      child: const Text('Sign Up'),
-                    ),
-                  ],
-                ),
-                TextButton(
-                  onPressed: () => context.go('/admin/login'),
-                  child: const Text('Administrator sign in'),
-                ),
-              ],
+    return AuthPageLayout(
+      eyebrow: 'Customer account',
+      heading: 'Welcome back',
+      subtitle: 'Sign in to manage your vehicles and service activities.',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          FormzInputWidget<Email>(
+            input: _email,
+            label: 'Email address',
+            hint: 'name@example.com',
+            onChanged: _onEmailChanged,
+            keyboardType: TextInputType.emailAddress,
+            prefixIcon: Icons.mail_outline_rounded,
+          ),
+          FormzInputWidget<Password>(
+            input: _password,
+            label: 'Password',
+            hint: 'Enter your password',
+            onChanged: _onPasswordChanged,
+            obscureText: _obscurePassword,
+            prefixIcon: Icons.lock_outline_rounded,
+            suffixIcon: IconButton(
+              tooltip: _obscurePassword ? 'Show password' : 'Hide password',
+              icon: Icon(
+                _obscurePassword
+                    ? Icons.visibility_outlined
+                    : Icons.visibility_off_outlined,
+              ),
+              onPressed: () =>
+                  setState(() => _obscurePassword = !_obscurePassword),
             ),
           ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              onPressed: () => context.go('/auth/forgot-password'),
+              child: const Text('Forgot password?'),
+            ),
+          ),
+          if (_errorMessage != null) ...[
+            const SizedBox(height: 8),
+            _AuthError(message: _errorMessage!),
+          ],
+          const SizedBox(height: 12),
+          PrimaryButton(
+            label: 'Sign in',
+            isLoading: _isLoading,
+            onPressed: _isValid && !_isLoading ? _signIn : null,
+            icon: Icons.arrow_forward_rounded,
+          ),
+          const SizedBox(height: 22),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text("New to Baloch Vehicle? ",
+                  style: theme.textTheme.bodyMedium),
+              TextButton(
+                onPressed: () => context.go('/auth/register'),
+                child: const Text('Create account'),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => context.go('/admin/login'),
+            icon: const Icon(Icons.admin_panel_settings_outlined, size: 18),
+            label: const Text('Administrator portal'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AuthError extends StatelessWidget {
+  const _AuthError({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(13),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.errorContainer.withValues(alpha: .36),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: theme.colorScheme.error.withValues(alpha: .18),
         ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.error_outline, color: theme.colorScheme.error, size: 19),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              message,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.error,
+                height: 1.45,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

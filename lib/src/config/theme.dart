@@ -7,53 +7,61 @@ import '../constants/app_constants.dart';
 
 class AppTheme {
   // Primary Colors
-  static const Color primaryColor = Color(0xFF1B5E20); // Dark Green
-  static const Color primaryLightColor = Color(0xFF2E7D32);
-  static const Color primaryDarkColor = Color(0xFF0D4710);
-  static const Color secondaryColor = Color(0xFFFF8F00); // Amber
-  static const Color secondaryLightColor = Color(0xFFFFB300);
-  static const Color secondaryDarkColor = Color(0xFFC66900);
+  static const Color primaryColor = Color(0xFF142B45);
+  static const Color primaryLightColor = Color(0xFF294968);
+  static const Color primaryDarkColor = Color(0xFF102235);
+  static const Color secondaryColor = Color(0xFF13A89E);
+  static const Color secondaryLightColor = Color(0xFF55C6BC);
+  static const Color secondaryDarkColor = Color(0xFF0B7D75);
 
   // Surface Colors
   static const Color surfaceColor = Color(0xFFFFFFFF);
-  static const Color surfaceVariantColor = Color(0xFFF5F5F5);
-  static const Color backgroundColor = Color(0xFFFAFAFA);
-  static const Color errorColor = Color(0xFFD32F2F);
-  static const Color successColor = Color(0xFF388E3C);
-  static const Color warningColor = Color(0xFFF57C00);
-  static const Color infoColor = Color(0xFF1976D2);
+  static const Color surfaceVariantColor = Color(0xFFF0F3F7);
+  static const Color backgroundColor = Color(0xFFF5F7FA);
+  static const Color errorColor = Color(0xFFDC4C4C);
+  static const Color successColor = Color(0xFF16A36A);
+  static const Color warningColor = Color(0xFFE9A23B);
+  static const Color infoColor = Color(0xFF294968);
 
   // Text Colors
-  static const Color textPrimaryColor = Color(0xFF1A1A2E);
-  static const Color textSecondaryColor = Color(0xFF4A4A5A);
-  static const Color textTertiaryColor = Color(0xFF8A8A9A);
+  static const Color textPrimaryColor = Color(0xFF172B3A);
+  static const Color textSecondaryColor = Color(0xFF526477);
+  static const Color textTertiaryColor = Color(0xFF718096);
   static const Color textOnPrimaryColor = Color(0xFFFFFFFF);
   static const Color textOnSecondaryColor = Color(0xFF1A1A2E);
 
   // Border Colors
-  static const Color borderColor = Color(0xFFE0E0E0);
+  static const Color borderColor = Color(0xFFE5EAF0);
   static const Color borderFocusColor = primaryColor;
 
   // Shadow
-  static const Color shadowColor = Color(0x1A000000);
+  static const Color shadowColor = Color(0x0D142B45);
 
   // Status Colors
-  static const Color statusRequestedColor = Color(0xFF1976D2);
-  static const Color statusConfirmedColor = Color(0xFF388E3C);
-  static const Color statusVehicleReceivedColor = Color(0xFF7B1FA2);
-  static const Color statusInProgressColor = Color(0xFFFF8F00);
-  static const Color statusCompletedColor = Color(0xFF2E7D32);
-  static const Color statusCancelledColor = Color(0xFFD32F2F);
+  static const Color statusRequestedColor = Color(0xFF294968);
+  static const Color statusConfirmedColor = Color(0xFF16A36A);
+  static const Color statusVehicleReceivedColor = Color(0xFF6D5BD0);
+  static const Color statusInProgressColor = Color(0xFFE9A23B);
+  static const Color statusCompletedColor = Color(0xFF16A36A);
+  static const Color statusCancelledColor = Color(0xFFDC4C4C);
 
   static ThemeData get lightTheme {
-    final ColorScheme colorScheme = ColorScheme.light(
+    const ColorScheme colorScheme = ColorScheme.light(
       primary: primaryColor,
-      primaryContainer: primaryLightColor.withValues(alpha: 0.1),
+      onPrimary: Colors.white,
+      primaryContainer: Color(0xFFE7EEF5),
+      onPrimaryContainer: primaryColor,
       secondary: secondaryColor,
-      secondaryContainer: secondaryLightColor.withValues(alpha: 0.1),
+      onSecondary: Colors.white,
+      secondaryContainer: Color(0xFFDDF4F1),
+      onSecondaryContainer: Color(0xFF0B6C66),
+      tertiary: secondaryColor,
+      tertiaryContainer: Color(0xFFDDF4F1),
+      onTertiaryContainer: Color(0xFF0B6C66),
+      surface: surfaceColor,
       surfaceContainerHighest: surfaceVariantColor,
       error: errorColor,
-      onSecondary: textOnSecondaryColor,
+      onError: Colors.white,
       onSurface: textPrimaryColor,
       onSurfaceVariant: textSecondaryColor,
       outline: borderColor,

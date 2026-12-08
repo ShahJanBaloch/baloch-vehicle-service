@@ -11,7 +11,7 @@ import 'package:baloch_vehicle_service/src/screens/auth/register_screen.dart';
 import 'package:baloch_vehicle_service/src/screens/auth/forgot_password_screen.dart';
 import 'package:baloch_vehicle_service/src/screens/auth/admin_login_screen.dart';
 import 'package:baloch_vehicle_service/src/screens/admin/admin_dashboard_screen.dart';
-import 'package:baloch_vehicle_service/home.dart';
+import 'package:baloch_vehicle_service/src/screens/dashboard/home_screen.dart';
 import 'package:baloch_vehicle_service/src/screens/vehicle/my_vehicles_screen.dart';
 import 'package:baloch_vehicle_service/src/screens/vehicle/add_vehicle_screen.dart';
 import 'package:baloch_vehicle_service/src/screens/vehicle/vehicle_details_screen.dart';

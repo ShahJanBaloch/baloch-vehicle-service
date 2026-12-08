@@ -475,9 +475,6 @@ class FormzInputWidget<T extends FormzInput> extends StatelessWidget {
 
     return FormFieldWrapper(
       label: label,
-      helperText: input.isPure
-          ? hint
-          : (errorText != null ? _getErrorMessage(errorText) : null),
       child: TextFormField(
         initialValue: input.value,
         keyboardType: keyboardType,

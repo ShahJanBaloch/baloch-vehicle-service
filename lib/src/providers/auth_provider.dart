@@ -9,6 +9,7 @@ import 'package:baloch_vehicle_service/src/models/user_model.dart';
 import 'package:baloch_vehicle_service/src/repositories/user_repository.dart';
 import 'package:baloch_vehicle_service/src/utils/result.dart';
 import 'package:baloch_vehicle_service/src/utils/logger.dart';
+import 'package:baloch_vehicle_service/src/utils/auth_error_messages.dart';
 import 'package:baloch_vehicle_service/src/config/supabase.dart';
 
 // Auth State
@@ -277,11 +278,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
       );
     } on supa.AuthException catch (e, stackTrace) {
       AppLogger.apiError('SIGN_IN', 'auth', e, stackTrace: stackTrace);
-      final message = e.code == 'email_provider_disabled'
-          ? 'Email/password sign-in is disabled for this Supabase project. '
-              'Enable the Email provider in Supabase Authentication settings '
-              'and try again.'
-          : e.message;
+      final message = signInAuthErrorMessage(e);
       state = AuthUnauthenticated(message);
       return Result.failure(
         AuthException(message: message, code: e.code, originalError: e),

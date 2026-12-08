@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:baloch_vehicle_service/src/widgets/widgets.dart';
+import 'package:baloch_vehicle_service/src/widgets/auth/auth_page_layout.dart';
 import 'package:baloch_vehicle_service/src/providers/providers.dart';
 import 'package:baloch_vehicle_service/src/utils/validators.dart';
 
@@ -27,6 +28,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   ConfirmPassword _confirmPassword = const ConfirmPassword.pure();
 
   bool _isLoading = false;
+  bool _obscurePassword = true;
+  bool _obscureConfirmation = true;
   String? _errorMessage;
 
   @override
@@ -102,95 +105,134 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    var theme = Theme.of(context);
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () => context.go('/auth/login')),
-        title: const Text('Create Account'),
-      ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+    return AuthPageLayout(
+      eyebrow: 'Join Baloch Vehicle',
+      heading: 'Create your account',
+      subtitle: 'Keep your vehicle details and service bookings together.',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          FormzInputWidget<Name>(
+            input: _name,
+            label: 'Full name',
+            hint: 'Enter your full name',
+            onChanged: _onNameChanged,
+            prefixIcon: Icons.person_outline_rounded,
+          ),
+          FormzInputWidget<Email>(
+            input: _email,
+            label: 'Email address',
+            hint: 'name@example.com',
+            onChanged: _onEmailChanged,
+            keyboardType: TextInputType.emailAddress,
+            prefixIcon: Icons.mail_outline_rounded,
+          ),
+          FormzInputWidget<PhoneNumber>(
+            input: _phone,
+            label: 'Phone number',
+            hint: 'Include your country code',
+            onChanged: _onPhoneChanged,
+            keyboardType: TextInputType.phone,
+            prefixIcon: Icons.phone_outlined,
+          ),
+          FormzInputWidget<Password>(
+            input: _password,
+            label: 'Password',
+            hint: '8+ characters with upper/lowercase, number and symbol',
+            onChanged: _onPasswordChanged,
+            obscureText: _obscurePassword,
+            prefixIcon: Icons.lock_outline_rounded,
+            suffixIcon: IconButton(
+              tooltip: _obscurePassword ? 'Show password' : 'Hide password',
+              icon: Icon(
+                _obscurePassword
+                    ? Icons.visibility_outlined
+                    : Icons.visibility_off_outlined,
+              ),
+              onPressed: () =>
+                  setState(() => _obscurePassword = !_obscurePassword),
+            ),
+          ),
+          FormzInputWidget<ConfirmPassword>(
+            input: _confirmPassword,
+            label: 'Confirm password',
+            hint: 'Enter your password again',
+            onChanged: _onConfirmChanged,
+            obscureText: _obscureConfirmation,
+            prefixIcon: Icons.lock_outline_rounded,
+            suffixIcon: IconButton(
+              tooltip: _obscureConfirmation ? 'Show password' : 'Hide password',
+              icon: Icon(
+                _obscureConfirmation
+                    ? Icons.visibility_outlined
+                    : Icons.visibility_off_outlined,
+              ),
+              onPressed: () => setState(
+                () => _obscureConfirmation = !_obscureConfirmation,
+              ),
+            ),
+          ),
+          if (_errorMessage != null) ...[
+            const SizedBox(height: 8),
+            _RegistrationError(message: _errorMessage!),
+          ],
+          const SizedBox(height: 16),
+          PrimaryButton(
+            label: 'Create account',
+            isLoading: _isLoading,
+            onPressed: _isValid && !_isLoading ? _signUp : null,
+            icon: Icons.arrow_forward_rounded,
+          ),
+          const SizedBox(height: 18),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const SizedBox(height: 16),
-              FormzInputWidget<Name>(
-                  input: _name,
-                  label: 'Full Name',
-                  hint: 'Enter your full name',
-                  onChanged: _onNameChanged,
-                  prefixIcon: Icons.person_outlined),
-              FormzInputWidget<Email>(
-                  input: _email,
-                  label: 'Email',
-                  hint: 'Enter your email',
-                  onChanged: _onEmailChanged,
-                  keyboardType: TextInputType.emailAddress,
-                  prefixIcon: Icons.email_outlined),
-              FormzInputWidget<PhoneNumber>(
-                  input: _phone,
-                  label: 'Phone Number',
-                  hint: 'Enter your phone number',
-                  onChanged: _onPhoneChanged,
-                  keyboardType: TextInputType.phone,
-                  prefixIcon: Icons.phone_outlined),
-              FormzInputWidget<Password>(
-                  input: _password,
-                  label: 'Password',
-                  hint: 'Create a password',
-                  onChanged: _onPasswordChanged,
-                  obscureText: true,
-                  prefixIcon: Icons.lock_outlined),
-              FormzInputWidget<ConfirmPassword>(
-                  input: _confirmPassword,
-                  label: 'Confirm Password',
-                  hint: 'Re-enter your password',
-                  onChanged: _onConfirmChanged,
-                  obscureText: true,
-                  prefixIcon: Icons.lock_outlined),
-              if (_errorMessage != null) ...[
-                const SizedBox(height: 8),
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                      color: theme.colorScheme.errorContainer
-                          .withValues(alpha: 0.3),
-                      borderRadius: BorderRadius.circular(8)),
-                  child: Row(
-                    children: [
-                      Icon(Icons.error_outline,
-                          color: theme.colorScheme.error, size: 20),
-                      const SizedBox(width: 8),
-                      Expanded(
-                          child: Text(_errorMessage!,
-                              style: theme.textTheme.bodySmall
-                                  ?.copyWith(color: theme.colorScheme.error))),
-                    ],
-                  ),
-                ),
-              ],
-              const SizedBox(height: 24),
-              PrimaryButton(
-                  label: 'Create Account',
-                  isLoading: _isLoading,
-                  onPressed: _isValid && !_isLoading ? _signUp : null),
-              const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text('Already have an account? ',
-                      style: theme.textTheme.bodyMedium),
-                  TextButton(
-                      onPressed: () => context.go('/auth/login'),
-                      child: const Text('Sign In')),
-                ],
+              Text('Already have an account? ',
+                  style: Theme.of(context).textTheme.bodyMedium),
+              TextButton(
+                onPressed: () => context.go('/auth/login'),
+                child: const Text('Sign in'),
               ),
             ],
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RegistrationError extends StatelessWidget {
+  const _RegistrationError({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(13),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.errorContainer.withValues(alpha: .36),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: theme.colorScheme.error.withValues(alpha: .18),
         ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.error_outline, color: theme.colorScheme.error, size: 19),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              message,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.error,
+                height: 1.45,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

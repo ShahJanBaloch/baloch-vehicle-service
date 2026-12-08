@@ -91,6 +91,11 @@ with the updated admin claim. Do not assign admin access through
 `user_metadata`; users can edit their own user metadata. Passwords are managed
 by Supabase Auth and must never be added to `.env`, `profiles`, or app code.
 
+If sign-in reports invalid credentials, confirm the account exists in the same
+Supabase project configured by the app and set or reset its password in
+**Authentication → Users**. The admin role only matters after Supabase accepts
+the email and password.
+
 ```bash
 flutter run -d chrome
 ```
