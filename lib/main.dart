@@ -55,6 +55,8 @@ class SupabaseConfigurationScreen extends StatelessWidget {
   }
 }
 
+
+
 class BalochVehicleServiceApp extends ConsumerWidget {
   const BalochVehicleServiceApp({super.key});
 
