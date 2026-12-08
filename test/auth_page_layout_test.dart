@@ -22,6 +22,10 @@ void main() {
     );
 
     expect(find.text('Sign in form'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel('Baloch Automobiles showroom and vehicles'),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 

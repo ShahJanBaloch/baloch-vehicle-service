@@ -149,7 +149,7 @@ class _BrandPanel extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 36),
-                  const _VehicleIllustration(),
+                  const _ShowroomPhoto(),
                   const SizedBox(height: 44),
                   Row(
                     children: [
@@ -296,156 +296,27 @@ class _BrandLockup extends StatelessWidget {
   }
 }
 
-class _VehicleIllustration extends StatelessWidget {
-  const _VehicleIllustration();
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final compact = constraints.maxWidth < 420;
-        return Container(
-          height: compact ? 148 : 180,
-          padding: EdgeInsets.symmetric(
-            horizontal: compact ? 12 : 28,
-            vertical: 20,
-          ),
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: .06),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: Colors.white.withValues(alpha: .10)),
-          ),
-          child: compact
-              ? const Row(
-                  children: [
-                    Icon(
-                      Icons.directions_car_filled_rounded,
-                      color: Colors.white,
-                      size: 62,
-                    ),
-                    SizedBox(width: 8),
-                    Expanded(child: _FeatureList(compact: true)),
-                  ],
-                )
-              : const Row(
-                  children: [
-                    Expanded(
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          _VehicleCircle(),
-                          Icon(
-                            Icons.directions_car_filled_rounded,
-                            color: Colors.white,
-                            size: 104,
-                          ),
-                          Positioned(
-                            right: 12,
-                            top: 16,
-                            child: _BuildBadge(),
-                          ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(width: 20),
-                    _FeatureList(),
-                  ],
-                ),
-        );
-      },
-    );
-  }
-}
-
-class _VehicleCircle extends StatelessWidget {
-  const _VehicleCircle();
+class _ShowroomPhoto extends StatelessWidget {
+  const _ShowroomPhoto();
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 150,
-      height: 110,
+      width: double.infinity,
+      height: 240,
       decoration: BoxDecoration(
-        color: const Color(0xFF294968).withValues(alpha: .55),
-        shape: BoxShape.circle,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Colors.white.withValues(alpha: .16)),
       ),
-    );
-  }
-}
-
-class _BuildBadge extends StatelessWidget {
-  const _BuildBadge();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(10),
-      decoration: const BoxDecoration(
-        color: _BrandPanel._teal,
-        shape: BoxShape.circle,
-      ),
-      child: const Icon(
-        Icons.build_rounded,
-        size: 18,
-        color: Colors.white,
-      ),
-    );
-  }
-}
-
-class _FeatureList extends StatelessWidget {
-  const _FeatureList({this.compact = false});
-
-  final bool compact;
-
-  @override
-  Widget build(BuildContext context) {
-    final spacing = compact ? 8.0 : 14.0;
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        _FeatureLine(label: 'Service bookings', compact: compact),
-        SizedBox(height: spacing),
-        _FeatureLine(label: 'Vehicle records', compact: compact),
-        SizedBox(height: spacing),
-        _FeatureLine(label: 'Live status updates', compact: compact),
-      ],
-    );
-  }
-}
-
-class _FeatureLine extends StatelessWidget {
-  const _FeatureLine({required this.label, this.compact = false});
-
-  final String label;
-  final bool compact;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Icon(
-          Icons.check_circle,
-          color: const Color(0xFF13A89E),
-          size: compact ? 14 : 16,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(19),
+        child: Image.asset(
+          'assets/images/login and sign screen image.jpg',
+          fit: BoxFit.cover,
+          alignment: const Alignment(0, .12),
+          semanticLabel: 'Baloch Automobiles showroom and vehicles',
         ),
-        SizedBox(width: compact ? 6 : 8),
-        Flexible(
-          child: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: (compact
-                    ? Theme.of(context).textTheme.labelSmall
-                    : Theme.of(context).textTheme.bodySmall)
-                ?.copyWith(
-              color: Colors.white.withValues(alpha: .76),
-            ),
-          ),
-        ),
-      ],
+      ),
     );
   }
 }
