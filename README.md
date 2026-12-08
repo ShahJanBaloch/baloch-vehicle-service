@@ -81,7 +81,8 @@ email:
 UPDATE auth.users
 SET raw_app_meta_data =
   COALESCE(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
-WHERE email = 'admin@example.com';
+WHERE lower(email) = lower('admin@example.com')
+RETURNING id, email, raw_app_meta_data ->> 'role' AS role;
 ```
 
 Sign in at `/admin/login` with that user's Supabase Auth email and password.

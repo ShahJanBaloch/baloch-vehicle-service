@@ -138,7 +138,9 @@ class AuthNotifier extends StateNotifier<AuthState> {
           state = const AuthUnauthenticated();
           return Result.failure(
             const AuthException(
-              message: 'This account does not have administrator access',
+              message: 'This account signed in, but it does not have the '
+                  'administrator role. Assign app_metadata.role = admin to '
+                  'this exact Supabase Auth user, then sign in again.',
             ),
           );
         }

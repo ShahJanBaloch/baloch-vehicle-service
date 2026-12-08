@@ -28,12 +28,18 @@ import 'package:baloch_vehicle_service/src/screens/profile/change_password_scree
 import 'package:baloch_vehicle_service/src/providers/auth_provider.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
-  var authState = ref.watch(authStateProvider);
+  final authStateListenable =
+      ValueNotifier<AuthState>(ref.read(authStateProvider));
+  ref.listen<AuthState>(authStateProvider, (_, next) {
+    authStateListenable.value = next;
+  });
 
-  return GoRouter(
+  final router = GoRouter(
     initialLocation: '/splash',
     debugLogDiagnostics: true,
+    refreshListenable: authStateListenable,
     redirect: (context, state) {
+      final authState = authStateListenable.value;
       final isAuthenticated = authState is AuthAuthenticated;
       final isAdmin = authState is AuthAuthenticated && authState.isAdmin;
       final location = state.matchedLocation;
@@ -233,4 +239,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
     ),
   );
+
+  ref.onDispose(() {
+    router.dispose();
+    authStateListenable.dispose();
+  });
+
+  return router;
 });
