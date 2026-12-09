@@ -130,7 +130,9 @@ class VehicleNotifier extends StateNotifier<VehicleState> {
           brand: formData.brand ?? '',
           model: formData.model ?? '',
           manufacturingYear: formData.manufacturingYear ?? 0,
-          registrationNumber: formData.registrationNumber ?? '',
+          registrationNumber: (formData.registrationNumber ?? '')
+              .toUpperCase()
+              .replaceAll(RegExp(r'\s+'), ''),
           fuelType: formData.fuelType ?? '',
           currentMileage: formData.currentMileage ?? 0,
           imageUrl: formData.imageUrl,

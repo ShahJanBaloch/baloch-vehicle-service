@@ -10,6 +10,9 @@ import 'package:baloch_vehicle_service/src/config/supabase.dart';
 import 'package:baloch_vehicle_service/src/repositories/base_repository.dart';
 
 class VehicleRepository extends BaseRepository<Vehicle> {
+  static String normalizeRegistrationNumber(String registrationNumber) =>
+      registrationNumber.toUpperCase().replaceAll(RegExp(r'\s+'), '');
+
   @override
   String get tableName => 'vehicles';
 
@@ -24,7 +27,8 @@ class VehicleRepository extends BaseRepository<Vehicle> {
         'brand': vehicle.brand,
         'model': vehicle.model,
         'manufacturing_year': vehicle.manufacturingYear,
-        'registration_number': vehicle.registrationNumber,
+        'registration_number':
+            normalizeRegistrationNumber(vehicle.registrationNumber),
         'fuel_type': vehicle.fuelType,
         'current_mileage': vehicle.currentMileage,
         'image_url': vehicle.imageUrl,
@@ -42,7 +46,8 @@ class VehicleRepository extends BaseRepository<Vehicle> {
         'brand': vehicle.brand,
         'model': vehicle.model,
         'manufacturing_year': vehicle.manufacturingYear,
-        'registration_number': vehicle.registrationNumber,
+        'registration_number':
+            normalizeRegistrationNumber(vehicle.registrationNumber),
         'fuel_type': vehicle.fuelType,
         'current_mileage': vehicle.currentMileage,
         'image_url': vehicle.imageUrl,
@@ -53,6 +58,127 @@ class VehicleRepository extends BaseRepository<Vehicle> {
         'notes': vehicle.notes,
         'updated_at': DateTime.now().toIso8601String(),
       };
+
+  @override
+  Future<Result<Vehicle>> insert(Vehicle item) async {
+    final registrationNumber =
+        normalizeRegistrationNumber(item.registrationNumber);
+
+    if (registrationNumber.isEmpty) {
+      return Result.failure(const ValidationException(
+        message: 'Registration number is required',
+        code: 'VALIDATION',
+      ));
+    }
+
+    try {
+      final duplicate = await SupabaseConfig.client
+          .from(tableName)
+          .select('id')
+          .eq('user_id', item.userId)
+          .eq('registration_number', registrationNumber)
+          .maybeSingle();
+      if (duplicate != null) {
+        return Result.failure(ValidationException(
+          message:
+              'A vehicle with registration number $registrationNumber already exists.',
+          code: '23505',
+        ));
+      }
+
+      final response = await SupabaseConfig.client
+          .from(tableName)
+          .insert(toInsertJson(item))
+          .select()
+          .single();
+      return Result.success(fromJson(response));
+    } on PostgrestException catch (error, stackTrace) {
+      AppLogger.apiError('INSERT', tableName, error, stackTrace: stackTrace);
+      if (error.code == '23505') {
+        return Result.failure(ValidationException(
+          message:
+              'A vehicle with registration number $registrationNumber already exists.',
+          code: error.code,
+          originalError: error,
+          stackTrace: stackTrace,
+        ));
+      }
+      return Result.failure(ServerException(
+        message: error.message,
+        code: error.code,
+        originalError: error,
+        stackTrace: stackTrace,
+      ));
+    } catch (error, stackTrace) {
+      AppLogger.apiError('INSERT', tableName, error, stackTrace: stackTrace);
+      return Result.failure(toAppException(error, stackTrace));
+    }
+  }
+
+  @override
+  Future<Result<Vehicle>> update(String id, Vehicle item) async {
+    final registrationNumber =
+        normalizeRegistrationNumber(item.registrationNumber);
+
+    if (registrationNumber.isEmpty) {
+      return Result.failure(const ValidationException(
+        message: 'Registration number is required',
+        code: 'VALIDATION',
+      ));
+    }
+
+    try {
+      final current = await SupabaseConfig.client
+          .from(tableName)
+          .select('user_id')
+          .eq('id', id)
+          .maybeSingle();
+      if (current != null) {
+        final duplicate = await SupabaseConfig.client
+            .from(tableName)
+            .select('id')
+            .eq('user_id', current['user_id'] as String)
+            .eq('registration_number', registrationNumber)
+            .neq('id', id)
+            .maybeSingle();
+        if (duplicate != null) {
+          return Result.failure(ValidationException(
+            message:
+                'A vehicle with registration number $registrationNumber already exists.',
+            code: '23505',
+          ));
+        }
+      }
+
+      final response = await SupabaseConfig.client
+          .from(tableName)
+          .update(toUpdateJson(item))
+          .eq('id', id)
+          .select()
+          .single();
+      return Result.success(fromJson(response));
+    } on PostgrestException catch (error, stackTrace) {
+      AppLogger.apiError('UPDATE', tableName, error, stackTrace: stackTrace);
+      if (error.code == '23505') {
+        return Result.failure(ValidationException(
+          message:
+              'A vehicle with registration number $registrationNumber already exists.',
+          code: error.code,
+          originalError: error,
+          stackTrace: stackTrace,
+        ));
+      }
+      return Result.failure(ServerException(
+        message: error.message,
+        code: error.code,
+        originalError: error,
+        stackTrace: stackTrace,
+      ));
+    } catch (error, stackTrace) {
+      AppLogger.apiError('UPDATE', tableName, error, stackTrace: stackTrace);
+      return Result.failure(toAppException(error, stackTrace));
+    }
+  }
 
   // Get user's vehicles
   Future<Result<List<Vehicle>>> getUserVehicles(String userId) async {
