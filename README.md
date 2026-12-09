@@ -233,8 +233,3 @@ flutter build web --release
 |----------|-------------|----------|
 | `SUPABASE_URL` | Supabase project URL | Yes |
 | `SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key used by the client | Yes |
-
-## License
-
-No license file is currently included. Add an appropriate `LICENSE` file before
-redistributing the project.
