@@ -1,5 +1,7 @@
 // Booking and Service Models
 
+// ignore_for_file: invalid_annotation_target
+
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:baloch_vehicle_service/src/models/vehicle_model.dart';
@@ -14,11 +16,11 @@ part 'booking_model.g.dart';
 class ServiceCategory with _$ServiceCategory {
   const factory ServiceCategory({
     required String id,
-    required String categoryName,
+    @JsonKey(name: 'category_name') required String categoryName,
     String? description,
-    String? iconName,
-    int? displayOrder,
-    bool? isActive,
+    @JsonKey(name: 'icon_name') String? iconName,
+    @JsonKey(name: 'display_order') int? displayOrder,
+    @JsonKey(name: 'is_active') bool? isActive,
   }) = _ServiceCategory;
 
   factory ServiceCategory.fromJson(Map<String, dynamic> json) =>
@@ -29,21 +31,21 @@ class ServiceCategory with _$ServiceCategory {
 class Booking with _$Booking {
   const factory Booking({
     required String id,
-    required String userId,
-    required String vehicleId,
-    required String serviceCategoryId,
-    required DateTime preferredDate,
-    required String preferredTime,
+    @JsonKey(name: 'user_id') required String userId,
+    @JsonKey(name: 'vehicle_id') required String vehicleId,
+    @JsonKey(name: 'service_category_id') required String serviceCategoryId,
+    @JsonKey(name: 'preferred_date') required DateTime preferredDate,
+    @JsonKey(name: 'preferred_time') required String preferredTime,
     required String status,
-    required String bookingReference,
-    required DateTime createdAt,
-    String? serviceDescription,
-    DateTime? confirmedDate,
-    String? confirmedTime,
-    String? mechanicNotes,
-    String? cancellationReason,
-    DateTime? cancelledAt,
-    DateTime? updatedAt,
+    @JsonKey(name: 'booking_reference') required String bookingReference,
+    @JsonKey(name: 'created_at') required DateTime createdAt,
+    @JsonKey(name: 'service_description') String? serviceDescription,
+    @JsonKey(name: 'confirmed_date') DateTime? confirmedDate,
+    @JsonKey(name: 'confirmed_time') String? confirmedTime,
+    @JsonKey(name: 'mechanic_notes') String? mechanicNotes,
+    @JsonKey(name: 'cancellation_reason') String? cancellationReason,
+    @JsonKey(name: 'cancelled_at') DateTime? cancelledAt,
+    @JsonKey(name: 'updated_at') DateTime? updatedAt,
     // Relations (populated via joins)
     Vehicle? vehicle,
     ServiceCategory? serviceCategory,

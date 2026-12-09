@@ -1,6 +1,8 @@
 import 'package:postgrest/postgrest.dart';
 // Vehicle Repository
 
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as supa;
 import 'package:baloch_vehicle_service/src/models/vehicle_model.dart';
@@ -251,6 +253,42 @@ class VehicleRepository extends BaseRepository<Vehicle> {
       await SupabaseConfig.client.storage
           .from('vehicle-images')
           .upload(fileName, filePath);
+
+      var publicUrl = SupabaseConfig.client.storage
+          .from('vehicle-images')
+          .getPublicUrl(fileName);
+      return Result.success(publicUrl);
+    } on supa.StorageException catch (e, stackTrace) {
+      AppLogger.apiError('UPLOAD_VEHICLE_IMAGE', 'vehicle-images', e,
+          stackTrace: stackTrace);
+      return Result.failure(ServerException(message: e.message));
+    } catch (e, stackTrace) {
+      AppLogger.apiError('UPLOAD_VEHICLE_IMAGE', 'vehicle-images', e,
+          stackTrace: stackTrace);
+      return Result.failure(toAppException(e, stackTrace));
+    }
+  }
+
+  Future<Result<String>> uploadVehicleImageBytes(
+      String vehicleId, Uint8List bytes) async {
+    try {
+      var user = SupabaseConfig.client.auth.currentUser;
+      if (user == null) {
+        return Result.failure(
+            const AuthException(message: 'User not authenticated'));
+      }
+
+      var fileName =
+          'vehicles/${user.id}/$vehicleId/${DateTime.now().millisecondsSinceEpoch}.jpg';
+      AppLogger.storage('UPLOAD_VEHICLE_IMAGE', fileName,
+          bucket: 'vehicle-images');
+      await SupabaseConfig.client.storage
+          .from('vehicle-images')
+          .uploadBinary(fileName, bytes,
+              fileOptions: const supa.FileOptions(
+                contentType: 'image/jpeg',
+                upsert: false,
+              ));
 
       var publicUrl = SupabaseConfig.client.storage
           .from('vehicle-images')

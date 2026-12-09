@@ -29,10 +29,41 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
   String? _vehicleType;
   String? _fuelType;
   XFile? _pickedImage;
+  String? _existingImageUrl;
   bool _isLoading = false;
   String? _errorMessage;
 
   bool get _isEditing => widget.vehicleId != null;
+
+  @override
+  void initState() {
+    super.initState();
+    if (_isEditing) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _loadExistingVehicle();
+      });
+    }
+  }
+
+  Future<void> _loadExistingVehicle() async {
+    final result = await ref
+        .read(vehicleStateProvider.notifier)
+        .getVehicle(widget.vehicleId!);
+    final vehicle = result.dataOrNull;
+    if (!mounted || vehicle == null) return;
+    setState(() {
+      _brandController.text = vehicle.brand;
+      _modelController.text = vehicle.model;
+      _regController.text = vehicle.registrationNumber;
+      _mileageController.text = vehicle.currentMileage.toString();
+      _yearController.text = vehicle.manufacturingYear.toString();
+      _colorController.text = vehicle.color ?? '';
+      _notesController.text = vehicle.notes ?? '';
+      _vehicleType = vehicle.vehicleType;
+      _fuelType = vehicle.fuelType;
+      _existingImageUrl = vehicle.imageUrl;
+    });
+  }
 
   @override
   void dispose() {
@@ -88,6 +119,9 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
       registrationNumber: _regController.text.trim(),
       fuelType: _fuelType,
       currentMileage: int.tryParse(_mileageController.text) ?? 0,
+      imageUrl: _pickedImage?.path,
+      imageBytes:
+          _pickedImage == null ? null : await _pickedImage!.readAsBytes(),
       color: _colorController.text.trim().isEmpty
           ? null
           : _colorController.text.trim(),
@@ -140,23 +174,51 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                           Border.all(color: theme.colorScheme.outlineVariant),
                     ),
                     child: _pickedImage != null
-                        ? ClipRRect(
-                            borderRadius: BorderRadius.circular(12),
-                            child: Image.network(_pickedImage!.path,
-                                fit: BoxFit.cover))
-                        : Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(Icons.add_photo_alternate_outlined,
-                                  size: 48,
-                                  color: theme.colorScheme.onSurfaceVariant),
-                              const SizedBox(height: 8),
-                              Text('Tap to add photo',
-                                  style: theme.textTheme.bodyMedium?.copyWith(
+                        ? FutureBuilder(
+                            future: _pickedImage!.readAsBytes(),
+                            builder: (context, snapshot) {
+                              if (snapshot.hasData) {
+                                return ClipRRect(
+                                  borderRadius: BorderRadius.circular(12),
+                                  child: Image.memory(
+                                    snapshot.data!,
+                                    fit: BoxFit.cover,
+                                    width: double.infinity,
+                                    height: 180,
+                                  ),
+                                );
+                              }
+                              return const Center(
+                                child: CircularProgressIndicator(),
+                              );
+                            },
+                          )
+                        : _existingImageUrl != null &&
+                                _existingImageUrl!.isNotEmpty
+                            ? ClipRRect(
+                                borderRadius: BorderRadius.circular(12),
+                                child: Image.network(
+                                  _existingImageUrl!,
+                                  fit: BoxFit.cover,
+                                  width: double.infinity,
+                                  height: 180,
+                                ),
+                              )
+                            : Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(Icons.add_photo_alternate_outlined,
+                                      size: 48,
                                       color:
-                                          theme.colorScheme.onSurfaceVariant)),
-                            ],
-                          ),
+                                          theme.colorScheme.onSurfaceVariant),
+                                  const SizedBox(height: 8),
+                                  Text('Tap to add photo',
+                                      style: theme.textTheme.bodyMedium
+                                          ?.copyWith(
+                                              color: theme.colorScheme
+                                                  .onSurfaceVariant)),
+                                ],
+                              ),
                   ),
                 ),
                 const SizedBox(height: 20),

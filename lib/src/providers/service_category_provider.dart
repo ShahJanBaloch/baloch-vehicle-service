@@ -48,9 +48,17 @@ class ServiceCategoryNotifier extends StateNotifier<ServiceCategoryState> {
   Future<void> loadCategories() async {
     state = const ServiceCategoryLoading();
     var result = await _repository.getActiveCategories();
-    result.when(
-      success: (categories) => state = ServiceCategoriesLoaded(categories),
-      failure: (exception) => state = ServiceCategoryError(exception.message),
+    if (result.isSuccess) {
+      final categories = result.dataOrNull ?? const <ServiceCategory>[];
+      if (categories.isEmpty) {
+        await initializeDefaults();
+      } else {
+        state = ServiceCategoriesLoaded(categories);
+      }
+      return;
+    }
+    state = ServiceCategoryError(
+      result.exceptionOrNull?.message ?? 'Could not load services',
     );
   }
 

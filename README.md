@@ -66,6 +66,9 @@ In the Supabase SQL Editor, run these migrations in order:
    profiles and adds admin read access based on a server-controlled role claim.
 3. `supabase/migrations/003_admin_booking_management.sql` enables the
    role-checked admin booking status workflow.
+4. `supabase/migrations/004_repair_admin_booking_status_rpc.sql` reinstalls the
+   booking status function and refreshes the PostgREST schema cache. Apply this
+   migration if admin approval or cancellation reports `PGRST202`.
 
 The admin portal can view customer and vehicle records and manage booking
 statuses. Completing a booking creates its service record and sends the

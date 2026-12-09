@@ -93,17 +93,40 @@ class VehicleNotifier extends StateNotifier<VehicleState> {
       );
 
       var result = await _vehicleRepository.insert(vehicle);
-      result.when(
-        success: (newVehicle) {
-          if (previousState is VehicleLoaded) {
-            state = VehicleLoaded([newVehicle, ...previousState.vehicles]);
-          } else {
-            state = VehicleLoaded([newVehicle]);
+      final newVehicle = result.dataOrNull;
+      if (newVehicle == null) {
+        final exception = result.exceptionOrNull;
+        if (exception != null) {
+          state = VehicleError(exception.message);
+        }
+        return result;
+      }
+
+      var savedVehicle = newVehicle;
+      if (formData.imageBytes != null) {
+        final uploadResult = await _vehicleRepository.uploadVehicleImageBytes(
+          newVehicle.id,
+          formData.imageBytes!,
+        );
+        final uploadUrl = uploadResult.dataOrNull;
+        if (uploadUrl != null) {
+          final updateResult = await _vehicleRepository.update(
+            newVehicle.id,
+            newVehicle.copyWith(imageUrl: uploadUrl),
+          );
+          final updatedVehicle = updateResult.dataOrNull;
+          if (updatedVehicle != null) {
+            savedVehicle = updatedVehicle;
           }
-        },
-        failure: (exception) => state = VehicleError(exception.message),
-      );
-      return result;
+        }
+      }
+
+      if (previousState is VehicleLoaded) {
+        state = VehicleLoaded([savedVehicle, ...previousState.vehicles]);
+      } else {
+        state = VehicleLoaded([savedVehicle]);
+      }
+      return Result.success(savedVehicle);
     } catch (e, stackTrace) {
       AppLogger.apiError('ADD_VEHICLE', 'vehicle', e, stackTrace: stackTrace);
       var exception = toAppException(e, stackTrace);

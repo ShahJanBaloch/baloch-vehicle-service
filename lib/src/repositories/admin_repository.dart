@@ -174,7 +174,11 @@ class AdminRepository {
         stackTrace: stackTrace,
       );
       return Result.failure(ServerException(
-        message: error.message,
+        message: error.code == 'PGRST202'
+            ? 'The admin booking-status function is missing from Supabase. '
+                'Apply supabase/migrations/004_repair_admin_booking_status_rpc.sql '
+                'in the Supabase SQL Editor, then retry.'
+            : error.message,
         code: error.code,
         statusCode: int.tryParse(error.code ?? ''),
         originalError: error,

@@ -1,5 +1,9 @@
 // Vehicle Model
 
+// ignore_for_file: invalid_annotation_target
+
+import 'dart:typed_data';
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'vehicle_model.freezed.dart';
@@ -9,33 +13,22 @@ part 'vehicle_model.g.dart';
 class Vehicle with _$Vehicle {
   const factory Vehicle({
     required String id,
-    @JsonKey(name: 'user_id')
-    required String userId,
-    @JsonKey(name: 'vehicle_type')
-    required String vehicleType,
+    @JsonKey(name: 'user_id') required String userId,
+    @JsonKey(name: 'vehicle_type') required String vehicleType,
     required String brand,
     required String model,
-    @JsonKey(name: 'manufacturing_year')
-    required int manufacturingYear,
-    @JsonKey(name: 'registration_number')
-    required String registrationNumber,
-    @JsonKey(name: 'fuel_type')
-    required String fuelType,
-    @JsonKey(name: 'current_mileage')
-    required int currentMileage,
-    @JsonKey(name: 'created_at')
-    required DateTime createdAt,
-    @JsonKey(name: 'image_url')
-    String? imageUrl,
+    @JsonKey(name: 'manufacturing_year') required int manufacturingYear,
+    @JsonKey(name: 'registration_number') required String registrationNumber,
+    @JsonKey(name: 'fuel_type') required String fuelType,
+    @JsonKey(name: 'current_mileage') required int currentMileage,
+    @JsonKey(name: 'created_at') required DateTime createdAt,
+    @JsonKey(name: 'image_url') String? imageUrl,
     String? vin,
     String? color,
-    @JsonKey(name: 'engine_size')
-    String? engineSize,
-    @JsonKey(name: 'transmission_type')
-    String? transmissionType,
+    @JsonKey(name: 'engine_size') String? engineSize,
+    @JsonKey(name: 'transmission_type') String? transmissionType,
     String? notes,
-    @JsonKey(name: 'updated_at')
-    DateTime? updatedAt,
+    @JsonKey(name: 'updated_at') DateTime? updatedAt,
   }) = _Vehicle;
 
   factory Vehicle.fromJson(Map<String, dynamic> json) =>
@@ -58,6 +51,8 @@ class VehicleFormData with _$VehicleFormData {
     String? engineSize,
     String? transmissionType,
     String? notes,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    Uint8List? imageBytes,
   }) = _VehicleFormData;
 
   factory VehicleFormData.fromJson(Map<String, dynamic> json) =>
