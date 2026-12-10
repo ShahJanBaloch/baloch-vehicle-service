@@ -59,7 +59,7 @@ class _BookServiceScreenState extends ConsumerState<BookServiceScreen> {
       setState(() => _errorMessage = 'Please fill all required fields');
       return;
     }
-    setState(() {
+    setState((){
       _isLoading = true;
       _errorMessage = null;
     });
@@ -96,6 +96,7 @@ class _BookServiceScreenState extends ConsumerState<BookServiceScreen> {
     );
   }
 
+  // UI of booking screen
   @override
   Widget build(BuildContext context) {
     var theme = Theme.of(context);
