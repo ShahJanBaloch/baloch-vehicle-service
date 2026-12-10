@@ -15,7 +15,7 @@ class HomeScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Header
+              // Header of app
               Row(
                 children: [
                   const CircleAvatar(
