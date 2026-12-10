@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:baloch_vehicle_service/src/widgets/widgets.dart';
 
+
 class EditProfileScreen extends ConsumerWidget {
   const EditProfileScreen({super.key});
 
